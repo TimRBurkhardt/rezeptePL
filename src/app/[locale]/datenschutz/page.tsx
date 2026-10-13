@@ -6,7 +6,12 @@ import {
   LegalSection,
 } from "@/components/legal/LegalPage";
 import { CookieSettingsButton } from "@/components/consent/CookieConsent";
-import { LEGAL, legalAddressLines, legalMailto } from "@/lib/legal/company";
+import {
+  LEGAL,
+  legalAddressLines,
+  legalMailto,
+  legalUpdatedLabel,
+} from "@/lib/legal/company";
 import { localeLanguages } from "@/lib/seo/alternates";
 import { siteUrl } from "@/lib/utils";
 import type { Locale } from "@/types/content";
@@ -64,7 +69,9 @@ export default async function PrivacyPage({
         { label: t("title") },
       ]}
     >
-      <p className="text-sm text-muted">{t("updated", { date: "21.08.2026" })}</p>
+      <p className="text-sm text-muted">
+        {t("updated", { date: legalUpdatedLabel() })}
+      </p>
 
       <LegalSection title={t("controllerHeading")}>
         <p className="text-muted">{t("controllerLead")}</p>
