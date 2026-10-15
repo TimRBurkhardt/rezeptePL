@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Visible disclosure for synthetic food stills (Art. 50 AI Act).
- * Sits on the image itself. Compact form is for thumbs too small for
- * the full phrase; the full phrase stays available to assistive tech.
+ * Sits quietly in the lower-right of the photo. Compact form is only
+ * for tiny search and plan thumbs; variant chips stay unlabeled because
+ * the large preview already carries the disclosure.
  */
 export function AiExampleBadge({
   src,

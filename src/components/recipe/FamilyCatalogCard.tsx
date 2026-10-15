@@ -6,6 +6,7 @@ import { AiExampleBadge } from "@/components/media/AiExampleBadge";
 import { Link } from "@/i18n/navigation";
 import type { Locale, Recipe, RecipeFamily } from "@/types/content";
 import { familyVariantPath } from "@/lib/data/recipe-paths";
+import { recipeCardTimeLabel } from "@/lib/recipe/waiting-note";
 
 // Grace period before a preview reverts. Variant names differ in length and
 // can wrap onto a second line, nudging the chip row a few pixels — without
@@ -66,7 +67,11 @@ export function FamilyCatalogCard({
     ? previewVariant.variantImage || previewVariant.coverImage
     : family.coverImage;
   const href = familyVariantPath(family, activeRecipe, locale);
-  const mins = activeRecipe.prepMinutes + activeRecipe.cookMinutes;
+  const timeLabel = recipeCardTimeLabel(
+    activeRecipe.prepMinutes + activeRecipe.cookMinutes,
+    activeRecipe.id,
+    locale,
+  );
   const count = variants.length || family.variantIds.length;
 
   return (
@@ -85,7 +90,7 @@ export function FamilyCatalogCard({
             sizes="(max-width: 768px) 100vw, 40vw"
           />
           <AiExampleBadge src={activeImage} />
-          <span className="recipe-card__badge">{mins} min</span>
+          <span className="recipe-card__badge">{timeLabel}</span>
         </div>
         <div className="px-3 pt-3">
           <h2
@@ -128,7 +133,6 @@ export function FamilyCatalogCard({
                     className="object-cover"
                     sizes="40px"
                   />
-                  <AiExampleBadge src={thumb} compact />
                 </Link>
               </li>
             );
