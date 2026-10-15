@@ -40,13 +40,13 @@ export const seedBlogPostsW20: BlogPost[] = [
     clusterIds: ["technique-teig"],
     translations: {
       de: {
-        title: "Mehltypen in DE: 405, 550, Stärke",
+        title: "Mehltypen in Deutschland: 405, 550, 1050 und polnisches Mehl",
         slug: "mehltypen-deutschland",
         excerpt:
-          "In Deutschland entscheidet die Type auf der Tüte mit. Type 550 hält Pierogi und Pączki, Kartoffelstärke die śląskie, und reine 405 reißt oft an der Naht.",
-        seoTitle: "Mehltypen DE | 405 und 550 | Alemniam",
+          "Was 405, 550 und 1050 bedeuten, wie sie sich zu polnischen Mehltypen verhalten und welches Mehl zu Pierogi, Pączki und Kuchen passt.",
+        seoTitle: "Mehltypen Deutschland – 405, 550 & polnisches Mehl",
         seoDescription:
-          "Welche Mehlsorte in Deutschland in Pierogi, Kluski und Pączki gehört. Type 405, 550 und Kartoffelstärke erklärt, ohne Rezeptmengen.",
+          "Mehltypen in Deutschland verstehen: Was bedeuten 405, 550 und 1050? Mit Tabelle, polnischen Mehltypen und Tipps für Pierogi, Pączki und Kuchen.",
         body: bodyMehltypenDe.trim(),
       },
       pl: {
@@ -61,7 +61,7 @@ export const seedBlogPostsW20: BlogPost[] = [
       },
     },
     publishedAt: "2026-08-23T16:00:00.000Z",
-    updatedAt: "2026-08-23T16:00:00.000Z",
+    updatedAt: "2026-10-15T16:00:00.000Z",
   },
   {
     id: "post-pilze",

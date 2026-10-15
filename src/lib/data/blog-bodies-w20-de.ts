@@ -3,109 +3,294 @@
  */
 
 export const bodyMehltypenDe = `
-Mehl in einer deutschen Küche ist selten dasselbe Wort wie mąka im Elternhaus. Auf der Tüte steht eine Type, das Wasser verhält sich anders, und trotzdem reißen [Pierogi](/de/rezepte/pierogi/ruskie), obwohl das Rezept stimmt. Es geht um Weizenmehl, aber vor allem darum, welche Type den Teig hält, welche Stärke die schlesische Mulde formt, und warum Type 405 nicht automatisch die bessere Wahl ist.
+## Mehltypen in Deutschland einfach erklärt
 
-Mengen, Knetzeiten und die konkrete Schrittfolge stehen in den Teigbeiträgen und in den einzelnen Rezepten. Hier ordnen wir Tüten, Namen und typische Fehler in deutschen Küchen. Orientierung zu Hygiene beim Teig mit Ei findest du bei [bzfe.de](https://www.bzfe.de) und [ncez.pzh.gov.pl](https://ncez.pzh.gov.pl).
+Wer in Deutschland polnische Rezepte nachkochen oder backen möchte, steht häufig vor einer Frage: Welches deutsche Mehl entspricht der polnischen Mąka?
 
-Die polnische Typenzahl beschreibt den Ausmahlungsgrad, genau wie die deutsche. Typ 450 ist hell und fein, näher am Kuchen. Typ 550 ist der Alltag. Typ 750 und dunkler gehören ins Brot. In Deutschland steht Type 405 im Kuchenregal und Type 550 daneben, oft ohne Erklärung. Eine passende Type reicht weiter als drei Tüten, die niemand unterscheiden kann.
+Auf deutschen Mehlpackungen stehen Zahlen wie 405, 550 oder 1050. In polnischen Rezepten liest man dagegen mąka tortowa typ 450, mąka luksusowa typ 550 oder mąka chlebowa typ 750.
 
-![Mehl, Kartoffelstärke und ein ruhender Pierogi-Teig](https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/blog/post-mehltypen/98471951-2d5b-47f1-a018-574899971bec.webp "Die Type auf der Tüte entscheidet mit, nicht nur die Menge im Rezept.")
+Die gute Nachricht: Viele Mehlsorten lassen sich für ähnliche Gerichte verwenden. Allerdings sind die deutschen und polnischen Typen nicht immer exakt gleich, und die Zahl allein sagt noch nicht, wie sich ein Teig verhält.
 
-## Was die Zahlen wirklich sagen
+In diesem Ratgeber erfährst du, was die Typenzahlen bedeuten, welche Mehlsorte für welches Gericht geeignet ist und wie du polnisches Mehl in Deutschland sinnvoll ersetzen kannst.
 
-Type 405 ist hell, fein und hat wenig Kleber. Sie eignet sich für Rührteig, Mürbeteig und oft für eine zarte Krume. Für Hefeteig und für einen dehnbaren Pierogi-Teig ist sie allein oft zu schwach. Der Teig wird weich, klebt und reißt beim Formen.
+![Weizenmehl, Kartoffelstärke und ausgerollter Teig](https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/blog/post-mehltypen/98471951-2d5b-47f1-a018-574899971bec.webp "Helle Weizenmehle und Kartoffelstärke. Die Type beschreibt den Mineralstoffgehalt, nicht die Backstärke.")
 
-Type 550 ist der Alltagsweizen. Sie trägt [Pierogi-Teig](/de/blog/pierogi-teig), [Kluski kładzione](/de/rezepte/kluski-kladzione), [Pączki](/de/rezepte/paczki) und [Makowiec](/de/rezepte/makowiec). Wer in Polen typ 550 oder luksusowa kannte, greift hier zuerst zur 550, nicht zur 405.
+## Was bedeutet die Typenzahl bei Mehl?
 
-Type 812 und 1050 sind dunkler. Mehr Schale bedeutet mehr Geschmack und weniger Dehnung. Sie gehören ins Brot, nicht in die feine Naht. Wer sie in Pierogi mischt, braucht einen Grund, nicht nur Nostalgie.
+Die deutsche Mehltype beschreibt den Mineralstoffgehalt des Mehls. Grundlage ist die DIN 10355.
 
-Vollkorn und Dinkel ersetzen Weizen 550 nicht automatisch. Der [Ersatzprodukte-Guide](/de/blog/ersatzprodukte-de) hilft beim ehrlichen Tausch. Eine glutenfreie Mischung ist ein anderes Gericht. Sie darf auf den Tisch, wenn sie so heißt.
+Vereinfacht ausgedrückt: Je höher die Typenzahl, desto mehr Mineralstoffe enthält das Mehl normalerweise. Diese stammen überwiegend aus den äußeren Bereichen des Getreidekorns.
 
-## Pierogi, Kluski, die Teigfamilie
+Die Zahl entspricht einem typischen Mineralstoffwert in Milligramm je 100 Gramm Mehl-Trockenmasse.
 
-[Pierogi ruskie](/de/rezepte/pierogi/ruskie) und [Pierogi mit Kraut und Pilzen](/de/rezepte/pierogi/kraut-pilze) wollen einen weichen, dehnbaren Teig. In der Praxis hält Type 550 oder eine Mischung aus 550 und wenig 405. Reine 405 macht den Teig oft zu zart für die Naht. Mengen und Pause stehen im Beitrag zum [Pierogi-Teig](/de/blog/pierogi-teig), nicht hier.
+Beispielsweise steht Type 405 für ein besonders helles Weizenmehl mit vergleichsweise geringem Mineralstoffgehalt. Type 1050 enthält mehr mineralstoffreiche Kornbestandteile und ist normalerweise dunkler.
 
-[Kopytka](/de/rezepte/kopytka) binden Kartoffel mit Weizen. Wenig 550 reicht. Zu viel Mehl macht sie gummiartig. [Kluski śląskie](/de/rezepte/kluski-slaskie) leben von Kartoffelstärke, nicht von der Weizentype. Wer Weizenmehl in die schlesische Mulde kippt, weil Stärke fehlt, kocht Kopytka unter falschem Namen.
+Wichtig: Die Typenzahl bezeichnet weder die Feinheit des Mehls noch dessen garantierten Proteingehalt oder seine Backstärke.
 
-[Kluski kładzione](/de/rezepte/kluski-kladzione) sind Eierteig. Type 550 hält sie im Wasser. 405 macht sie weicher und leichter zerreißbar. Die [Kluski-Familie](/de/blog/kluski-familie) ordnet die Namen. Dieses Lexikon sagt nur, welches Pulver in welche Schüssel gehört.
+Zwei verschiedene Mehle der Type 550 können deshalb beim Kneten und Backen unterschiedlich reagieren.
 
-Bei Leniwe, Pyzy und Knedle führen Kartoffel oder Twaróg, Weizen bindet nur. Erst die Masse, dann das Mehl. Der [Twaróg-Guide](/de/blog/twarog-deutschland) hilft bei Leniwe.
+## Deutsche Mehltypen im Überblick
 
-## Pączki und süßer Hefeteig
+| Mehlsorte | Mineralstoffgehalt in der Trockenmasse | Typische Verwendung |
+| --- | --- | --- |
+| Weizenmehl Type 405 | bis 0,50 % | Kuchen, Kekse, helle Teige, Soßen |
+| Weizenmehl Type 550 | 0,51–0,63 % | Brötchen, Hefeteig, Weißbrot |
+| Weizenmehl Type 812 | 0,64–0,90 % | Kräftigere helle Backwaren |
+| Weizenmehl Type 1050 | 0,91–1,20 % | Mischbrot, rustikales Weizenbrot |
+| Dinkelmehl Type 630 | bis 0,70 % | Dinkelkuchen, helles Dinkelgebäck |
+| Roggenmehl Type 997 | 0,91–1,10 % | Roggenmischbrot |
+| Roggenmehl Type 1150 | 1,11–1,30 % | Roggenbrot, Sauerteigbrot |
+| Weizenvollkornmehl | keine feste Type | Vollkornbrot und vollwertiges Gebäck |
 
-Pączki brauchen Kleber und Zeit. Type 550 trägt die [Pączek-Technik](/de/blog/paczek-technik) zuverlässiger als 405. Reine 405 gibt eine zarte Krume und oft eine flache Form. [Faworki](/de/rezepte/faworki) dürfen heller bleiben, weil sie dünn und knusprig sollen. Der Beitrag zur [Faworki-Technik](/de/blog/faworki-technik) führt die Platte.
+Diese Werte sind keine Aussage darüber, ob jedes Mehl mit der höheren Zahl automatisch besser zum Backen geeignet ist.
 
-Makowiec ist Hefeteig plus Mohn. Nimm Type 550 für die Rolle und 405 nur, wenn der Teig sonst zu fest wird. Mohn selbst ist kein Mehl. Der [Mohn-Guide](/de/blog/mohn-deutschland) und die [Makowiec-Technik](/de/blog/makowiec-technik) erklären Füllung und Rolle.
+Die richtige Wahl hängt vom Gericht und von den Eigenschaften des konkreten Mehls ab.
 
-Naleśniki brauchen wenig Mehl und flüssigen Teig. Type 405 oder 550, beide gehen, wenn die Pfanne heiß ist. Der [Naleśniki-Guide](/de/blog/nalesniki-guide) führt die Pfanne, nicht die Type.
+## Type 405 oder 550 – wo liegt der Unterschied?
 
-![Pączki brauchen Kleber, nicht nur eine helle Tüte](https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp "Type 550 trägt den Hefeteig klarer als reine 405.")
+### Weizenmehl Type 405
 
-## Stärke ist kein Mehl
+Type 405 ist das klassische helle Haushalts- und Kuchenmehl in Deutschland.
 
-Kartoffelstärke heißt im Polenladen oft mąka ziemniaczana. Im deutschen Regal steht sie als Speisestärke aus Kartoffel oder als Kartoffelmehl. Das ist nicht Type 405. Śląskie, mancher Pudding und manche Panade brauchen genau dieses Pulver.
+Es eignet sich unter anderem für:
 
-Weizenstärke ist heller und bindet anders. Sie ersetzt Kartoffelstärke nicht eins zu eins. Maisstärke bindet Soßen, nicht die schlesische Mulde.
+- Rührkuchen und Biskuit
+- Mürbeteig und Kekse
+- Pfannkuchen und [Naleśniki](/de/blog/nalesniki-guide)
+- [Pierogi-Teig](/de/blog/pierogi-teig)
+- Helle Soßen und Mehlschwitzen
 
-Gries und Hartweizengrieß sind ein anderes Korngefühl. Sie gehören nicht in Pierogi, nur weil die Tüte weiß ist. Wer Kasza oder Grießbrei kocht, nimmt die Tüte, die so heißt.
+Die helle Type lässt sich vielseitig verwenden. Auch elastische Teige sind damit möglich, wenn Flüssigkeitsmenge, Kneten und Ruhezeit stimmen.
 
-## Einkauf in zwei Touren
+### Weizenmehl Type 550
 
-Bei REWE, Kaufland und Lidl stehen Type 405 und 550 fast immer. Type 1050 findest du seltener. Kartoffelstärke liegt oft in der Backabteilung, manchmal neben Pudding. Im [Polenladen](/de/blog/polenladen-einkaufen) findest du typ 550, typ 450, manchmal krupczatka und oft die erwartete Kartoffelstärke in der vertrauten Tüte.
+Type 550 enthält etwas mehr Mineralstoffe und wird häufig für Brot, Brötchen und Hefeteige verwendet.
 
-Eine Sorte Weizen plus eine Tüte Stärke reichen für die meisten Wochen. Wer fünf Types hortet, weil die Großmutter drei Namen nannte, zahlt später mit veraltetem Mehl. Lies das Datum, schließe offene Tüten und lagere sie trocken, nicht über dem Herd.
+Typische Anwendungen sind:
 
-Bio und Demeter ändern die Type nicht. Sie ändern den Preis. Die Zahl auf der Tüte bleibt die Zahl.
+- Helle Brote und Brötchen
+- [Pączki](/de/rezepte/paczki) und andere Hefeteiggebäcke
+- Pierogi
+- Herzhafte Teigtaschen
+- Pizza und weitere Hefeteige
 
-## Typische Fehler in deutschen Küchen
+Für viele polnische Rezepte ist Type 550 eine praktische Wahl.
 
-Der häufigste Fehler ist alles mit 405, weil hell besser wirkt. Pierogi reißen, Pączki bleiben flach, Kluski zerfallen.
+Das bedeutet allerdings nicht, dass Type 405 grundsätzlich ungeeignet wäre. Beide können funktionieren. Die tatsächliche Teigqualität hängt auch von Proteingehalt, Wasseraufnahme und Verarbeitung ab.
 
-Der zweite Fehler ist Brotmehl im Feinteig, weil es gesünder klingt. Die Naht hält, der Biss wird grob, und Gäste fragen nach Vollkornpierogi, die niemand wollte.
+### Kann man Type 405 durch 550 ersetzen?
 
-Der dritte Fehler ist, Stärke und Mehl zu tauschen. Śląskie ohne Stärke sind andere Klöße. Eine Soße mit Weizenmehl ist eine Mehlschwitze, kein Klöße-Teig.
+In zahlreichen Alltagsrezepten funktioniert der Wechsel.
 
-Der vierte Fehler ist, das Rezept aus Polen eins zu eins mit deutscher 405 nachzubacken, ohne Wasser anzupassen. Deutsche 405 zieht oft anders. Gib Flüssigkeit löffelweise, nicht die ganze Schüssel auf einmal.
+Bei empfindlichen Teigen können sich jedoch Konsistenz und Wasserbedarf verändern. Deshalb solltest du die Flüssigkeit nicht blind nach einer angenommenen Faustregel erhöhen, sondern die Teigkonsistenz kontrollieren.
 
-## Hygiene und Reste
+Bei Kuchen kann eine andere Mehlsorte das Mundgefühl verändern. Bei Hefeteig sind zusätzlich Knetdauer und Teigführung entscheidend.
 
-Teig mit Ei bleibt kühl, wenn die Pause lang wird. Lass ihn nicht über Mittag in der Sonne auf der Arbeitsplatte. Orientierung findest du bei [bzfe.de](https://www.bzfe.de).
+## Polnische und deutsche Mehltypen im Vergleich
 
-Roher Teig und Füllung gehören nicht auf dasselbe Brett wie rohes Fleisch. Mehlstaub ist kein Reiniger. Nach dem Formen die Fläche wischen.
+Die polnischen Begriffe auf der Mehlpackung sind nicht immer identisch mit den deutschen Bezeichnungen.
 
-Gefrorene Pierogi und Kluski erklärt der [Freezer-Guide](/de/blog/freezer-meal-prep). Mehl selbst nicht einfrieren. Offene Tüten riechen nach Monaten. Bei Mottengeruch entsorgen. Den Rahmen setzt [ncez.pzh.gov.pl](https://ncez.pzh.gov.pl).
+Die folgende Tabelle zeigt sinnvolle Orientierungspunkte für den Einkauf in Deutschland.
 
-## Arbeit teilen
+| Polnisches Mehl | Deutsches Mehl als Orientierung | Typische Anwendung |
+| --- | --- | --- |
+| Mąka tortowa typ 450 | Weizenmehl Type 405 | Kuchen, feines Gebäck |
+| Mąka luksusowa typ 550 | Weizenmehl Type 550 | Hefeteig, Gebäck |
+| Mąka pszenna typ 650 | Häufig Type 550 als praktischer Ersatz; keine exakte Entsprechung | Hefeteig, Brot |
+| Mąka chlebowa typ 750 | Je nach Rezept Type 812 oder Mischung aus 550 und 1050 | Brot |
+| Mąka pszenna typ 1850 (graham) | Weizenmehl mit hohem Ausmahlungsgrad; keine direkte Standardtype | Kräftige Brote |
+| Mąka ziemniaczana | Kartoffelstärke | Kluski śląskie, Desserts, Bindung |
 
-Eine Person wiegt, eine knetet, eine führt die Pause. Vor [Wigilia](/de/anlaesse/wigilia) oder vor [Tłusty Czwartek](/de/blog/tlusty-czwartek) bleibt der Teig so am freundlichsten.
+Wichtig: Die Tabelle zeigt praktische Alternativen, keine wissenschaftlich exakten Gleichsetzungen.
 
-Kinder dürfen sieben und wiegen. Heißes Fett und kochendes Wasser bleiben bei Erwachsenen. Allergien klärst du vorher, nicht nach dem ersten Bissen.
+Die deutsche Type 405 und die polnische Type 450 liegen im Bereich heller Weizenmehle. Ihre standardisierten Mineralstoffbereiche sind jedoch nicht völlig identisch.
 
-## FAQ
+Außerdem können polnische und deutsche Mehle trotz ähnlicher Typenzahl unterschiedliche Backeigenschaften haben.
 
-### Kann ich für Pierogi nur Type 405 nehmen?
+## Welches Mehl für Pierogi?
 
-Manchmal, wenn du Wasser und Knetzeit anpasst und die Naht vorsichtig bleibt. Zuverlässiger hält Type 550 oder eine Mischung. Reine 405 ist die häufigste Ursache für reißende Ränder in deutschen Küchen.
+Für klassische polnische Pierogi kannst du sowohl Weizenmehl Type 405 als auch Type 550 verwenden.
 
-### Was entspricht polnischer mąka typ 550?
+Type 405 ist eine gute Wahl für einen zarten Teig. Type 550 eignet sich ebenfalls und kann je nach Produkt eine etwas andere Teigstruktur ergeben.
 
-Am nächsten Type 550. Typ 450 und deutsche 405 sind heller und schwächer. Wer luksusowa kannte, greift hier zur 550.
+Ob sich der Teig gut ausrollen und verschließen lässt, hängt vor allem vom Zusammenspiel mehrerer Faktoren ab:
 
-### Brauchen Kluski śląskie Weizenmehl?
+- Richtige Flüssigkeitsmenge
+- Ausreichendes Kneten
+- Ruhezeit des Teigs
+- Nicht zu viel zusätzliches Mehl beim Ausrollen
+- Passende Feuchtigkeit der Füllung
+- Sorgfältiges Verschließen der Ränder
 
-Nein, nicht als Basis. Sie leben von Kartoffel und Kartoffelstärke. Wenig Weizen nur, wenn das Haus das so kennt. Der Name bleibt ehrlich, wenn die Mulde aus Stärke kommt.
+Reißen deine Pierogi beim Formen, ist Type 405 nicht automatisch die Ursache.
 
-### Warum werden Pączki mit 405 flach?
+Ein trockener Teig, zu wenig Ruhe oder eine zu feuchte Füllung können ebenso dafür verantwortlich sein.
 
-Zu wenig Kleber, oft zu weicher Teig. Type 550 und die Ruhezeit in der [Pączek-Technik](/de/blog/paczek-technik) halten die Form.
+Eine genaue Anleitung findest du im [Pierogi-Teig-Ratgeber](/de/blog/pierogi-teig).
 
-### Darf ich Dinkel statt Weizen nehmen?
+## Welches Mehl für Pączki und polnischen Hefeteig?
 
-Ja, wenn der Teller so heißt. Der Biss und die Dehnung ändern sich. Es ist kein stiller Tausch in einem Pierogi-Rezept, das Weizen meint.
+[Pączki](/de/rezepte/paczki) sind traditionelle polnische Hefekrapfen. Damit sie luftig werden, benötigt der Teig ein ausreichend entwickeltes Klebergerüst.
 
-## Mit der richtigen Tüte
+Weizenmehl Type 550 ist dafür oft eine gute Wahl.
 
-Type 550 aus dem Supermarkt, Kartoffelstärke aus dem Polenladen und ein Teig ohne fünf Mehlsorten reichen. Drei Types zu mischen, weil das Internet das so will, verbessert den Teig selten. Lies vorher die Tüte, gib Wasser löffelweise und lass den Namen ehrlich. Der Teig bleibt klar, wenn 550 550 heißt und Stärke Stärke.
+Auch mit Type 405 lassen sich jedoch Hefekrapfen herstellen. Ob sie luftig aufgehen, hängt nicht nur von der Type ab, sondern unter anderem von:
+
+- Proteingehalt und Qualität des Mehls
+- Hefemenge und Hefetätigkeit
+- Flüssigkeitsverhältnis
+- Knetdauer
+- Gehzeit
+- Fettanteil des Teigs
+- Temperatur beim Frittieren
+
+Wenn Pączki flach bleiben, solltest du deshalb nicht automatisch das Mehl verantwortlich machen.
+
+Auch zu kurze oder zu lange Teiggare kann die Form beeinflussen. Die Schritte stehen in der [Pączek-Technik](/de/blog/paczek-technik).
+
+![Polnische Hefekrapfen](https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp "Ob Pączki luftig werden, hängt von Mehl, Hefe, Kneten und Gehzeit ab.")
+
+## Welches Mehl für polnischen Apfelkuchen und Makowiec?
+
+### Szarlotka
+
+Für einen klassischen polnischen Apfelkuchen mit Mürbeteig ist deutsches Weizenmehl Type 405 eine naheliegende Wahl. Das Rezept für [Szarlotka](/de/rezepte/szarlotka) arbeitet mit diesem hellen Weizenmehl.
+
+Type 550 kann ebenfalls funktionieren. Der Teig muss dann gegebenenfalls etwas anders verarbeitet werden.
+
+Wichtig sind vor allem kalte Butter, eine kurze Teigverarbeitung und das richtige Verhältnis zur Apfelfüllung.
+
+### Makowiec
+
+[Makowiec](/de/rezepte/makowiec) ist häufig ein gerollter polnischer Hefekuchen mit Mohnfüllung.
+
+Hier ist Weizenmehl Type 550 ein guter Ausgangspunkt. Es gibt jedoch auch Rezepte mit anderen hellen Weizenmehlen.
+
+Entscheidend ist, dass sich der Teig ausrollen lässt und beim Aufrollen mit der Mohnfüllung nicht unnötig reißt. Ausrollen und Füllung erklärt die [Makowiec-Technik](/de/blog/makowiec-technik).
+
+## Kartoffelstärke, Kartoffelmehl oder Weizenmehl?
+
+Hier kommt es besonders häufig zu Verwechslungen zwischen deutschen und polnischen Bezeichnungen.
+
+Das polnische mąka ziemniaczana bezeichnet im üblichen polnischen Küchengebrauch Kartoffelstärke.
+
+Auf deutschen Verpackungen findest du dafür meistens die Bezeichnung Kartoffelstärke. Manche Produkte werden auch als Kartoffelmehl bezeichnet. Entscheidend ist deshalb die Zutatenliste.
+
+Achte darauf, dass das Produkt tatsächlich aus Kartoffelstärke besteht und nicht aus getrockneten, vollständig vermahlenen Kartoffeln.
+
+Kartoffelstärke ist nicht dasselbe wie Weizenmehl Type 405.
+
+## Warum ist Kartoffelstärke wichtig für Kluski śląskie?
+
+[Kluski śląskie](/de/rezepte/kluski-slaskie) sind traditionelle schlesische Kartoffelklöße. Sie bestehen typischerweise aus gekochten Kartoffeln und Kartoffelstärke.
+
+Die Stärke trägt wesentlich zur charakteristischen, elastischen Konsistenz bei.
+
+Weizenmehl ist kein gleichwertiger Ersatz für diese klassische Zubereitung.
+
+## Kann ich Maisstärke statt Kartoffelstärke nehmen?
+
+Bei bestimmten Soßen oder Desserts ist ein Austausch möglich, gegebenenfalls mit Anpassungen.
+
+Für traditionelle Kluski śląskie verändert Maisstärke jedoch die Eigenschaften des Teigs. Hier solltest du möglichst Kartoffelstärke verwenden.
+
+## Warum nimmt Mehl unterschiedlich viel Wasser auf?
+
+Selbst zwei Packungen mit derselben Typenzahl müssen beim Backen nicht identisch reagieren.
+
+Die Wasseraufnahme kann beeinflusst werden durch:
+
+- Proteingehalt und Mehlqualität
+- Stärke- und Kornbeschaffenheit
+- Ausmahlungsgrad
+- Feuchtigkeit des Mehls
+- Rezeptzusammensetzung
+
+Deshalb sind Angaben wie „Type 550 braucht immer 20 ml mehr Wasser“ nicht allgemein zuverlässig.
+
+Bei Teigen, die ein schrittweises Zugeben von Flüssigkeit erlauben, ist es sinnvoll, einen kleinen Teil zunächst zurückzuhalten und die Konsistenz zu prüfen.
+
+Für sehr präzise Backrezepte solltest du dagegen möglichst eine erprobte Mehl- und Flüssigkeitskombination verwenden.
+
+## Wo kann man polnisches Mehl in Deutschland kaufen?
+
+Deutsche Supermärkte führen häufig Weizenmehl Type 405 und Type 550. Je nach Filiale gibt es auch Weizenmehl Type 1050, Roggenmehl und Dinkelmehl.
+
+In [polnischen Lebensmittelgeschäften](/de/blog/polenladen-einkaufen) findest du häufig weitere Sorten mit Bezeichnungen wie tortowa, luksusowa, krupczatka oder mąka ziemniaczana.
+
+Achte beim Einkauf nicht nur auf den Namen, sondern auch auf die Getreideart und die auf der Packung angegebenen Eigenschaften.
+
+## Was bedeutet „krupczatka“?
+
+Krupczatka ist eine polnische Bezeichnung für ein vergleichsweise grobkörniges Weizenmehlerzeugnis.
+
+Sie bezeichnet nicht einfach dieselbe Eigenschaft wie eine deutsche Typenzahl.
+
+Wenn ein Rezept ausdrücklich Krupczatka verlangt, solltest du deshalb prüfen, welche Körnung und welche Backeigenschaften benötigt werden. Ein gewöhnliches glattes Mehl ersetzt sie nicht in jedem Rezept gleich gut.
+
+## Mehl richtig lagern
+
+Lagere Mehl trocken, sauber, gut verschlossen und möglichst kühl.
+
+Schütze angebrochene Packungen vor Feuchtigkeit, starken Gerüchen und Vorratsschädlingen.
+
+Bei Schimmel, Schädlingsbefall oder auffälligem Verderb solltest du das Mehl entsorgen.
+
+## Darf man rohen Mehlteig probieren?
+
+Davon ist abzuraten. Rohes Mehl kann Krankheitserreger enthalten. Auch bei einem Teig ohne Ei bedeutet das nicht, dass er bedenkenlos roh gegessen werden kann.
+
+Teige, die Eier enthalten, bergen gegebenenfalls zusätzliche Risiken.
+
+## Häufige Fragen zu deutschen und polnischen Mehltypen
+
+### Welches deutsche Mehl entspricht polnischer Mąka tortowa Typ 450?
+
+Weizenmehl Type 405 ist für viele Kuchenrezepte ein sinnvoller Ersatz. Beide sind helle Weizenmehle, aber ihre nationalen Typenstandards sind nicht exakt gleich.
+
+### Ist polnisches Typ 550 dasselbe wie deutsches Type 550?
+
+Die Bezeichnungen stehen für ähnliche helle Weizenmehle mit vergleichbarem Mineralstoffgehalt. Dennoch können die konkreten Eigenschaften unterschiedlich ausfallen.
+
+### Ist Type 550 stärker als Type 405?
+
+Nicht zwangsläufig. Die Typenzahl allein gibt keinen verlässlichen Wert für Proteinmenge, Glutenqualität oder Backstärke an.
+
+### Kann ich Pierogi vollständig mit Type 405 machen?
+
+Ja. Ein gut abgestimmter Pierogi-Teig kann mit Type 405 funktionieren. Wichtig sind vor allem Flüssigkeitsverhältnis, Kneten, Ruhezeit und Verarbeitung.
+
+### Ist Type 1050 dasselbe wie Vollkornmehl?
+
+Nein. Type 1050 ist ein stärker ausgemahlenes, mineralstoffreicheres Mehl, enthält aber nicht zwangsläufig alle Bestandteile des ganzen Getreidekorns.
+
+### Kann ich Dinkelmehl Type 630 durch Weizenmehl Type 550 ersetzen?
+
+In manchen Rezepten funktioniert das mit Anpassungen. Dinkel und Weizen haben jedoch unterschiedliche Teigeigenschaften. Ein Austausch ist deshalb nicht immer völlig folgenlos.
+
+### Was bedeutet die Typenzahl bei Roggenmehl?
+
+Auch bei Roggen beschreibt sie den Mineralstoffgehalt. Roggenteige verhalten sich aber anders als Weizenteige, weshalb ein Roggenmehl ähnlicher Typenzahl kein direkter Ersatz für Weizenmehl ist.
+
+## Fazit: Welches Mehl sollte man kaufen?
+
+Für viele polnische Alltagsrezepte in Deutschland sind zwei Produkte besonders praktisch: helles Weizenmehl Type 405 oder 550 und Kartoffelstärke.
+
+Mit Type 405 lassen sich Kuchen, Pfannkuchen und Pierogi zubereiten. Type 550 eignet sich häufig für Hefeteige, Brötchen und ebenfalls für Pierogi.
+
+Für kräftige Brote können Type 1050 und andere stärker ausgemahlene Mehlsorten sinnvoll sein.
+
+Wichtiger als die Vorstellung einer einzigen perfekten Typenzahl ist immer das konkrete Rezept – und die tatsächliche Qualität des verwendeten Mehls.
+
+## Quellen und fachliche Grundlagen
+
+- Verband der deutschen Mühlen: Mehltypen, DIN 10355 und Verwendungszwecke
+- IREKS-Kompendium: Mineralstoffgehalte verschiedener deutscher Mehlsorten
+- Verbraucherzentrale Bayern: Bedeutung der Mehltypen
+- Deutsche Gesellschaft für Ernährung: Mehltypen und Vollkornprodukte
+- Polnische Mehlklassifikation PN-A-74022:2003 als Grundlage zur Einordnung der polnischen Weizentypen
+
+Redaktioneller Stand: Oktober 2026. Die Vergleichsangaben sind Orientierungshilfen. Die Eignung eines Mehls hängt zusätzlich von den Produkteigenschaften und dem jeweiligen Rezept ab.
 `;
 
 export const bodyPilzeDe = `
