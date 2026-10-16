@@ -12,6 +12,11 @@
  * histories; keep that distinction accurate across all 10 dishes.
  */
 
+import {
+  ALM001_ARTICLE_DE,
+  ALM001_ARTICLE_PL,
+} from "./recipe-copy/alm-001-ogorki-malosolne";
+
 export type ArticleFacts = {
   dishDe: string;
   dishPl: string;
@@ -31,6 +36,8 @@ export type ArticleFacts = {
   mistakesPl: string;
   variantsDe: string;
   variantsPl: string;
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 export const W17_FACTS: Record<string, ArticleFacts> = {
@@ -72,36 +79,38 @@ export const W17_FACTS: Record<string, ArticleFacts> = {
   "recipe-ogorki-malosolne": {
     dishDe: "Ogórki małosolne",
     dishPl: "Ogórki małosolne",
-    vibeDe: "junge, mild gesäuerte Gurken, fertig in ein paar Tagen, der Sommersnack schlechthin",
-    vibePl: "młode, lekko kiszone ogórki gotowe w kilka dni, letni przysmak par excellence",
+    vibeDe: "mild-säuerlich und knackig, eine sommerliche Beilage aus kurzer Milchsäuregärung",
+    vibePl: "łagodnie kwaskowe i chrupiące, letni dodatek z krótkiego kiszenia",
     originDe:
-      "Ogórki małosolne, wörtlich leicht gesalzene Gurken, sind die junge, ungeduldige Schwester der lange gegorenen [Ogórki kiszone](/de/rezepte/ogorki-kiszone) und in Polen untrennbar mit dem Sommer verbunden, sobald die ersten festen kleinen Gurken auf dem Markt liegen. Während die klassischen Kiszone auf wochenlange Haltbarkeit für den Winter ausgelegt sind, nutzt die Małosolne dieselbe Milchsäuregärung nur für ein bis drei Tage, gerade lange genug, damit die Gurke noch knackig-frisch schmeckt, aber schon eine leichte, runde Säure entwickelt. Diese Halbfermentation war historisch praktisch, weil sie kein Fass und keine wochenlange Lagerung im Keller brauchte, sondern in Glas oder Schüssel direkt in der Küche entstand. Die niedrigere Salzkonzentration von rund 2 Prozent unterstützt genau dieses kurze Zeitfenster, bei längerem Stehen kippt die Gurke unweigerlich in Richtung der kräftigeren Kiszone.",
+      "Ogórki małosolne sind traditionelle polnische Gurken, die für kurze Zeit in Salzlake mit Dill, Knoblauch und Gewürzen fermentieren. Anders als Essiggurken enthalten sie keinen zugesetzten Essig. Im Vergleich zu länger fermentierten Ogórki kiszone sind sie weniger sauer und werden traditionell früher gegessen. Die bisherige Salzmenge und die traditionelle Reifezeit sind eine dokumentierte Hausvariante, kein Nachweis einer abgeschlossenen sicheren Säuerung.",
     originPl:
-      "Ogórki małosolne, czyli dosłownie lekko posolone ogórki, to młodsza, niecierpliwa siostra długo kiszonych [ogórków kiszonych](/pl/rezepte/ogorki-kiszone) i w Polsce nierozerwalnie kojarzą się z latem, gdy tylko na targu pojawiają się pierwsze twarde, małe ogórki. Podczas gdy klasyczne kiszone są pomyślane na tygodnie przechowywania na zimę, małosolne wykorzystują dokładnie tę samą fermentację mlekową tylko przez jeden do trzech dni, na tyle długo, żeby ogórek zachował chrupkość, ale zdążył nabrać delikatnej, okrągłej kwaskowatości. Ta półfermentacja była historycznie praktyczna, bo nie wymagała beczki ani tygodni przechowywania w piwnicy, tylko powstawała w słoju albo misce prosto w kuchni. Niższe stężenie soli, około 2 procent, wspiera właśnie to krótkie okno czasowe, przy dłuższym staniu ogórek nieuchronnie przechyla się w stronę mocniejszych kiszonych.",
+      "Ogórki małosolne przygotowuje się ze świeżych ogórków gruntowych, zalewy solankowej, kopru i czosnku. W odróżnieniu od ogórków konserwowych nie dodaje się do nich octu. Są zwykle łagodniejsze niż ogórki kiszone przez dłuższy czas. Dotychczasowa ilość soli i tradycyjny czas kiszenia to wariant domowy, a nie dowód zakończonego, bezpiecznego ukwaszenia.",
     shopDe:
-      "Kaufe wirklich frische, feste kleine Gurken, ältere oder weiche Ware wird bei diesem kurzen Ferment nie richtig knackig. Dazu unjodiertes Salz, Knoblauch, Dill und Senfkörner, alles günstig im [Polenladen](/de/blog/polenladen-einkaufen) erhältlich. Wer mehr Auswahl sucht, findet oben in den Varianten scharfe, mit Honig oder mit Eichenblatt gekiste Linien.",
+      "Frische, kleine Einlegegurken, unjodiertes Salz, Knoblauch, Dilldolden und Senfkörner. Meerrettich ist eine traditionelle Ergänzung und nicht zwingend. Die 20 g Salz je Liter bleiben die bisherige Rezeptmenge und sind fachlich noch nicht als sicheres Verfahren freigegeben.",
     shopPl:
-      "Kup naprawdę świeże, twarde małe ogórki, starsze albo miękkie sztuki przy tak krótkim kiszeniu nigdy nie zrobią się porządnie chrupiące. Do tego sól niejodowaną, czosnek, koper i gorczycę, wszystko tanio dostaniesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Kto szuka większego wyboru, znajdzie w wariantach wyżej wersję ostrą, miodową i z liściem dębu.",
+      "Świeże, jędrne ogórki gruntowe, sól niejodowana, czosnek, baldachy kopru i gorczyca. Chrzan jest tradycyjnym dodatkiem, ale nie jest obowiązkowy. 20 g soli na litr zostaje dotychczasową proporcją i nie jest jeszcze potwierdzone jako bezpieczna metoda.",
     techniqueDe:
-      "Zwei Prozent Salz reichen hier bewusst aus, weil die Gurken nur ein bis drei Tage bei Zimmertemperatur ziehen und nicht wochenlang haltbar sein müssen. Im Sommer bei hoher Raumtemperatur geht die Gärung schneller, deshalb lohnt sich schon nach 24 Stunden eine erste Kostprobe, im kühleren Frühherbst dauert es eher Richtung 72 Stunden. Sobald die Gurken nach Gurke mit einer leichten, runden Säure schmecken, gehören sie sofort in den Kühlschrank, denn die Fermentation läuft weiter und aus der Małosolne wird sonst langsam eine kräftigere Kiszone. Eine leicht trübe Lake ist bei diesem kurzen Prozess völlig normal.",
+      "Alle Gurken müssen unter der Lake bleiben, mit Gewicht und einem Gärverschluss, der Kohlendioxid entweichen lässt. Direkte Sonne und hohe Temperaturen sind zu meiden. Die traditionelle Spanne von etwa 1–3 Tagen ist keine Lebensmittelsicherheitsprüfung. Trübung oder ein unauffälliger Geruch beweisen keine sichere Säuerung.",
     techniquePl:
-      "Dwa procent soli w zupełności wystarczą, bo ogórki kiszą się tylko jeden do trzech dni w temperaturze pokojowej i nie muszą być trwałe na tygodnie. Latem przy wyższej temperaturze fermentacja przyspiesza, dlatego warto spróbować już po 24 godzinach, w chłodniejszym okresie potrwa to bliżej 72 godzin. Gdy tylko ogórki nabiorą smaku ogórka z delikatną, okrągłą kwaskowatością, od razu przenieś je do lodówki, bo fermentacja trwa dalej i z małosolnych powoli robią się mocniejsze kiszone. Lekko mętna zalewa przy tak krótkim procesie jest całkowicie normalna.",
+      "Ogórki mają zostać całkowicie zanurzone, z obciążnikiem i naczyniem, które odprowadza gazy. Bez bezpośredniego słońca i bez wysokiej temperatury. Tradycyjne 1–3 dni nie są kontrolą bezpieczeństwa. Mętna zalewa ani zwykły zapach nie potwierdzają ukwaszenia.",
     serveDe:
-      "Am besten schmecken sie gekühlt und ganz frisch, zu Brot, zu Wurst oder direkt vom Grillteller, meist reicht ein Glas für einen Nachmittag im Garten. Wer die kräftigere, lange gegorene Version sucht, findet sie bei [Ogórki kiszone](/de/rezepte/ogorki-kiszone), wer lieber Essig mag, bei [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe).",
+      "Kalt zu Bauernbrot, Kartoffeln, belegten Broten und Grillgerichten. Dill und Knoblauch tragen das klassische Aroma, Meerrettich ergänzt eine würzige Note. Für Wintervorräte bei Raumtemperatur braucht es ein gesondertes, validiertes Rezept.",
     servePl:
-      "Najlepiej smakują schłodzone i naprawdę świeże, do chleba, do kiełbasy albo prosto z grilla, zwykle jeden słoik starcza na popołudnie w ogrodzie. Kto szuka mocniejszej, długo kiszonej wersji, znajdzie ją w [ogórkach kiszonych](/pl/rezepte/ogorki-kiszone), a kto woli ocet, w [ogórkach konserwowych](/pl/rezepte/ogorki-konserwowe).",
+      "Na zimno do chleba, ziemniaków, kanapek i dań z grilla. Koper i czosnek dają klasyczny aromat, chrzan ostrzejszą nutę. Na zapasy zimowe w temperaturze pokojowej potrzebna jest osobna, zweryfikowana receptura.",
     diasporaDe:
-      "In Deutschland sind Małosolne der perfekte Sommerimpuls, sobald man im [Polenladen](/de/blog/polenladen-einkaufen) frische kleine Gurken sieht, denn in wenigen Tagen steht ein fertiges Glas auf dem Tisch. Kinder dürfen beim Schichten helfen und selbst kosten, wann die Gurken fertig sind, das macht das kurze Warten spannend. Fehlt eine Zutat, hilft der Überblick zu [Ersatzprodukten](/de/blog/ersatzprodukte-de).",
+      "Die aktive Vorbereitung dauert etwa 20 Minuten. Die Fermentation ist davon getrennt und traditionell eine Frage von Tagen, nicht von der Arbeitszeit in der Küche.",
     diasporaPl:
-      "W Niemczech małosolne to idealny letni impuls, gdy tylko w [sklepie polskim](/pl/blog/sklep-polski-zakupy) pojawią się świeże małe ogórki, bo już po kilku dniach na stole stoi gotowy słoik. Dzieci mogą pomagać przy układaniu i same sprawdzać, kiedy ogórki są gotowe, co czyni krótkie czekanie ciekawszą zabawą. Gdy brakuje jakiegoś składnika, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow).",
+      "Aktywne przygotowanie trwa około 20 minut. Kiszenie jest od tego osobne i tradycyjnie liczy się w dniach, nie w czasie pracy w kuchni.",
     mistakesDe:
-      "Zu alte oder weiche Gurken werden auch nach der Gärung nie knackig, hier zählt wirklich frische Ware. Wer die Gurken zu lange bei Zimmertemperatur stehen lässt, bekommt am Ende ungewollt kräftige Kiszone statt der milden Małosolne. Und Małosolne mit den essiggesäuerten [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe) zu verwechseln führt zu falschen Erwartungen an Säure und Haltbarkeit, denn nur eine der beiden Linien hält sich monatelang.",
+      "Weiche Gurken aussortieren. Gurken, die aus der Lake ragen, nicht stehen lassen. Schimmel, schleimige Konsistenz oder auffälligen Verderb nicht abwarten, sondern das ganze Gefäß entsorgen. Dieses Kurzferment nicht als geprüftes Winterrezept behandeln.",
     mistakesPl:
-      "Zbyt stare albo miękkie ogórki nigdy nie zrobią się chrupiące nawet po kiszeniu, tu naprawdę liczy się świeżość. Kto zostawi ogórki zbyt długo w temperaturze pokojowej, dostanie niechcący mocne kiszone zamiast łagodnych małosolnych. Mylenie małosolnych z octowymi [ogórkami konserwowymi](/pl/rezepte/ogorki-konserwowe) prowadzi do złych oczekiwań co do kwasu i trwałości, bo tylko jedna z tych linii trzyma się miesiącami.",
+      "Odrzucaj miękkie ogórki. Nie zostawiaj sztuk wystających ponad zalewę. Przy pleśni, śluzowatej konsystencji albo wyraźnym zepsuciu wyrzuć całą zawartość. Tego krótkiego kiszenia nie traktuj jako sprawdzonego przepisu na zimę.",
     variantsDe:
-      "Neben der klassischen Version mit Dill und Knoblauch gibt es eine scharfe Linie mit Chili, eine mit Honig für mehr Süße und eine mit Eichenblatt für zusätzliche Knackigkeit, alle drei als eigene Varianten oben in der Auswahl. Wer lieber lange gegorene Gurken für den Winter möchte, findet sie bei [Ogórki kiszone](/de/rezepte/ogorki-kiszone), die essiggesäuerte Linie bleibt bei [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe).",
+      "Neben Dill und Knoblauch gibt es Varianten mit Chili, Honig oder Eichenblatt. Meerrettich ist nicht zwingend. Länger fermentierte Gurken und Essiggurken bleiben eigene Rezepte.",
     variantsPl:
-      "Obok klasycznej wersji z koperkiem i czosnkiem istnieje wariant ostry z chili, wariant z miodem dla większej słodyczy i wariant z liściem dębu dla dodatkowej chrupkości, wszystkie trzy jako osobne warianty w wyborze powyżej. Kto woli długo kiszone ogórki na zimę, znajdzie je w [ogórkach kiszonych](/pl/rezepte/ogorki-kiszone), a linia octowa zostaje przy [ogórkach konserwowych](/pl/rezepte/ogorki-konserwowe).",
+      "Obok kopru i czosnku są warianty pikantny, z miodem i z liściem dębu. Chrzan nie jest obowiązkowy. Dłużej kiszone ogórki i ogórki w occie zostają osobnymi przepisami.",
+    fullArticleDe: ALM001_ARTICLE_DE,
+    fullArticlePl: ALM001_ARTICLE_PL,
   },
 
   "recipe-kapusta-kiszona": {

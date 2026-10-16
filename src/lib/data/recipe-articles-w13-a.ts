@@ -10,6 +10,11 @@
  * Affiliate: guide-only (no relatedProductIds on recipes).
  */
 
+import {
+  ALM009_ARTICLE_DE,
+  ALM009_ARTICLE_PL,
+} from "./recipe-copy/alm-009-krupnik";
+
 export type ArticleFacts = {
   dishDe: string;
   dishPl: string;
@@ -29,42 +34,32 @@ export type ArticleFacts = {
   mistakesPl: string;
   variantsDe: string;
   variantsPl: string;
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 export const W13_FACTS_A: Record<string, ArticleFacts> = {
   "recipe-krupnik": {
     dishDe: "Krupnik",
     dishPl: "Krupnik",
-    vibeDe: "getreidewarm, nach Gerste und Wurzelgemüse, Alltag und Sonntagstopf",
-    vibePl: "zbożowy, od kaszy jęczmiennej i włoszczyzny, codzienność i niedziela",
-    originDe:
-      "Der Name Krupnik kommt vom altpolnischen Wort krupy, das schlicht Grütze oder Graupen bedeutet, und die Suppe reicht bis ins Mittelalter zurück. Ursprünglich war sie eine schlichte, oft fastentaugliche Grützsuppe für Bauern und Landarbeiter, erst ab dem 18. Jahrhundert fand sie den Weg auf bürgerliche und adlige Tische, unter anderem in Lucyna Ćwierczakiewiczowas berühmtes Kochbuch „365 obiadów za 5 złotych“ aus dem 19. Jahrhundert. Je nach Region unterscheidet sich Krupnik bis heute: In den Bergen der Podhale kommt traditionell mehr Wurzelgemüse hinein, in Masowien wird die Suppe deutlich fleischiger gekocht. Krupnik ist dabei weder die dicke Erbsensuppe [Grochówka](/de/rezepte/grochowka) noch die klare Festtagsbrühe [Rosół](/de/rezepte/rosol) noch die Sauerkrautsuppe [Kapuśniak](/de/rezepte/kapusniak). Einen Überblick über die ganze Suppenlandschaft gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen).",
-    originPl:
-      "Nazwa krupnik pochodzi od staropolskiego słowa krupy, czyli kasza, a sama zupa sięga korzeniami średniowiecza. Początkowo była to prosta, często postna polewka z kaszą, jedzona przez chłopów i robotników rolnych, dopiero od XVIII wieku trafiła też na stoły mieszczańskie i szlacheckie, między innymi do słynnej książki kucharskiej Lucyny Ćwierczakiewiczowej „365 obiadów za 5 złotych” z XIX wieku. Do dziś krupnik różni się w zależności od regionu: na Podhalu dodaje się więcej warzyw korzeniowych, na Mazowszu zupa bywa bardziej mięsna. To ani gęsta [grochówka](/pl/rezepte/grochowka), ani klarowny [rosół](/pl/rezepte/rosol), ani kiszony [kapuśniak](/pl/rezepte/kapusniak). Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).",
-    shopDe:
-      "Perlgerste ist der Charakterträger von Krupnik und liegt oft im [Polenladen](/de/blog/polenladen-einkaufen) griffbereit, genauso gut findest du sie aber auch im Getreideregal jedes Supermarkts. Dazu kommen Wurzelgemüse, Zwiebel, Lorbeer und Dill vom Markt, optional etwas Hühnerfleisch aus der Kühltheke. Fehlt eine bestimmte Gerstensorte, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter, ohne dass daraus eine Erbsensuppe wird. Getrocknete Erbsen oder ein Fond aus Trockenpilzen gehören nicht in den Topf, sonst landest du bei der [Grochówka](/de/rezepte/grochowka) oder der [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Wie du eine klare Brühe als Basis kochst, zeigt die [Rosół-Technik](/de/blog/rosol-technik).",
-    shopPl:
-      "Kasza jęczmienna niesie cały charakter krupniku i często czeka gotowa w [sklepie polskim](/pl/blog/sklep-polski-zakupy), ale równie dobrze znajdziesz ją w dziale zbożowym każdego marketu. Do tego warzywa korzeniowe, cebula, liść laurowy i koperek z targu, opcjonalnie trochę kurczaka z lady chłodniczej. Gdy brakuje konkretnej kaszy, pomogą uczciwe [zamienniki składników](/pl/blog/zamienniki-skladnikow), bez zamiany zupy w grochową. Suszony groch albo wywar z suszonych grzybów nie pasują do tego garnka, bo wtedy wychodzi [grochówka](/pl/rezepte/grochowka) albo [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Jak ugotować klarowny bulion jako bazę, pokazuje [technika rosołu](/pl/blog/jak-ugotowac-rosol).",
-    techniqueDe:
-      "Die Gerste zunächst abspülen und kurz mitrösten, dann ruhig köcheln lassen, denn zu starkes Sprudeln macht den Topf trüb und gart die Körner ungleichmäßig. Fleisch und spätere Zutaten so timen, dass nichts zerkocht, während die Gerste selbst gerne etwas länger ziehen darf. Ein teilweises Pürieren ist möglich, aber selten nötig, denn Krupnik soll Biss haben und nicht zu Babybrei werden wie eine dicke [Grochówka](/de/rezepte/grochowka). Salz gestaffelt zugeben und mit Säure sparsam bleiben, denn diese Suppe lebt von der Wärme des Getreides und nicht von einem Waldpilzaroma wie die [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Für die Klarheit der Brühe lohnt sich ein Blick in die [Rosół-Technik](/de/blog/rosol-technik).",
-    techniquePl:
-      "Kaszę najpierw przepłucz i krótko podsmaż, a potem gotuj spokojnie, bo mocne bulgotanie mąci zupę i nierówno gotuje ziarna. Mięso i późniejsze dodatki dodawaj w takim momencie, żeby nic się nie rozgotowało, a sama kasza spokojnie może pociągnąć dłużej. Częściowe zblendowanie jest możliwe, ale rzadko potrzebne, bo krupnik ma mieć wyczuwalne ziarna, a nie zamieniać się w papkę jak gęsta [grochówka](/pl/rezepte/grochowka). Sól dodawaj etapami, a z kwasem obchodź się oszczędnie, bo ta zupa żyje ciepłem zboża, a nie aromatem leśnych grzybów jak [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Klarowność bulionu opisuje bliżej [technika rosołu](/pl/blog/jak-ugotowac-rosol).",
-    serveDe:
-      "Serviere Krupnik heiß mit reichlich Dill und frischem Brot dazu, als sättigender Starter oder als ganzes Mittagessen im Alltag, so wie es auch beim [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) üblich ist. Wer lieber Erbsen mag, findet sein Gericht bei der [Grochówka](/de/rezepte/grochowka), wer eine klare Festtagsbrühe sucht, bei [Rosół](/de/rezepte/rosol). Einen Überblick über die ganze Suppenfamilie liefert der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), gute Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen).",
-    servePl:
-      "Podawaj krupnik gorący, z dużą ilością koperku i świeżym chlebem obok, jako sycącą przystawkę albo cały obiad na co dzień, podobnie jak przy [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Kto woli groch, znajdzie swoje danie w [grochówce](/pl/rezepte/grochowka), a kto szuka klarownego wywaru świątecznego, w [rosole](/pl/rezepte/rosol). Przegląd całej rodziny zup daje artykuł o [polskich zupach](/pl/blog/polskie-zupy), a dobre składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
-    diasporaDe:
-      "Krupnik passt gut in den Alltag der Diaspora, weil ein Topf reicht: Gerste aus dem Vorrat, Gemüse aus dem Supermarkt, fertig. Du kannst gut für zwei Tage vorkochen, solltest beim Aufwärmen aber etwas Brühe nachgießen, weil die Gerste weiter Flüssigkeit zieht. Kinder dürfen die Gerste abmessen und Gemüse waschen, am heißen Topf übernehmen Erwachsene. Guten Vorrat an Gerste findest du im [Polenladen](/de/blog/polenladen-einkaufen), während die Kultur rund um den Sonntagstisch im [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch) beschrieben ist.",
-    diasporaPl:
-      "Krupnik dobrze wpisuje się w codzienność diaspory, bo wystarczy jeden garnek: kasza ze spiżarni, warzywa z marketu i gotowe. Można spokojnie ugotować zapas na dwa dni, tylko przy odgrzewaniu warto dolać trochę bulionu, bo kasza dalej wchłania płyn. Dzieci mogą odmierzyć kaszę i umyć warzywa, przy gorącym garnku pomagają dorośli. Dobry zapas kaszy znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a o kulturze niedzielnego stołu opowiada [obiad niedzielny](/pl/blog/obiad-niedzielny).",
-    mistakesDe:
-      "Krupnik wird gelegentlich mit der Erbsensuppe [Grochówka](/de/rezepte/grochowka) oder der Pilzsuppe [Zupa grzybowa](/de/rezepte/zupa-grzybowa) verwechselt, dabei ist die Gerste der eigentliche Charakterträger. Zu starkes Pürieren macht aus der Suppe Brei, und ungewaschene Gerste trübt den Topf unnötig. Auch zu frühes Zugeben von bereits gegartem Fleisch lässt es beim Nachkochen austrocknen, deshalb kommt es besser erst gegen Ende in den Topf.",
-    mistakesPl:
-      "Krupnik bywa mylony z grochową [grochówką](/pl/rezepte/grochowka) albo z [zupą grzybową](/pl/rezepte/zupa-grzybowa), a przecież to kasza jęczmienna nadaje mu charakter. Zbyt mocne blendowanie zamienia zupę w papkę, a nieprzepłukana kasza niepotrzebnie mąci wywar. Zbyt wczesne dodanie już ugotowanego mięsa sprawia, że podczas dalszego gotowania wysycha, dlatego lepiej wrzucić je dopiero pod koniec.",
-    variantsDe:
-      "Mit mehr Hühnerfleisch wird Krupnik deutlich sättigender, in der vegetarischen Version bleibt das Fleisch ganz weg und wird im Titel ehrlich benannt. Getrocknete Pilze dürfen als leiser Unterton mitkochen, sollten die Suppe aber nicht zur [Zupa grzybowa](/de/rezepte/zupa-grzybowa) machen, denn der Fokus bleibt bei der Gerste. Passende Suppen-Nachbarn sind die [Grochówka](/de/rezepte/grochowka), der [Kapuśniak](/de/rezepte/kapusniak) und der [Rosół](/de/rezepte/rosol), einen Überblick über alle gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), und für den Sonntagstisch passt der [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch).",
-    variantsPl:
-      "Z większą ilością kurczaka krupnik robi się dużo bardziej sycący, a w wersji wegetariańskiej mięso po prostu znika i jest to uczciwie napisane w tytule. Suszone grzyby mogą dorzucić cichy podton, ale nie powinny zamieniać zupy w [zupę grzybową](/pl/rezepte/zupa-grzybowa), bo fokus zostaje przy kaszy. Pasującymi sąsiadami są [grochówka](/pl/rezepte/grochowka), [kapuśniak](/pl/rezepte/kapusniak) i [rosół](/pl/rezepte/rosol), ich przegląd znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy), a do niedzielnego stołu pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny).",
+    vibeDe: "mild, herzhaft, leicht getreidig, mit kleinen Graupen und Kartoffeln",
+    vibePl: "łagodny, sycący, zbożowy, z drobną kaszą i ziemniakami",
+    originDe: "Krupnik ist eine polnische Graupensuppe aus Gerste, Wurzelgemüse und Brühe.",
+    originPl: "Krupnik to polska zupa z kaszy jęczmiennej, warzyw korzeniowych i bulionu.",
+    shopDe: "Kleine Perlgraupen, Kartoffeln, Petersilienwurzel und Knollensellerie getrennt einkaufen.",
+    shopPl: "Drobna kasza perłowa, ziemniaki, pietruszka i seler korzeniowy jako osobne składniki.",
+    techniqueDe: "Zwiebel und Wurzelgemüse anschwitzen, Graupen in fertiger Brühe köcheln, Kartoffeln später dazugeben.",
+    techniquePl: "Cebulę i włoszczyznę podsmażyć, kaszę gotować w gotowym bulionie, ziemniaki dodać później.",
+    serveDe: "Heiß servieren, mit Petersilie. Gegartes Huhn nur zum Schluss durchwärmen.",
+    servePl: "Podawać na gorąco z natką. Ugotowanego kurczaka tylko podgrzać na końcu.",
+    diasporaDe: "Mit fertiger Brühe ist die Suppe ein Alltagstopf. Beim Aufwärmen Flüssigkeit ergänzen.",
+    diasporaPl: "Na gotowym bulionie zupa nadaje się na co dzień. Przy odgrzewaniu dolewamy płyn.",
+    mistakesDe: "Pęczak ist nicht jede feine Perlgraupe. Rohes Huhn gehört nicht in die schnelle Version.",
+    mistakesPl: "Pęczak to nie każda drobna kasza perłowa. Surowy kurczak nie należy do szybkiej wersji.",
+    variantsDe: "Die Grundversion ist ohne Fleisch. Gegartes Huhn ist eine Option, keine eigene Seite.",
+    variantsPl: "Podstawa jest bez mięsa. Ugotowany kurczak to opcja, nie osobna strona.",
+    fullArticleDe: ALM009_ARTICLE_DE,
+    fullArticlePl: ALM009_ARTICLE_PL,
   },
 
   "recipe-szczawiowa": {

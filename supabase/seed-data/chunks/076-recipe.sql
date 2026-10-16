@@ -3,50 +3,206 @@
 begin;
 
 -- recipe:recipe-krupnik
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-krupnik', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-krupnik/d71fb2f2-23ab-4055-a851-2042de77b343.webp', 20, 55, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-sonntagsessen', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'de', 'Krupnik', 'krupnik', 'Eine wärmende polnische Suppe aus Perlgerste und Wurzelgemüse, wahlweise mit zartem Hühnerfleisch, ganz anders als die Erbsensuppe Grochówka oder die dunkle Pilzsuppe Zupa grzybowa.', '[{"text":"Die Perlgerste in einem Sieb gründlich abspülen. Zwiebel, Karotte, Sellerie und Petersilienwurzel würfeln und, falls verwendet, das Hühnerfleisch in Stücke schneiden. Die Zwiebel in Butter oder Öl glasig dünsten und die Gerste kurz mitrösten, bis sie leicht nussig duftet.","tip":"Krupnik lebt von der Gerste, nicht von Erbsen wie bei der [Grochówka](/de/rezepte/grochowka). Einen Überblick über die ganze Suppenfamilie gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen)."},{"text":"Mit Wasser oder einer leichten Hühner- oder Gemüsebrühe auffüllen und Lorbeerblatt, Pfeffer sowie das restliche Wurzelgemüse hinzufügen. Die Suppe 35 bis 45 Minuten ruhig köcheln lassen, bis die Gerste weich ist und der Topf von selbst leicht bindet. Nicht pürieren, denn Krupnik soll nach Körnern schmecken und nicht nach Brei.","tip":"Wie du eine klare, kräftige Brühe hinbekommst, zeigt die [Rosół-Technik](/de/blog/rosol-technik). Gute Perlgerste findest du oft günstiger im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Die Hühnerstücke, falls verwendet, im Topf mitgaren oder bereits gegartes Fleisch erst gegen Ende zugeben, damit es nicht trocken wird. Mit Salz abschmecken und nur sparsam mit Säure arbeiten, denn Krupnik soll rund und getreidewarm schmecken, nicht sauer. Zum Schluss frischen Dill oder Petersilie einrühren.","tip":"Die Suppe bleibt hell und getreidig, ganz anders als der dunkle Trockenpilzsud der [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Als Alltagsgericht passt sie gut in den Rahmen des [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch)."},{"text":"Heiß in tiefen Tellern servieren, dazu passt frisches Brot. Reste halten sich gut im Kühlschrank und schmecken am zweiten Tag oft sogar runder, weil sich die Aromen setzen. Da die Gerste weiter Flüssigkeit zieht, beim Aufwärmen einfach etwas Brühe oder Wasser nachgießen.","tip":"Fehlt dir Perlgerste, findest du ehrliche Alternativen bei den [Ersatzprodukten](/de/blog/ersatzprodukte-de). Am Charakter ändert das nichts, es bleibt eine Gerstensuppe und keine Erbsensuppe."}]'::jsonb, 'Krupnik, getreidewarm, nach Gerste und Wurzelgemüse, Alltag und Sonntagstopf. Der Name Krupnik kommt vom altpolnischen Wort krupy, das schlicht Grütze oder Graupen bedeutet, und die Suppe reicht bis ins Mittelalter zurück. Ursprünglich war sie eine schlichte, oft fastentaugliche Grützsuppe für Bauern und Landarbeiter, erst ab dem 18. Jahrhundert fand sie den Weg auf bürgerliche und adlige Tische, unter anderem in Lucyna Ćwierczakiewiczowas berühmtes Kochbuch „365 obiadów za 5 złotych“ aus dem 19. Jahrhundert. Je nach Region unterscheidet sich Krupnik bis heute: In den Bergen der Podhale kommt traditionell mehr Wurzelgemüse hinein, in Masowien wird die Suppe deutlich fleischiger gekocht. Krupnik ist dabei weder die dicke Erbsensuppe [Grochówka](/de/rezepte/grochowka) noch die klare Festtagsbrühe [Rosół](/de/rezepte/rosol) noch die Sauerkrautsuppe [Kapuśniak](/de/rezepte/kapusniak). Einen Überblick über die ganze Suppenlandschaft gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-krupnik', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-krupnik/d71fb2f2-23ab-4055-a851-2042de77b343.webp', 20, 0, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-sonntagsessen', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'de', 'Krupnik – Polnische Graupensuppe mit Gemüse', 'krupnik', 'Polnische Graupensuppe mit kleinen Graupen, Kartoffeln, Karotten und fertiger Brühe. Köcheln etwa 35–45 Minuten. Gegartes Huhn ist optional.', '[{"text":"Kartoffeln, Karotten, Petersilienwurzel und Knollensellerie schälen. Die Kartoffeln in etwa 1,5 cm große Würfel schneiden, das Wurzelgemüse etwas feiner. Die Zwiebel schälen und fein hacken.","tip":"Petersilienwurzel und Knollensellerie sind zwei Zutaten. Kleine Graupen stehen oft im Getreideregal oder im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Butter oder Rapsöl in einem großen Topf bei mittlerer Hitze erwärmen. Die Zwiebel etwa 3 Minuten glasig dünsten. Karotten, Petersilienwurzel und Sellerie dazugeben und weitere 2–3 Minuten anschwitzen, ohne sie stark zu bräunen."},{"text":"Die kleinen Graupen nach Packungsangabe vorbereiten und bei Bedarf kalt abspülen. Mit 1,8 l Brühe, dem Lorbeerblatt und den Pimentkörnern in den Topf geben. Aufkochen, dann etwa 15 Minuten sanft köcheln lassen, am besten mit halb aufgelegtem Deckel.","tip":"Die Zeit gilt für kleine Perlgraupen. Grober Pęczak braucht länger und oft mehr Flüssigkeit. Die Packung entscheidet."},{"text":"Die Kartoffelwürfel dazugeben und weitere 15–25 Minuten köcheln lassen, bis Kartoffeln und Graupen weich sind. Zwischendurch umrühren, damit nichts ansetzt. Wird die Suppe zu dick, heißes Wasser oder Brühe angießen."},{"text":"Lorbeer und Piment entfernen. Mit ¼ TL Pfeffer und nach Bedarf Salz abschmecken, je nachdem wie salzig die Brühe schon ist. Petersilie und optional Dill unterrühren. Bereits vollständig gegartes Hühnerfleisch erst jetzt klein schneiden und in der heißen Suppe durchwärmen.","tip":"Rohes Huhn gehört nicht in diese schnelle Version. Dafür wäre zuerst eine eigene Brühe nötig."},{"text":"Heiß in tiefen Tellern servieren, nach Wunsch mit etwas Petersilie. Roggenbrot passt dazu. Reste zügig abkühlen, abgedeckt im Kühlschrank aufbewahren und innerhalb von zwei bis drei Tagen verbrauchen. Beim Aufwärmen gründlich erhitzen und bei Bedarf Flüssigkeit ergänzen."}]'::jsonb, '## Was ist Krupnik?
 
-## Einkaufen und kochen
+Krupnik ist eine traditionelle polnische Suppe aus Gerste, Gemüse und Brühe. Besonders typisch sind Gerstengrütze oder kleine Gerstengraupen, Kartoffeln, Karotten, Petersilienwurzel und frische Kräuter.
 
-Perlgerste ist der Charakterträger von Krupnik und liegt oft im [Polenladen](/de/blog/polenladen-einkaufen) griffbereit, genauso gut findest du sie aber auch im Getreideregal jedes Supermarkts. Dazu kommen Wurzelgemüse, Zwiebel, Lorbeer und Dill vom Markt, optional etwas Hühnerfleisch aus der Kühltheke. Fehlt eine bestimmte Gerstensorte, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter, ohne dass daraus eine Erbsensuppe wird. Getrocknete Erbsen oder ein Fond aus Trockenpilzen gehören nicht in den Topf, sonst landest du bei der [Grochówka](/de/rezepte/grochowka) oder der [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Wie du eine klare Brühe als Basis kochst, zeigt die [Rosół-Technik](/de/blog/rosol-technik).
+Die Suppe schmeckt mild, herzhaft und leicht getreidig. Während des Kochens nimmt die Gerste Flüssigkeit auf und sorgt für eine angenehm sämige Konsistenz.
 
-Die Gerste zunächst abspülen und kurz mitrösten, dann ruhig köcheln lassen, denn zu starkes Sprudeln macht den Topf trüb und gart die Körner ungleichmäßig. Fleisch und spätere Zutaten so timen, dass nichts zerkocht, während die Gerste selbst gerne etwas länger ziehen darf. Ein teilweises Pürieren ist möglich, aber selten nötig, denn Krupnik soll Biss haben und nicht zu Babybrei werden wie eine dicke [Grochówka](/de/rezepte/grochowka). Salz gestaffelt zugeben und mit Säure sparsam bleiben, denn diese Suppe lebt von der Wärme des Getreides und nicht von einem Waldpilzaroma wie die [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Für die Klarheit der Brühe lohnt sich ein Blick in die [Rosół-Technik](/de/blog/rosol-technik).
+In Polen wird Krupnik sowohl mit Fleischbrühe als auch ohne Fleisch gekocht. Diese Version verwendet bereits fertige Gemüse- oder Hühnerbrühe und lässt sich dadurch unkompliziert im Alltag zubereiten. Einen Überblick über weitere polnische Suppen gibt [Polnische Suppen](/de/blog/polnische-suppen).
 
-Krupnik passt gut in den Alltag der Diaspora, weil ein Topf reicht: Gerste aus dem Vorrat, Gemüse aus dem Supermarkt, fertig. Du kannst gut für zwei Tage vorkochen, solltest beim Aufwärmen aber etwas Brühe nachgießen, weil die Gerste weiter Flüssigkeit zieht. Kinder dürfen die Gerste abmessen und Gemüse waschen, am heißen Topf übernehmen Erwachsene. Guten Vorrat an Gerste findest du im [Polenladen](/de/blog/polenladen-einkaufen), während die Kultur rund um den Sonntagstisch im [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch) beschrieben ist.
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 4 Portionen, je nach Tellergröße auch 5:
 
-Serviere Krupnik heiß mit reichlich Dill und frischem Brot dazu, als sättigender Starter oder als ganzes Mittagessen im Alltag, so wie es auch beim [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) üblich ist. Wer lieber Erbsen mag, findet sein Gericht bei der [Grochówka](/de/rezepte/grochowka), wer eine klare Festtagsbrühe sucht, bei [Rosół](/de/rezepte/rosol). Einen Überblick über die ganze Suppenfamilie liefert der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), gute Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen).
+- 100 g kleine Gerstengraupen, keine besonders groben ganzen Gerstenkörner
+- 400 g Kartoffeln
+- 2 mittelgroße Karotten, etwa 200 g
+- 1 Petersilienwurzel, etwa 80–100 g
+- 1 kleines Stück Knollensellerie, etwa 80 g
+- 1 Zwiebel
+- 1,8 Liter Gemüse- oder Hühnerbrühe
+- 1 EL Butter oder Rapsöl
+- 1 Lorbeerblatt
+- 2 Pimentkörner
+- ¼ TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack, abhängig vom Salzgehalt der Brühe
+- 2 EL frisch gehackte Petersilie
+- Optional: 1 EL frisch gehackter Dill
+- Optional: 250 g bereits vollständig gegartes Hühnerfleisch, ohne Haut und Knochen
 
-Krupnik wird gelegentlich mit der Erbsensuppe [Grochówka](/de/rezepte/grochowka) oder der Pilzsuppe [Zupa grzybowa](/de/rezepte/zupa-grzybowa) verwechselt, dabei ist die Gerste der eigentliche Charakterträger. Zu starkes Pürieren macht aus der Suppe Brei, und ungewaschene Gerste trübt den Topf unnötig. Auch zu frühes Zugeben von bereits gegartem Fleisch lässt es beim Nachkochen austrocknen, deshalb kommt es besser erst gegen Ende in den Topf.
+Vorbereitung etwa 15–20 Minuten. Köcheln etwa 35–45 Minuten, abhängig von den Graupen. Zusammen etwa 50–65 Minuten. Die Garzeit gilt für kleine Graupen beziehungsweise passende geschälte Gerstengrütze. Grobe Graupen oder ganze Gerstenkörner können länger brauchen. Die Packungsangabe beachten. Diese Zeiten sind für die vorliegenden Mengen noch nicht in einer eigenen Kochprobe bestätigt.
 
-Mit mehr Hühnerfleisch wird Krupnik deutlich sättigender, in der vegetarischen Version bleibt das Fleisch ganz weg und wird im Titel ehrlich benannt. Getrocknete Pilze dürfen als leiser Unterton mitkochen, sollten die Suppe aber nicht zur [Zupa grzybowa](/de/rezepte/zupa-grzybowa) machen, denn der Fokus bleibt bei der Gerste. Passende Suppen-Nachbarn sind die [Grochówka](/de/rezepte/grochowka), der [Kapuśniak](/de/rezepte/kapusniak) und der [Rosół](/de/rezepte/rosol), einen Überblick über alle gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), und für den Sonntagstisch passt der [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch).', 'Krupnik Rezept | Polnische Gerstensuppe | Alemniam', 'Krupnik: polnische Gerstensuppe mit Wurzelgemüse, anders als Grochówka und Zupa grzybowa. Bilingual mit Diaspora-Einkaufstipps für Deutschland.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'pl', 'Krupnik', 'krupnik', 'Rozgrzewająca polska zupa z kaszy jęczmiennej i warzyw korzeniowych, opcjonalnie z delikatnym kurczakiem, zupełnie inna niż grochówka czy zupa grzybowa.', '[{"text":"Kaszę jęczmienną dokładnie przepłucz na sitku. Cebulę, marchew, seler i pietruszkę pokrój w kostkę, a jeśli używasz kurczaka, potnij go na kawałki. Cebulę zeszklij na maśle lub oleju, a potem krótko podsmaż kaszę, aż zacznie pachnieć orzechowo.","tip":"Krupnik zawdzięcza charakter kaszy, nie grochowi jak [grochówka](/pl/rezepte/grochowka). Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy)."},{"text":"Zalej wodą lub lekkim bulionem drobiowym albo warzywnym, dodaj liść laurowy, pieprz i resztę warzyw korzeniowych. Gotuj spokojnie 35 do 45 minut, aż kasza zmięknie, a zupa sama lekko zgęstnieje. Nie blenduj jej, bo krupnik ma smakować ziarnami, a nie papką.","tip":"Jak ugotować klarowny, mocny bulion, pokazuje [technika rosołu](/pl/blog/jak-ugotowac-rosol). Dobrą kaszę jęczmienną często taniej kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Kurczaka, jeśli go używasz, dogotuj razem z zupą, a już ugotowane mięso dodaj dopiero pod koniec, żeby się nie wysuszyło. Dopraw solą i sięgaj po kwas oszczędnie, bo krupnik ma być łagodny i zbożowy, a nie kwaśny. Na koniec wmieszaj świeży koperek lub natkę pietruszki.","tip":"Zupa zostaje jasna i zbożowa, zupełnie inna niż ciemny wywar z suszonych grzybów w [zupie grzybowej](/pl/rezepte/zupa-grzybowa). Jako danie na co dzień pasuje dobrze w duchu [obiadu niedzielnego](/pl/blog/obiad-niedzielny)."},{"text":"Podawaj gorącą w głębokich talerzach, z chlebem obok. Resztki dobrze się przechowują i nazajutrz często smakują jeszcze lepiej, bo smaki się przegryzają. Kasza dalej wchłania płyn, więc przy odgrzewaniu po prostu dolej trochę bulionu lub wody.","tip":"Jeśli brakuje ci kaszy jęczmiennej, uczciwe zamienniki znajdziesz w artykule o [zamiennikach składników](/pl/blog/zamienniki-skladnikow). Charakter zupy się nie zmienia, to nadal zupa jęczmienna, a nie grochowa."}]'::jsonb, 'Krupnik, zbożowy, od kaszy jęczmiennej i włoszczyzny, codzienność i niedziela. Nazwa krupnik pochodzi od staropolskiego słowa krupy, czyli kasza, a sama zupa sięga korzeniami średniowiecza. Początkowo była to prosta, często postna polewka z kaszą, jedzona przez chłopów i robotników rolnych, dopiero od XVIII wieku trafiła też na stoły mieszczańskie i szlacheckie, między innymi do słynnej książki kucharskiej Lucyny Ćwierczakiewiczowej „365 obiadów za 5 złotych” z XIX wieku. Do dziś krupnik różni się w zależności od regionu: na Podhalu dodaje się więcej warzyw korzeniowych, na Mazowszu zupa bywa bardziej mięsna. To ani gęsta [grochówka](/pl/rezepte/grochowka), ani klarowny [rosół](/pl/rezepte/rosol), ani kiszony [kapuśniak](/pl/rezepte/kapusniak). Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).
+## Krupnik zubereiten
 
-## Zakupy i gotowanie
+Kartoffeln, Karotten, Petersilienwurzel und Sellerie schälen. Die Kartoffeln in etwa 1,5 cm große Würfel schneiden. Karotten, Petersilienwurzel und Sellerie etwas feiner würfeln. Die Zwiebel schälen und fein hacken.
 
-Kasza jęczmienna niesie cały charakter krupniku i często czeka gotowa w [sklepie polskim](/pl/blog/sklep-polski-zakupy), ale równie dobrze znajdziesz ją w dziale zbożowym każdego marketu. Do tego warzywa korzeniowe, cebula, liść laurowy i koperek z targu, opcjonalnie trochę kurczaka z lady chłodniczej. Gdy brakuje konkretnej kaszy, pomogą uczciwe [zamienniki składników](/pl/blog/zamienniki-skladnikow), bez zamiany zupy w grochową. Suszony groch albo wywar z suszonych grzybów nie pasują do tego garnka, bo wtedy wychodzi [grochówka](/pl/rezepte/grochowka) albo [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Jak ugotować klarowny bulion jako bazę, pokazuje [technika rosołu](/pl/blog/jak-ugotowac-rosol).
+Butter oder Öl in einem großen Suppentopf bei mittlerer Temperatur erhitzen. Die Zwiebel darin etwa 3 Minuten glasig dünsten. Karotten, Petersilienwurzel und Sellerie hinzufügen und unter Rühren weitere 2–3 Minuten anschwitzen. Das Gemüse soll sein Aroma entfalten, aber nicht stark bräunen.
 
-Kaszę najpierw przepłucz i krótko podsmaż, a potem gotuj spokojnie, bo mocne bulgotanie mąci zupę i nierówno gotuje ziarna. Mięso i późniejsze dodatki dodawaj w takim momencie, żeby nic się nie rozgotowało, a sama kasza spokojnie może pociągnąć dłużej. Częściowe zblendowanie jest możliwe, ale rzadko potrzebne, bo krupnik ma mieć wyczuwalne ziarna, a nie zamieniać się w papkę jak gęsta [grochówka](/pl/rezepte/grochowka). Sól dodawaj etapami, a z kwasem obchodź się oszczędnie, bo ta zupa żyje ciepłem zboża, a nie aromatem leśnych grzybów jak [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Klarowność bulionu opisuje bliżej [technika rosołu](/pl/blog/jak-ugotowac-rosol).
+Die Graupen nach Packungsangabe vorbereiten und bei Bedarf in einem Sieb mit kaltem Wasser abspülen. Zusammen mit der Brühe, dem Lorbeerblatt und den Pimentkörnern in den Topf geben. Alles aufkochen, dann die Hitze reduzieren. Die Suppe bei niedriger bis mittlerer Hitze etwa 15 Minuten sanft köcheln lassen, am besten mit halb aufgelegtem Deckel.
 
-Krupnik dobrze wpisuje się w codzienność diaspory, bo wystarczy jeden garnek: kasza ze spiżarni, warzywa z marketu i gotowe. Można spokojnie ugotować zapas na dwa dni, tylko przy odgrzewaniu warto dolać trochę bulionu, bo kasza dalej wchłania płyn. Dzieci mogą odmierzyć kaszę i umyć warzywa, przy gorącym garnku pomagają dorośli. Dobry zapas kaszy znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a o kulturze niedzielnego stołu opowiada [obiad niedzielny](/pl/blog/obiad-niedzielny).
+Die Kartoffelwürfel dazugeben und weitere 15–25 Minuten köcheln lassen, bis Kartoffeln und Graupen weich sind. Zwischendurch vorsichtig umrühren, damit sich die Graupen nicht am Topfboden festsetzen. Bei Bedarf etwas heißes Wasser oder Brühe ergänzen.
 
-## Przy stole
+Lorbeerblatt und Pimentkörner entfernen. Mit Pfeffer und nach Bedarf Salz abschmecken. Petersilie und optional Dill einrühren. Wer bereits vollständig gegartes Hühnerfleisch verwenden möchte, schneidet es klein und erhitzt es jetzt in der heißen Suppe vollständig durch. Rohes Huhn gehört nicht in diese schnelle Grundversion. Dafür wäre zuerst eine eigene Brühe nötig, und die Garzeit wäre deutlich länger.
 
-Podawaj krupnik gorący, z dużą ilością koperku i świeżym chlebem obok, jako sycącą przystawkę albo cały obiad na co dzień, podobnie jak przy [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Kto woli groch, znajdzie swoje danie w [grochówce](/pl/rezepte/grochowka), a kto szuka klarownego wywaru świątecznego, w [rosole](/pl/rezepte/rosol). Przegląd całej rodziny zup daje artykuł o [polskich zupach](/pl/blog/polskie-zupy), a dobre składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+Heiß in tiefen Tellern anrichten und nach Wunsch mit etwas Petersilie bestreuen. Krupnik passt zu frischem Roggenbrot und ist durch Kartoffeln und Graupen auch ohne weitere Beilage sättigend. Als Alltagssuppe passt er gut zu einem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch).
 
-Krupnik bywa mylony z grochową [grochówką](/pl/rezepte/grochowka) albo z [zupą grzybową](/pl/rezepte/zupa-grzybowa), a przecież to kasza jęczmienna nadaje mu charakter. Zbyt mocne blendowanie zamienia zupę w papkę, a nieprzepłukana kasza niepotrzebnie mąci wywar. Zbyt wczesne dodanie już ugotowanego mięsa sprawia, że podczas dalszego gotowania wysycha, dlatego lepiej wrzucić je dopiero pod koniec.
+## Welche Graupen?
 
-Z większą ilością kurczaka krupnik robi się dużo bardziej sycący, a w wersji wegetariańskiej mięso po prostu znika i jest to uczciwie napisane w tytule. Suszone grzyby mogą dorzucić cichy podton, ale nie powinny zamieniać zupy w [zupę grzybową](/pl/rezepte/zupa-grzybowa), bo fokus zostaje przy kaszy. Pasującymi sąsiadami są [grochówka](/pl/rezepte/grochowka), [kapuśniak](/pl/rezepte/kapusniak) i [rosół](/pl/rezepte/rosol), ich przegląd znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy), a do niedzielnego stołu pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny).', 'Krupnik przepis | Zupa jęczmienna | Alemniam', 'Krupnik: zupa z kaszy jęczmiennej i warzyw, inna niż grochówka i zupa grzybowa. Dwujęzycznie, z poradami zakupowymi w Niemczech.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+In polnischen Rezepten stehen oft kasza jęczmienna perłowa, kasza mazurska oder kasza jęczmienna wiejska. Diese Produkte unterscheiden sich in Korngröße, Verarbeitung und Kochzeit. Im deutschen Supermarkt heißen vergleichbare Produkte meist Graupen, Perlgraupen oder Gerstengraupen. Im [Polenladen](/de/blog/polenladen-einkaufen) steht die Körnung oft auf der Packung.
+
+Kleine Perlgraupen garen relativ gleichmäßig und passen zu dieser schnellen Suppe. Größere Körner brauchen häufig mehr Zeit und bleiben fester. Polnischer Pęczak bezeichnet gröbere Gerstenkörner und ist nicht dasselbe wie jede feine deutsche Perlgraupe. Bei Pęczak müssen Kochdauer und Flüssigkeitsmenge angepasst werden.
+
+## Krupnik mit Hühnerfleisch
+
+Für eine einfache Fleischvariante etwa 250 g bereits vollständig gegartes Hühnerfleisch ohne Haut und Knochen klein schneiden und kurz vor dem Ende in der heißen Suppe durchwärmen. Die Grundsuppe selbst bleibt mit Gemüsebrühe ohne Fleisch möglich. Wer mit rohem Huhn beginnen möchte, kocht zuerst eine eigene Hühnerbrühe und gart das Fleisch darin vollständig. Das ist eine längere Zubereitung und nicht Teil dieser schnellen Version.
+
+## Tipps
+
+Die Körner sollen weich sein, aber nicht vollständig zerfallen. Die genaue Kochzeit hängt von Größe und Verarbeitung ab. Graupen binden auch nach dem Kochen noch Flüssigkeit, deshalb wird Krupnik beim Abkühlen oft deutlich dicker. Frische Petersilie und Dill erst kurz vor dem Servieren unterrühren. Für eine dünnere Suppe am Ende heiße Brühe oder Wasser ergänzen.
+
+## Aufbewahren
+
+Krupnik nach dem Kochen zügig abkühlen lassen und portionsweise in geeignete Behälter füllen. Abgedeckt im Kühlschrank aufbewahren und innerhalb von zwei bis drei Tagen verbrauchen. Beim erneuten Erwärmen gründlich durcherhitzen. Bei Bedarf Wasser oder Brühe ergänzen, weil die Graupen weiter Flüssigkeit aufnehmen.
+
+## Häufige Fragen
+
+### Kann ich Krupnik ohne Fleisch kochen?
+
+Ja. Mit Gemüsebrühe und Pflanzenöl ist die Suppe vegan, sofern alle verwendeten Zutaten pflanzlich sind.
+
+### Ist Krupnik dasselbe wie deutsche Graupensuppe?
+
+Die Gerichte sind verwandt, weil beide Gerste verwenden. Der polnische Krupnik hat eigene Gewürz- und Gemüsekombinationen, hier mit Petersilienwurzel, Sellerie, Lorbeer und Piment.
+
+### Muss man Graupen einweichen?
+
+Kleine Perlgraupen brauchen meist kein vorheriges Einweichen. Bei gröberen Gerstenprodukten die Packungsanleitung beachten.
+
+### Warum wird Krupnik über Nacht dick?
+
+Die Graupen nehmen weiter Flüssigkeit auf, während die Suppe abkühlt. Beim Aufwärmen stellt zusätzliche Brühe die gewünschte Konsistenz wieder her.
+
+### Kann man Krupnik mit Buchweizen kochen?
+
+Andere polnische Gerichte nutzen Buchweizen, zum Beispiel [Kasza gryczana](/de/rezepte/kasza-gryczana). Klassischer Krupnik wird mit Gerste zubereitet. Mit Buchweizen ändern sich Geschmack und Konsistenz deutlich.
+
+### Enthält Krupnik Gluten?
+
+Ja. Gerste enthält Gluten. Klassischer Krupnik mit Gerstengraupen ist nicht für Menschen mit Zöliakie geeignet.
+
+### Kann man Krupnik einfrieren?
+
+Ja. Die abgekühlte Suppe kann portionsweise eingefroren werden. Beim Auftauen können Graupen und Kartoffeln etwas weicher werden.
+', 'Krupnik Rezept – Polnische Graupensuppe', 'Krupnik Rezept: Polnische Graupensuppe mit Kartoffeln, Karotten und Gemüsebrühe. Mit Garzeiten, Tipps zur Gerstensorte und Hähnchenvariante.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'pl', 'Krupnik – tradycyjna polska zupa z kaszą jęczmienną', 'krupnik', 'Zupa z drobnej kaszy jęczmiennej, ziemniaków, marchwi i gotowego bulionu. Gotowanie około 35–45 minut. Ugotowany kurczak jest opcjonalny.', '[{"text":"Ziemniaki, marchew, pietruszkę i seler korzeniowy obierz. Ziemniaki pokrój w kostkę o boku około 1,5 cm, warzywa korzeniowe nieco drobniej. Cebulę drobno posiekaj.","tip":"Pietruszka i seler to dwa osobne składniki. Drobną kaszę perłową znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo w dziale kasz."},{"text":"W dużym garnku rozgrzej masło lub olej rzepakowy. Cebulę smaż około 3 minut, aż się zeszkli. Dodaj marchew, pietruszkę i seler i podsmażaj jeszcze 2–3 minuty, bez mocnego rumienienia."},{"text":"Kaszę przygotuj według opakowania i w razie potrzeby przepłucz. Wsyp ją do garnka, wlej 1,8 l bulionu, dodaj liść laurowy i ziele angielskie. Zagotuj, potem gotuj około 15 minut pod częściowym przykryciem.","tip":"Czas dotyczy drobnej kaszy perłowej. Grubszy pęczak potrzebuje dłużej i często więcej płynu."},{"text":"Dodaj ziemniaki i gotuj jeszcze około 15–25 minut, aż ziemniaki i kasza będą miękkie. Od czasu do czasu zamieszaj. Jeśli zupa zgęstnieje, dolej gorącej wody lub bulionu."},{"text":"Wyjmij liść laurowy i ziarna ziela angielskiego. Dodaj pieprz, natkę pietruszki i opcjonalnie koperek. Dopraw solą zależnie od bulionu. Wcześniej ugotowanego kurczaka pokrój dopiero teraz i dokładnie podgrzej w zupie.","tip":"Surowy kurczak nie należy do tej szybkiej wersji. Wymaga osobnego wywaru i dłuższego gotowania."},{"text":"Podawaj gorący krupnik w głębokich talerzach, w razie potrzeby z natką pietruszki i chlebem żytnim. Resztki szybko ostudź, trzymaj pod przykryciem w lodówce i zjedz w ciągu dwóch do trzech dni. Przy odgrzewaniu dokładnie podgrzej i w razie potrzeby dolej płynu."}]'::jsonb, '## Czym jest krupnik?
+
+Krupnik to jedna z klasycznych zup polskiej kuchni domowej. Przygotowuje się go z kaszy jęczmiennej, warzyw korzeniowych, ziemniaków oraz wywaru warzywnego lub mięsnego.
+
+Kasza nadaje zupie charakterystyczny smak i lekko zagęszcza wywar podczas gotowania. W wielu polskich domach krupnik gotuje się na kurczaku, indyku albo żeberkach. Istnieją jednak również wersje bez mięsa.
+
+W tym przepisie wykorzystujemy gotowy bulion, dzięki czemu przygotowanie jest prostsze i szybsze. Przegląd innych polskich zup znajdziesz w artykule [Polskie zupy](/pl/blog/polskie-zupy).
+
+## Składniki i czas
+
+Na około 4 porcje, przy głębszych talerzach także 5:
+
+- 100 g drobnej kaszy jęczmiennej perłowej
+- 400 g ziemniaków
+- 2 średnie marchewki, około 200 g
+- 1 korzeń pietruszki, około 80–100 g
+- Kawałek selera korzeniowego, około 80 g
+- 1 cebula
+- 1,8 litra bulionu warzywnego lub drobiowego
+- 1 łyżka masła lub oleju rzepakowego
+- 1 liść laurowy
+- 2 ziarna ziela angielskiego
+- ¼ łyżeczki mielonego czarnego pieprzu
+- Sól do smaku, zależnie od rodzaju bulionu
+- 2 łyżki posiekanej natki pietruszki
+- Opcjonalnie: 1 łyżka posiekanego koperku
+- Opcjonalnie: 250 g wcześniej ugotowanego mięsa z kurczaka, bez skóry i kości
+
+Przygotowanie około 15–20 minut. Gotowanie około 35–45 minut, zależnie od kaszy. Razem około 50–65 minut. Podany czas dotyczy drobnej kaszy jęczmiennej. Grubsze ziarna mogą wymagać dłuższego gotowania. Te proporcje nie zostały jeszcze sprawdzone w osobnej próbie kulinarnej.
+
+## Jak ugotować krupnik?
+
+Ziemniaki, marchew, pietruszkę i seler obierz. Ziemniaki pokrój w kostkę o boku około 1,5 cm. Marchew, pietruszkę i seler pokrój w mniejszą kostkę. Cebulę drobno posiekaj.
+
+W dużym garnku rozgrzej masło lub olej. Dodaj cebulę i smaż na średnim ogniu przez około 3 minuty, aż się zeszkli. Dodaj marchew, pietruszkę oraz seler. Mieszając, podsmażaj jeszcze 2–3 minuty. Warzywa nie powinny się mocno zrumienić.
+
+Kaszę przygotuj zgodnie z opakowaniem i w razie potrzeby przepłucz na sitku. Wsyp ją do garnka, wlej bulion i dodaj liść laurowy oraz ziele angielskie. Zagotuj, zmniejsz ogień i gotuj pod częściowym przykryciem około 15 minut.
+
+Dodaj ziemniaki i gotuj jeszcze około 15–25 minut, aż ziemniaki i kasza będą miękkie. Od czasu do czasu zamieszaj, aby kasza nie przywierała do dna. Jeśli zupa zrobi się zbyt gęsta, dolej odrobinę gorącego bulionu lub wody.
+
+Wyjmij liść laurowy i ziarna ziela angielskiego. Dodaj pieprz, natkę pietruszki i opcjonalnie koperek. Spróbuj zupy i w razie potrzeby dopraw solą. Wcześniej ugotowanego kurczaka pokrój i dokładnie podgrzej w gorącej zupie. Surowy kurczak nie należy do tej szybkiej wersji. Wymaga osobnego wywaru i wyraźnie dłuższego gotowania.
+
+Gotowy krupnik nalewaj do głębokich talerzy. Możesz posypać każdą porcję natką pietruszki. Zupę podawaj samodzielnie lub ze świeżym chlebem żytnim. Dobrze pasuje też do [obiadu niedzielnego](/pl/blog/obiad-niedzielny).
+
+## Jaka kasza?
+
+Najczęściej wykorzystuje się kaszę jęczmienną, ale rodzaj ziarna zmienia konsystencję i czas gotowania. Drobna kasza perłowa dobrze sprawdza się w codziennym krupniku i zwykle gotuje się stosunkowo szybko. Kasza jęczmienna wiejska to kolejny popularny wybór i zależnie od rozdrobnienia może wymagać innego czasu.
+
+Pęczak ma większe ziarna niż wiele drobnych kasz perłowych. Nadaje zupie wyraźniejszą strukturę, ale może wymagać dłuższego gotowania i więcej płynu. Zawsze sprawdzaj zalecenia producenta. Dobrą kaszę znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo w dziale kasz w markecie.
+
+## Krupnik z kurczakiem
+
+Jeśli chcesz bardziej sycącą wersję, dodaj około 250 g wcześniej ugotowanego mięsa z kurczaka, bez skóry i kości. Pokrój je w niewielkie kawałki i podgrzej pod koniec gotowania. Sama zupa może zostać bez mięsa, na bulionie warzywnym. Krupnik na surowym kurczaku wymaga osobnego wywaru i dłuższego gotowania mięsa.
+
+## Jak uniknąć zbyt gęstej zupy?
+
+Kasza jęczmienna chłonie wodę i zagęszcza zupę. Jeśli potrzeba, pod koniec gotowania dolej trochę gorącego bulionu. Zbyt długie gotowanie może sprawić, że ziarna stracą strukturę. Ziemniaki dodawaj dopiero wtedy, gdy kasza ma już za sobą pierwsze 15 minut, żeby kostka nie rozpadła się za wcześnie. Natkę pietruszki i koperek dodaj na końcu, wtedy aromat zostaje wyraźniejszy.
+
+## Przechowywanie
+
+Po ugotowaniu szybko ostudź pozostałą zupę i przechowuj w zamkniętym pojemniku w lodówce. Najlepiej spożyć ją w ciągu dwóch do trzech dni. Podczas ponownego podgrzewania dodaj trochę wody lub bulionu, jeśli kasza wchłonęła dużo płynu, i dokładnie podgrzej całość.
+
+## Najczęstsze pytania
+
+### Czy krupnik można ugotować bez mięsa?
+
+Tak. Wystarczy bulion warzywny oraz olej zamiast masła, jeśli zależy ci na wersji wegańskiej i wszystkie składniki są roślinne.
+
+### Czy do krupniku dodaje się ziemniaki?
+
+Bardzo często tak. Ziemniaki sprawiają, że zupa jest bardziej sycąca. Istnieją też warianty bez nich. W tym przepisie ziemniaki są częścią podstawy.
+
+### Czy kaszę jęczmienną trzeba moczyć?
+
+Drobna kasza perłowa zwykle nie wymaga wcześniejszego moczenia. W przypadku grubszego pęczaku sprawdź informacje na opakowaniu.
+
+### Dlaczego krupnik gęstnieje po ostudzeniu?
+
+Kasza nadal wchłania płyn. Podczas odgrzewania można dodać odrobinę wody lub bulionu.
+
+### Czy krupnik można ugotować z gryką?
+
+Inne polskie dania wykorzystują grykę, na przykład [kaszę gryczaną](/pl/rezepte/kasza-gryczana). Klasyczny krupnik przygotowuje się z jęczmienia. Z gryką zmieniają się smak i konsystencja.
+
+### Czy krupnik jest bezglutenowy?
+
+Nie. Kasza jęczmienna zawiera gluten, więc tradycyjny krupnik nie nadaje się dla osób z celiakią.
+
+### Czy krupnik można zamrozić?
+
+Tak. Po rozmrożeniu konsystencja kaszy i ziemniaków może być nieco bardziej miękka.
+', 'Krupnik – przepis na zupę z kaszą jęczmienną', 'Krupnik z kaszą jęczmienną, ziemniakami i warzywami. Poznaj tradycyjny domowy przepis, proporcje składników i wskazówki dotyczące gotowania.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-krupnik';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 0, 150, 'g', 'g', 'Perlgerste (kasza jęczmienna)', 'Kasza jęczmienna (pęczak)', 'pantry', 'Polenladen oder Supermarkt, im Regal für Getreide und Hülsenfrüchte', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 1, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 2, 2, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 3, 1, 'Stück', 'szt.', 'Sellerie / Petersilienwurzel', 'Seler / pietruszka', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 4, 300, 'g', 'g', 'Hühnerfleisch (optional)', 'Kurczak (opcjonalnie)', 'other', null, 'Für die vegetarische Version einfach weglassen und im Titel ehrlich benennen', 'W wersji wegetariańskiej po prostu pominąć i uczciwie napisać o tym w tytule');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 5, 1.5, 'l', 'l', 'Wasser oder leichte Brühe', 'Woda lub lekki bulion', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 6, 2, 'EL', 'łyżki', 'Butter oder Öl', 'Masło lub olej', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 7, 1, 'nach Geschmack', 'do smaku', 'Lorbeer, Salz, Pfeffer, Dill', 'Liść laurowy, sól, pieprz, koperek', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 0, 100, 'g', 'g', 'Kleine Gerstengraupen', 'Drobna kasza jęczmienna perłowa', 'pantry', 'Kleine Perlgraupen oder feine Gerstengrütze. Grober Pęczak braucht länger.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 1, 400, 'g', 'g', 'Kartoffeln', 'Ziemniaki', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 2, 200, 'g', 'g', 'Karotten, etwa 2 mittelgroße', 'Marchew, około 2 średnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 3, 100, 'g', 'g', 'Petersilienwurzel', 'Korzeń pietruszki', 'produce', 'Eine Wurzel, etwa 80–100 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 4, 80, 'g', 'g', 'Knollensellerie', 'Seler korzeniowy', 'produce', 'Ein kleines Stück, etwa 80 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 5, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 6, 1.8, 'l', 'l', 'Gemüse- oder Hühnerbrühe', 'Bulion warzywny lub drobiowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 7, 1, 'EL', 'łyżka', 'Butter oder Rapsöl', 'Masło lub olej rzepakowy', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 8, 1, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 9, 2, 'Stück', 'ziarna', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 10, 0.25, 'TL', 'łyżeczki', 'Schwarzer Pfeffer, gemahlen', 'Czarny pieprz mielony', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 11, 2, 'EL', 'łyżki', 'Frische Petersilie', 'Natka pietruszki', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 12, 1, 'EL', 'łyżka', 'Frischer Dill, optional', 'Świeży koperek, opcjonalnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 13, 250, 'g', 'g', 'Bereits gegartes Hühnerfleisch, optional', 'Ugotowane mięso z kurczaka, opcjonalnie', 'other', 'Nur vollständig gegart, ohne Haut und Knochen. Nicht roh.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-krupnik';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-krupnik', 'occasion-niedziela'), ('recipe-krupnik', 'technique-bulion'), ('recipe-krupnik', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 

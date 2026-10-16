@@ -3,6 +3,7 @@ import { AiExampleBadge } from "@/components/media/AiExampleBadge";
 import { Link } from "@/i18n/navigation";
 import type { Locale, RecipeCatalogItem } from "@/types/content";
 import { recipePath } from "@/lib/data/recipe-paths";
+import { recipeCardTimeLabel } from "@/lib/recipe/waiting-note";
 import { FamilyCatalogCard } from "./FamilyCatalogCard";
 
 export function RecipeCatalogCard({
@@ -28,7 +29,11 @@ export function RecipeCatalogCard({
 
   const recipe = item.recipe;
   const t = recipe.translations[locale];
-  const mins = recipe.prepMinutes + recipe.cookMinutes;
+  const timeLabel = recipeCardTimeLabel(
+    recipe.prepMinutes + recipe.cookMinutes,
+    recipe.id,
+    locale,
+  );
 
   return (
     <Link
@@ -44,7 +49,7 @@ export function RecipeCatalogCard({
           sizes="(max-width: 768px) 100vw, 40vw"
         />
         <AiExampleBadge src={recipe.coverImage} />
-        <span className="recipe-card__badge">{mins} min</span>
+        <span className="recipe-card__badge">{timeLabel}</span>
       </div>
       <div className="px-3 pb-3 pt-3">
         <h2 className="font-display text-[clamp(1.15rem,2.4vw,1.45rem)] font-semibold tracking-tight">

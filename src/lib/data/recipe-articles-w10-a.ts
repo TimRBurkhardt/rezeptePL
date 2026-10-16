@@ -3,6 +3,11 @@
  * E merges into recipe-articles.ts FACTS map — do not import here until Integrator.
  */
 
+import {
+  ALM012_ARTICLE_DE,
+  ALM012_ARTICLE_PL,
+} from "./recipe-copy/alm-012-flaki";
+
 export type W10ArticleFacts = {
   dishDe: string;
   dishPl: string;
@@ -22,43 +27,34 @@ export type W10ArticleFacts = {
   mistakesPl: string;
   variantsDe: string;
   variantsPl: string;
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 export const W10_FACTS_A: Record<string, W10ArticleFacts> = {
   "recipe-flaki": {
     dishDe: "Flaki",
     dishPl: "Flaki",
-    vibeDe: "deftig, majeranek-würzig, stundenlang geköchelt, sonntäglich",
-    vibePl: "treściwe, majerankowe, godzinami gotowane, niedzielne",
-    originDe:
-      "Flaki gehören zu den ältesten Gerichten der polnischen Küche: Schon im 14. Jahrhundert stand die Kuttelsuppe auf dem Tisch, und König Władysław II. Jagiełło soll sie zu seinen Lieblingsspeisen gezählt haben. Der Name kommt vom polnischen Wort flak für Eingeweide, das wiederum vom deutschen Fleck (Flecken, Stück) abstammt, weshalb die Suppe im Deutschen früher auch Flecksuppe hieß. Die alte polnische Küche würzte kräftig, oft sogar mit teurem Safran, heute trägt vor allem reichlich [Majeranek](/de/blog/majeranek) den Geschmack. Traditionell kam Flaki bei Hochzeiten auf den Tisch und gilt bis heute als bewährtes Mittel gegen den Kater nach einer langen Feier. Das ist ausdrücklich kein [Barszcz](/de/rezepte/barszcz-czerwony), kein [Żurek](/de/rezepte/zurek) und keine [Ogórkowa](/de/rezepte/ogorkowa): Rote Bete, Sauerteig und Kiszone-Gurke geben jeweils einen ganz anderen Charakter, während Flaki über zarte Kuttelstreifen und Majoran funktioniert. Einen Überblick über die ganze Suppenfamilie gibt der Beitrag [Polnische Suppen](/de/blog/polnische-suppen).",
-    originPl:
-      "Flaki należą do najstarszych dań polskiej kuchni: już w XIV wieku zupa z flaków trafiała na stół, a król Władysław Jagiełło miał ją bardzo lubić. Nazwa pochodzi od polskiego słowa flak, oznaczającego wnętrzności, które z kolei wywodzi się z niemieckiego Fleck, czyli kawałek albo plama, dlatego po niemiecku zupę tę nazywano też Flecksuppe. Kuchnia staropolska mocno przyprawiała potrawy, często drogim szafranem, dziś smak niosą przede wszystkim duże ilości [majeranku](/pl/blog/majeranek-leksykon). Flaki tradycyjnie podawano na weselach, a do dziś uznaje się je za sprawdzony sposób na kaca po dłuższej zabawie. To zdecydowanie nie [barszcz](/pl/rezepte/barszcz-czerwony), nie [żurek](/pl/rezepte/zurek) i nie [ogórkowa](/pl/rezepte/ogorkowa): burak, zakwas i kiszony ogórek budują zupełnie inny charakter, podczas gdy flaki opierają się na miękkich paskach flaków i majeranku. Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).",
-    shopDe:
-      "Vorbereitete Rinderkutteln bekommst du am einfachsten im [Polenladen](/de/blog/polenladen-einkaufen) oder an einer guten Fleischtheke, oft sind sie dort schon geputzt. Für die Brühe brauchst du außerdem Suppengrün, Tomatenmark, Paprikapulver, Lorbeer und Piment. Guter Majoran macht hier den größten Unterschied, ungewürzte Kutteln schmecken schnell fade. Wer eine klare Brühe ohne Einlage sucht, findet sie bei [Rosół](/de/rezepte/rosol), nicht in diesem Rezept.",
-    shopPl:
-      "Przygotowane flaki wołowe najłatwiej kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo u dobrego rzeźnika, gdzie często są już oczyszczone. Do wywaru potrzebujesz jeszcze włoszczyzny, koncentratu pomidorowego, papryki w proszku, liścia laurowego i ziela angielskiego. Dobry majeranek robi tu największą różnicę, bez przyprawy flaki szybko wychodzą mdłe. Kto szuka klarownego wywaru bez dodatków, powinien sięgnąć po [rosół](/pl/rezepte/rosol), nie po ten przepis.",
-    techniqueDe:
-      "Die Kutteln müssen zuerst vorgekocht und gut abgespült werden, sonst bleibt ein strenger Geruch in der Suppe zurück. Das Gemüse anschwitzen, Paprika und Mark kurz mitrösten, dann mit Brühe auffüllen und lange sanft köcheln lassen, bis die Streifen wirklich weich sind. Der Majoran gehört früh in den Topf, denn er braucht Zeit, um sich zu entfalten, zu spätes Würzen macht die Suppe flach. Nicht sprudelnd kochen und den Schaum regelmäßig abnehmen, das hält die Brühe klar. Das Fond-Gefühl kann an [Rosół](/de/rezepte/rosol) erinnern, doch Einlage und Würzung machen bei Flaki den entscheidenden Unterschied.",
-    techniquePl:
-      "Flaki trzeba najpierw podgotować i dobrze spłukać, inaczej w zupie zostaje ostry zapach. Warzywa zeszklić, paprykę i koncentrat krótko podsmażyć, zalać bulionem i długo, łagodnie gotować, aż paski będą naprawdę miękkie. Majeranek dodaj wcześnie, bo potrzebuje czasu, aby się rozwinąć, za późne doprawienie robi zupę płaską. Nie gotuj gwałtownie i regularnie zbieraj pianę, dzięki temu wywar zostaje klarowny. Wyczucie bulionu może przypominać [rosół](/pl/rezepte/rosol), ale to dodatek i przyprawy odróżniają flaki od klarownej zupy.",
-    serveDe:
-      "Heiß mit frischem Brot oder Kartoffeln servieren. Als deftiger Suppen-Mittelpunkt passt Flaki gut in ein [polnisches Sonntagsessen](/de/blog/sonntagsessen-polnisch), wenn der Tisch nach Wärme und Majoran verlangt. Mehr Zusammenhang liefert der Überblick [Polnische Suppen](/de/blog/polnische-suppen). Reste schmecken am nächsten Tag oft noch runder, einfach erneut erhitzen, abschmecken und bei Bedarf etwas Brühe nachgießen.",
-    servePl:
-      "Podawaj gorące z chlebem lub ziemniakami. Jako treściwa zupa na środku stołu pasuje flaki do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), gdy dom potrzebuje ciepła i majeranku. Szerszy kontekst daje przegląd [polskich zup](/pl/blog/polskie-zupy). Resztki następnego dnia często smakują jeszcze lepiej, wystarczy odgrzać, doprawić i ewentualnie dolać bulionu.",
-    diasporaDe:
-      "In Deutschland sind schon geputzte Kutteln der Schlüssel zu diesem Rezept, denn ohne stundenlanges Putzen bleibt Flaki gut planbar. Fleisch und aromatischer Majoran kommen oft aus dem Polenladen, Gemüse und Tomatenmark aus jedem Supermarkt. Wer die ganze Suppenlandschaft ordnen will, startet beim Überblick [Polnische Suppen](/de/blog/polnische-suppen) und landet hier beim konkreten Topf.",
-    diasporaPl:
-      "W Niemczech kluczem do tego przepisu są już oczyszczone flaki, bo bez wielogodzinnego czyszczenia dania łatwo zaplanować. Mięso i aromatyczny majeranek kupisz w sklepie polskim, warzywa i koncentrat w każdym markecie. Kto chce uporządkować całą rodzinę zup, zaczyna od przeglądu [polskich zup](/pl/blog/polskie-zupy) i trafia tu przy konkretnym garnku.",
-    mistakesDe:
-      "Unzureichend gereinigte Kutteln, zu wenig Majoran und zu hartes Kochen machen Flaki streng im Geruch oder zäh im Biss. Nimm dir Zeit fürs Vorkochen, Spülen und Würzen, das entscheidet mehr als jede Zutatenliste. Verwechsle den Topf außerdem nicht mit [Barszcz](/de/rezepte/barszcz-czerwony), [Żurek](/de/rezepte/zurek) oder [Ogórkowa](/de/rezepte/ogorkowa), die alle einen ganz anderen Charakter haben.",
-    mistakesPl:
-      "Niedostatecznie oczyszczone flaki, za mało majeranku i zbyt gwałtowne gotowanie robią zupę ostrą w zapachu albo łykowatą w kęsie. Daj sobie czas na wstępne gotowanie, płukanie i doprawianie, to decyduje bardziej niż sama lista składników. Nie myl też tego garnka z [barszczem](/pl/rezepte/barszcz-czerwony), [żurkiem](/pl/rezepte/zurek) czy [ogórkową](/pl/rezepte/ogorkowa), które mają zupełnie inny charakter.",
-    variantsDe:
-      "In manchen Häusern kommt mehr Paprika oder etwas Chili in den Topf, andere lassen das Tomatenmark ganz weg für eine hellere Brühe, solche Hausvarianten sollte man ehrlich benennen. [Rosół](/de/rezepte/rosol) bleibt die klare Brühe ohne Einlage, während Flaki die deftige Kuttelsuppe ist. Die frühlingshafte [Botwinka](/de/rezepte/botwinka) hat einen völlig anderen, leichteren Charakter.",
-    variantsPl:
-      "W niektórych domach do garnka trafia więcej papryki albo odrobina chili, inni całkiem pomijają koncentrat pomidorowy dla jaśniejszego wywaru, takie warianty domowe warto uczciwie nazywać. [Rosół](/pl/rezepte/rosol) zostaje klarownym wywarem bez dodatku, a flaki treściwą zupą z flakami. Wiosenna [botwinka](/pl/rezepte/botwinka) ma zupełnie inny, lżejszy charakter.",
+    vibeDe: "herzhaft, mit Majoran und vorgegarten Rinderkutteln",
+    vibePl: "wyraziste, z majerankiem i obgotowanymi flakami",
+    originDe: "Flaki ist eine polnische Kuttelsuppe aus Rinderkutteln, Brühe, Wurzelgemüse und Majoran.",
+    originPl: "Flaki to polska zupa z flaków wołowych, bulionu, warzyw i majeranku.",
+    shopDe: "Vollständig vorgegarte, gereinigte Kutteln kaufen. Rohe Ware ist ein anderes Produkt.",
+    shopPl: "Kup całkowicie obgotowane, oczyszczone flaki. Surowe flaki to inny produkt.",
+    techniqueDe: "Gemüse anschwitzen, Paprika sofort ablöschen, Kutteln in der Brühe weich köcheln, Majoran zum Schluss.",
+    techniquePl: "Warzywa podsmażyć, paprykę od razu podlać, flaki dogotować w bulionie, majeranek na końcu.",
+    serveDe: "Heiß mit Brot. Lorbeer und Piment vorher herausnehmen.",
+    servePl: "Na gorąco z pieczywem. Liść laurowy i ziele angielskie wyjąć.",
+    diasporaDe: "Mit fertiger Brühe und vorgegarten Kutteln ist die Suppe im Alltag machbar. Die Garzeit hängt vom Produkt ab.",
+    diasporaPl: "Na gotowym bulionie i obgotowanych flakach zupa jest wykonalna na co dzień. Czas zależy od produktu.",
+    mistakesDe: "Keine pauschale Extra-Stunde Vorkochen für bereits gegarte Kutteln. Paprika nicht lange in heißem Fett lassen.",
+    mistakesPl: "Nie gotuj obgotowanych flaków automatycznie przez dodatkową godzinę. Papryki nie trzymaj długo na mocnym tłuszczu.",
+    variantsDe: "Diese Seite ist die Brühenversion ohne Mehlschwitze. Pilz- und Tomaten-Regionalvarianten haben keine eigene URL.",
+    variantsPl: "Ta strona to wersja na bulionie bez zasmażki. Warianty z boczniakami i po zamojsku nie mają osobnego adresu.",
+    fullArticleDe: ALM012_ARTICLE_DE,
+    fullArticlePl: ALM012_ARTICLE_PL,
   },
+
   "recipe-schab-pieczony": {
     dishDe: "Schab pieczony",
     dishPl: "Schab pieczony",

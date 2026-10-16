@@ -15,6 +15,8 @@ export type SearchHit = {
   title: string;
   image: string;
   minutes: number;
+  /** Traditional wait shown beside active minutes. Not a validated total time. */
+  waitingNote?: string;
   matchKind: SearchMatchKind;
   matchValue: string;
 };

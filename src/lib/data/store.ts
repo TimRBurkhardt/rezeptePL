@@ -34,7 +34,7 @@ export type AppStore = {
 };
 
 /** Bump when seed content changes so local/prod stores refresh. */
-export const SEED_VERSION = 52;
+export const SEED_VERSION = 64;
 
 const STORE_PATH = path.join(process.cwd(), ".data", "store.json");
 

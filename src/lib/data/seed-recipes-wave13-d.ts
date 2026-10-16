@@ -2,7 +2,7 @@ import type { Recipe } from "@/types/content";
 
 /**
  * Wave 13 Paket D — Ostern-Wurst-Cook (1 Rezept).
- * - recipe-biala-kielbasa — Biała kiełbasa kochen/backen (Cook-Primary)
+ * - recipe-biala-kielbasa — rohe Biała kiełbasa schonend brühen (Cook-Primary)
  *
  * Lexikon post-kielbasa-arten bleibt Arten/Qualität-Owner.
  * Unterscheidet sich von Kaszanka (Blutwurst-Cook) und dunkler Grillkiełbasa.
@@ -18,7 +18,7 @@ export const seedRecipesWave13D: Recipe[] = [
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-biala-kielbasa/6f6f246e-9e55-42ae-99a6-94384e3bdd66.webp",
     prepMinutes: 10,
-    cookMinutes: 35,
+    cookMinutes: 0,
     servings: 4,
     regionIds: [],
     occasionIds: ["occasion-wielkanoc", "occasion-niedziela"],
@@ -33,86 +33,86 @@ export const seedRecipesWave13D: Recipe[] = [
     videoUrl: null,
     translations: {
       de: {
-        title: "Biała kiełbasa",
+        title: "Biała kiełbasa – Polnische Weißwurst richtig zubereiten",
         slug: "biala-kielbasa",
         excerpt:
-          "Helle, frische Weißwurst schonend gegart, klassisch zu Ostern mit Meerrettich und Senf oder in Scheiben als Einlage für Żurek serviert.",
+          "Rohe polnische Weißwurst bei etwa 80–85 °C schonend brühen. Richtwert 20–30 Minuten, je nach Dicke. Im Inneren mindestens 70 °C für 2 Minuten.",
         steps: [
           {
-            text: "Die Biała kiełbasa aus dem Kühlschrank nehmen. Die Hülle prüfen, sie sollte frisch, blassrosa bis grauweiß sein und nicht stark geräuchert oder dunkelbraun wirken. Bei Bedarf in Portionen teilen, ohne die Hülle unnötig aufzuschlitzen.",
-            tip: "Einkauf und Qualitätslesen erklärt der Beitrag zum [Polenladen](/de/blog/polenladen-einkaufen). Welche Wurst wofür geeignet ist, steht ausführlich im [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), hier geht es nur ums Kochen.",
+            text: "Verwende rohe, ungeräucherte Biała kiełbasa, die zum Brühen vorgesehen ist. Prüfe Verpackung, Verbrauchsdatum und Kühlkette. Die Farbe allein ist kein Frischenachweis. Bis zur Zubereitung bleibt die Wurst gekühlt.",
+            tip: "Einkauf im [Polenladen](/de/blog/polenladen-einkaufen). Helle und geräucherte Wurst unterscheidet das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten).",
           },
           {
-            text: "Einen Topf mit Wasser oder leichter Brühe aufsetzen und knapp unter den Siedepunkt erhitzen, ohne dass es sprudelnd kocht. Optional ein Lorbeerblatt und ein paar Pfefferkörner mitgeben.",
+            text: "Gib 1,5 Liter Wasser oder leichte, möglichst salzarme Brühe in einen großen Topf. Füge 1 Lorbeerblatt, 6 schwarze Pfefferkörner und nach Wunsch 2 Pimentkörner hinzu. Erhitze die Flüssigkeit auf ungefähr 80–85 °C. Sie soll heiß sein, aber nicht sprudelnd kochen.",
           },
           {
-            text: "Die Wurst einlegen und 20 bis 30 Minuten bei kleiner Hitze gar ziehen lassen, bis sie durch ist. Zu starkes Kochen lässt die Hülle platzen und das Fleisch trocken werden.",
-            tip: "Als Żurek-Einlage die Wurst separat gar ziehen oder erst spät in die Suppe geben, mehr dazu im Rezept für [Żurek](/de/rezepte/zurek). Die Zakwas-Basis dafür erklärt der [Zakwas-Guide](/de/blog/zakwas-zurek).",
+            text: "Lege die rohen Würste vorsichtig hinein. Sie müssen vollständig bedeckt sein. Halte die Flüssigkeit mit geringer Hitze bei etwa 80–85 °C. Als Richtwert etwa 20–30 Minuten gar ziehen lassen. Die Zeit hängt von Dicke und Ausgangstemperatur ab. Stich die Hüllen nicht unnötig ein.",
           },
           {
-            text: "Für die Ofen-Variante die Wurst bei 180 Grad 15 bis 20 Minuten backen, bis die Oberfläche leicht Farbe annimmt, aber hell bleibt, ganz ohne den Grill-Char einer dunklen Rauchwurst.",
+            text: "Miss die Temperatur im Inneren einer möglichst dicken Wurst mit einem Lebensmittelthermometer. Rohe Wurst muss an allen Stellen mindestens 70 °C für 2 Minuten erreichen. Ist das noch nicht der Fall, weiter garen und erneut messen. Farbe und Uhrzeit allein reichen nicht.",
           },
           {
-            text: "Heiß mit Meerrettich, Senf und Brot servieren, oder in Scheiben zu [Żurek](/de/rezepte/zurek) geben.",
-            tip: "Für den Osterrahmen bleibt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan) der eigentliche Menü-Artikel, hier geht es nur um das Kochen der Wurst selbst.",
+            text: "Nimm die Würste vorsichtig heraus und lass sie kurz abtropfen. Die Hülle soll möglichst unbeschädigt bleiben.",
+          },
+          {
+            text: "Serviere die Biała kiełbasa heiß mit Meerrettich oder Senf und Bauernbrot oder Roggenbrot. Dazu passen gekochte Eier und weitere Ostergerichte.",
+            tip: "Zum Osterfrühstück passt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). In [Żurek](/de/rezepte/zurek) muss rohe Wurst vollständig durchgaren, separat oder in der Suppe.",
           },
         ],
-        seoTitle: "Biała kiełbasa Rezept | Weiße Wurst polnisch | Alemniam",
+        seoTitle: "Biała kiełbasa – Polnische Weißwurst zubereiten",
         seoDescription:
-          "Biała kiełbasa kochen oder backen: hell und schonend gegart, bilingual erklärt, als Ergänzung zum Kiełbasa-Arten-Lexikon.",
+          "Biała kiełbasa richtig zubereiten: Polnische Weißwurst schonend brühen, mit Meerrettich und Senf servieren. Mit Temperatur, Garzeit und Tipps.",
       },
       pl: {
-        title: "Biała kiełbasa",
+        title: "Biała kiełbasa parzona – jak ugotować ją, żeby była soczysta?",
         slug: "biala-kielbasa",
         excerpt:
-          "Świeża biała kiełbasa delikatnie ugotowana, klasycznie na wielkanocnym talerzu z chrzanem i musztardą albo w plastrach jako dodatek do żurku.",
+          "Surową białą kiełbasę parz w wodzie około 80–85 °C. Orientacyjnie 20–30 minut, zależnie od grubości. W środku minimum 70 °C przez 2 minuty.",
         steps: [
           {
-            text: "Wyjmij białą kiełbasę z lodówki. Sprawdź osłonkę, powinna być świeża, bladoróżowa do szarobiałej, a nie mocno wędzona ani ciemnobrązowa. W razie potrzeby podziel na porcje, bez zbędnego nacinania osłonki.",
-            tip: "O zakupach i jakości opowiada wpis o [sklepie polskim](/pl/blog/sklep-polski-zakupy). Która kiełbasa do czego pasuje, znajdziesz w [leksykonie rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), tu chodzi tylko o gotowanie.",
+            text: "Do tego przepisu wybierz surową, niewędzoną białą kiełbasę przeznaczoną do parzenia. Sprawdź termin przydatności, opakowanie i chłodzenie. Do czasu przygotowania trzymaj kiełbasę w lodówce. Sam kolor nie potwierdza świeżości.",
+            tip: "Zakupy w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Czym jasna kiełbasa różni się od wędzonej, opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy).",
           },
           {
-            text: "Zagotuj wodę lub lekki bulion prawie do wrzenia, bez gwałtownego bulgotania. Opcjonalnie dodaj liść laurowy i kilka ziaren pieprzu.",
+            text: "Do dużego garnka wlej 1,5 litra wody lub lekkiego wywaru. Dodaj 1 liść laurowy, 6 ziaren czarnego pieprzu i opcjonalnie 2 ziarna ziela angielskiego. Podgrzej płyn do około 80–85 °C. Woda ma być gorąca, ale nie może gwałtownie wrzeć.",
           },
           {
-            text: "Włóż kiełbasę i gotuj 20 do 30 minut na małym ogniu, aż będzie gotowa. Zbyt mocne gotowanie pęka osłonkę i suszy mięso.",
-            tip: "Jako dodatek do żurku gotuj kiełbasę osobno albo włóż ją późno do zupy, więcej w przepisie na [żurek](/pl/rezepte/zurek). Zakwas do niego opisuje [przewodnik po zakwasie](/pl/blog/zakwas-na-zurek).",
+            text: "Ostrożnie włóż surową kiełbasę do garnka. Wszystkie pętka mają być całkowicie zanurzone. Utrzymuj około 80–85 °C, regulując moc palnika. Orientacyjnie parz 20–30 minut. Czas zależy od grubości i temperatury początkowej. Nie nakłuwaj osłonek bez wyraźnej potrzeby.",
           },
           {
-            text: "W wersji piekarnikowej piecz kiełbasę w 180 stopniach przez 15 do 20 minut, aż powierzchnia lekko się zarumieni, ale zostanie jasna, bez grillowego przypalenia jak przy ciemnej wędzonce.",
+            text: "Termometrem kuchennym zmierz temperaturę w najgrubszej części. Surowa kiełbasa ma w środku osiągnąć minimum 70 °C przez 2 minuty, we wszystkich miejscach. Jeśli tak nie jest, parz dalej i zmierz ponownie. Nie oceniaj gotowości wyłącznie po kolorze albo po czasie.",
           },
           {
-            text: "Podawaj gorącą z chrzanem, musztardą i chlebem, albo w plastrach do [żurku](/pl/rezepte/zurek).",
-            tip: "Kontekst świąteczny opisuje osobno [menu wielkanocne](/pl/blog/menu-wielkanocne), tu w centrum zostaje tylko gotowanie samej kiełbasy.",
+            text: "Gotową kiełbasę wyjmij ostrożnie i odsącz. Podczas wyjmowania nie przekłuwaj osłonki.",
+          },
+          {
+            text: "Podawaj białą kiełbasę na gorąco z chrzanem lub musztardą i chlebem żytnim albo wiejskim. Pasuje też do jajek na twardo i tradycyjnych potraw wielkanocnych.",
+            tip: "Ramy stołu opisuje [menu wielkanocne](/pl/blog/menu-wielkanocne). Do [żurku](/pl/rezepte/zurek) surowa kiełbasa musi być całkowicie ugotowana, osobno albo w zupie.",
           },
         ],
-        seoTitle: "Biała kiełbasa przepis | Gotowanie i pieczenie | Alemniam",
+        seoTitle: "Biała kiełbasa – jak prawidłowo ją parzyć?",
         seoDescription:
-          "Biała kiełbasa: gotowanie lub pieczenie, jasna i delikatna. Dwujęzycznie, jako uzupełnienie leksykonu rodzajów kiełbasy.",
+          "Biała kiełbasa parzona krok po kroku. Sprawdź temperaturę wody, czas parzenia surowej kiełbasy i sposoby podawania z chrzanem oraz musztardą.",
       },
     },
     ingredients: [
       {
         id: "bk-1",
         name: {
-          de: "Biała kiełbasa (frische Weißwurst, ungeräuchert)",
-          pl: "Biała kiełbasa (świeża, niewędzona)",
+          de: "Rohe polnische Weißwurst (Biała kiełbasa surowa)",
+          pl: "Surowa biała kiełbasa",
         },
         amount: 800,
         unit: { de: "g", pl: "g" },
         group: "polish",
         storeHintDe:
-          "Im Polenladen auf blasse Farbe, Frische und Kühlkette achten, keine dunkle Grill- oder Rauchwurst",
-        substitute: {
-          de: "Eine gute frische, helle deutsche Bratwurst funktioniert auch, dann aber ehrlich als solche benennen, der Charakter kann milder sein",
-          pl: "Dobra świeża jasna kiełbasa niemiecka też się nada, ale trzeba to uczciwie nazwać, smak może być łagodniejszy",
-        },
+          "Rohe, ungeräucherte Ware zum Brühen. Verpackung, Datum und Kühlkette prüfen. Farbe allein ist kein Frischenachweis.",
       },
       {
         id: "bk-2",
         name: {
-          de: "Wasser oder leichte Brühe zum Garziehen",
-          pl: "Woda lub lekki bulion do gotowania",
+          de: "Wasser oder leichte, möglichst salzarme Brühe",
+          pl: "Woda lub lekki wywar",
         },
         amount: 1.5,
         unit: { de: "l", pl: "l" },
@@ -120,7 +120,7 @@ export const seedRecipesWave13D: Recipe[] = [
       },
       {
         id: "bk-3",
-        name: { de: "Lorbeerblatt (optional)", pl: "Liść laurowy (opcjonalnie)" },
+        name: { de: "Lorbeerblatt", pl: "Liść laurowy" },
         amount: 1,
         unit: { de: "Stück", pl: "szt." },
         group: "spices",
@@ -128,8 +128,8 @@ export const seedRecipesWave13D: Recipe[] = [
       {
         id: "bk-4",
         name: {
-          de: "Pfeffer ganz (optional)",
-          pl: "Pieprz ziarnisty (opcjonalnie)",
+          de: "Schwarze Pfefferkörner",
+          pl: "Ziarna czarnego pieprzu",
         },
         amount: 6,
         unit: { de: "Körner", pl: "ziaren" },
@@ -137,6 +137,16 @@ export const seedRecipesWave13D: Recipe[] = [
       },
       {
         id: "bk-5",
+        name: {
+          de: "Pimentkörner, optional",
+          pl: "Ziele angielskie, opcjonalnie",
+        },
+        amount: 2,
+        unit: { de: "Körner", pl: "ziarna" },
+        group: "spices",
+      },
+      {
+        id: "bk-6",
         name: {
           de: "Meerrettich oder Senf zum Servieren",
           pl: "Chrzan lub musztarda do podania",
@@ -147,10 +157,10 @@ export const seedRecipesWave13D: Recipe[] = [
         storeHintDe: "Chrzan im Polenladen oder Meerrettich im Supermarkt erhältlich",
       },
       {
-        id: "bk-6",
+        id: "bk-7",
         name: {
-          de: "Brot zum Servieren",
-          pl: "Chleb do podania",
+          de: "Bauernbrot oder Roggenbrot",
+          pl: "Chleb żytni lub wiejski",
         },
         amount: 4,
         unit: { de: "Scheiben", pl: "kromki" },
@@ -158,6 +168,6 @@ export const seedRecipesWave13D: Recipe[] = [
       },
     ],
     createdAt: "2026-07-21T14:00:00.000Z",
-    updatedAt: "2026-07-21T14:00:00.000Z",
+    updatedAt: "2026-10-15T17:10:00.000Z",
   },
 ];

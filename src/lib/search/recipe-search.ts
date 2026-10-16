@@ -1,4 +1,5 @@
 import { familyPath, familyVariantPath, recipePath } from "@/lib/data/recipe-paths";
+import { recipeCardWaitingNote } from "@/lib/recipe/waiting-note";
 import type {
   Cluster,
   Locale,
@@ -274,6 +275,7 @@ export function searchRecipeHits(
         title: item.recipe.translations[locale].title,
         image: item.recipe.coverImage,
         minutes: item.recipe.prepMinutes + item.recipe.cookMinutes,
+        waitingNote: recipeCardWaitingNote(item.recipe.id, locale),
         matchKind: scored.match.kind,
         matchValue: scored.match.value,
         score: scored.score,
@@ -304,6 +306,7 @@ export function searchRecipeHits(
         image: item.family.coverImage || item.defaultRecipe.coverImage,
         minutes:
           item.defaultRecipe.prepMinutes + item.defaultRecipe.cookMinutes,
+        waitingNote: recipeCardWaitingNote(item.defaultRecipe.id, locale),
         matchKind: familyScore.match.kind,
         matchValue: familyScore.match.value,
         score: familyScore.score,
@@ -323,6 +326,7 @@ export function searchRecipeHits(
           item.family.coverImage,
         minutes:
           bestVariant.recipe.prepMinutes + bestVariant.recipe.cookMinutes,
+        waitingNote: recipeCardWaitingNote(bestVariant.recipe.id, locale),
         matchKind: bestVariant.match.kind,
         matchValue: bestVariant.match.value,
         score: bestVariant.score,

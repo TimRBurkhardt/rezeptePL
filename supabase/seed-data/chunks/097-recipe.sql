@@ -3,47 +3,172 @@
 begin;
 
 -- recipe:recipe-kisiel
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kisiel', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kisiel/4907c5d0-2f4e-49d0-b95f-1105eed24779.webp', 10, 15, 4, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'de', 'Kisiel owocowy', 'kisiel', 'Himbeer-Kisiel: eine mit Speisestärke gebundene, halbtransparente Fruchtcreme zum Löffeln, ganz anders als Kompot z suszu oder Kutia.', '[{"text":"Himbeeren, frisch oder aufgetaut, mit 600 ml Wasser und Zucker aufkochen und 5 Minuten köcheln lassen, dann durch ein Sieb streichen, Kerne dabei optional entfernen, sodass ein klarer Fruchtsaft übrig bleibt.","tip":"Das ist eine mit Stärke gebundene Fruchtcreme, kein Trockenobstgetränk wie der [Kompot z suszu](/de/rezepte/kompot-z-suszu). Zum Anlass mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan)."},{"text":"Speisestärke, Kartoffel- oder Maisstärke, mit 100 ml kaltem Wasser glatt rühren. Den heißen Fruchtsaft wieder leicht köcheln lassen, die Stärkemilch unter Rühren einlaufen lassen, bis der Kisiel innerhalb von 1 bis 3 Minuten dicklich und glänzend bindet.","tip":"Stärke und Beeren findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen beschreibt der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de). Nicht zu lange kochen, sonst wird der Kisiel gummiartig."},{"text":"Vom Herd nehmen und abschmecken, Säure mit etwas Zitrone, Süße mit Zucker. Heiß in Gläser oder Schalen füllen, um eine Haut zu vermeiden, entweder Folie direkt auf die Oberfläche legen oder beim Abkühlen leicht umrühren.","tip":"Das ist kein Weizen-Mohn-Dessert, [Kutia](/de/rezepte/kutia) bleibt ein eigenes Gericht. Der Speiseplan bleibt bei Wigilia, hier geht es nur um das Rezept."},{"text":"Warm, lauwarm oder kalt servieren. Optional frische Beeren oder einen Löffel Śmietana dazugeben. Reste abgedeckt im Kühlschrank 1 bis 2 Tage aufbewahren.","tip":"Wer Beeren gegen Johannisbeere oder Erdbeere tauscht, sollte die andere Fruchtlinie im Titel ehrlich benennen."}]'::jsonb, 'Kisiel owocowy, fruchtig-glänzend und halbtransparent, löffelbar, ein Dessert und leichter Abschluss. Das Wort Kisiel gehört zur selben slawischen Wortfamilie wie kisnąć, vergären, und kwas, sauer, und beschrieb ursprünglich etwas völlig anderes als das heutige süße Dessert: eine dicke, sauer geschmeckte Brei-Suppe aus vergorenem Hafer- oder Roggenmehl, die vor allem in der Fastenzeit gegessen wurde und dem altpolnischen Żur eng verwandt war. Adam Mickiewicz erklärt diesen älteren Kisiel in Pan Tadeusz noch als litauische Speise aus Hafer-Sauerteig, und in den östlichen Grenzgebieten hielt sich diese Bedeutung noch lange. Erst am Ende des 19. und zu Beginn des 20. Jahrhunderts, als sich der Kartoffelanbau in Russland und Polen verbreitete, verschob sich der Name zum heutigen, mit Speisestärke gebundenen Fruchtkisiel, weil sich Konsistenz und leichte Säure ähnelten, ohne dass noch fermentiert werden musste. Kisiel owocowy ist hier als Himbeer-Linie zu verstehen, Beeren auskochen, absieben, mit Stärke binden, bis der Topf dicklich-glänzend und halbtransparent ist, kein Trockenobstkompot mit ganzen Fruchtstücken wie [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Weizen-Mohn-Dessert wie [Kutia](/de/rezepte/kutia). An Wigilia verankert ihn der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kisiel', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kisiel/4907c5d0-2f4e-49d0-b95f-1105eed24779.webp', 5, 0, 4, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'de', 'Kisiel – Polnischer Himbeerpudding ohne Pulver', 'kisiel', 'Himbeer-Kisiel mit Kartoffelstärke, ohne Fertigpulver. 400 g Himbeeren, etwa 10–15 Minuten am Herd.', '[{"text":"400 g Himbeeren mit 600 ml Wasser und 60 g Zucker aufkochen und etwa 5 Minuten sanft köcheln lassen, bis die Beeren weich sind. Tiefgekühlte Himbeeren direkt verwenden und vollständig erhitzen."},{"text":"Für einen Kisiel ohne Kerne die Masse durch ein feines Sieb gießen und die Beeren leicht ausdrücken. Es entsteht ein kernfreier Sud, oft noch mit etwas Fruchtfleisch. Wer Stückchen mag, lässt das Passieren weg."},{"text":"40 g Kartoffelstärke mit 100 ml kaltem Wasser glatt rühren. Trockene Stärke nicht in den heißen Sud geben.","tip":"Kartoffelstärke ist hier der Standard. Maisstärke bindet anders. Die Benennung klärt der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de)."},{"text":"Den Sud wieder bis knapp zum Kochen bringen. Die Stärkemischung noch einmal umrühren und unter ständigem Rühren einlaufen lassen. Kurz aufkochen, bis der Kisiel gleichmäßig eindickt und glänzt, dann vom Herd nehmen.","tip":"Nicht lange weiterkochen. Stärke findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Abschmecken. Sehr saure Himbeeren mit etwas Zucker ausgleichen. Nach Wunsch 1 TL Zitronensaft dazugeben. Beim Abkühlen wird die Masse meist fester."},{"text":"Warm in Schalen füllen und sofort servieren oder abkühlen lassen und kalt stellen. Nach Wunsch mit frischen Himbeeren garnieren. Abgedeckt im Kühlschrank innerhalb von ein bis zwei Tagen essen."}]'::jsonb, '## Was ist Kisiel?
 
-## Einkaufen und kochen
+Kisiel ist ein traditionelles polnisches Fruchtdessert, das mit Stärke angedickt wird. Anders als ein Milchpudding besteht der klassische Fruchtkisiel aus Obst, Wasser und Kartoffelstärke.
 
-Himbeeren, frisch oder tiefgekühlt, gibt es im Supermarkt das ganze Jahr. Speisestärke, klassisch Kartoffelstärke, findest du im Backregal oder [Polenladen](/de/blog/polenladen-einkaufen), dazu Zucker, Zitrone und Wasser. Fehlt Himbeere, funktioniert Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt laut [Ersatzprodukte DE](/de/blog/ersatzprodukte-de). Ein Susz-Mix und Weizenkörner gehören hier nicht hin, sonst wird daraus [Kompot z suszu](/de/rezepte/kompot-z-suszu) oder [Kutia](/de/rezepte/kutia), der Anlass-Rahmen bleibt [Wigilia](/de/blog/wigilia-speiseplan).
+Besonders beliebt sind Himbeer-, Erdbeer- und Kirschkisiel. Das Dessert schmeckt warm und gekühlt und lässt sich ohne Fertigpulver kochen. Dieser Kisiel malinowy verwendet echte Himbeeren und wird durch Kartoffelstärke weich und löffelbar. Als leichter Abschluss passt er zu einem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) und auch auf den Tisch am [Heiligabend](/de/blog/wigilia-speiseplan).
 
-Die Frucht zuerst auskochen und absieben, dann die Stärke kalt anrühren und unter Rühren einlaufen lassen, um Klumpen zu vermeiden. Nur kurz dick werden lassen, nicht minutenlang blubbern, sonst wird der Kisiel gummiartig statt seidig. Beim Abschmecken hält Fruchtsäure den Zucker im Gleichgewicht. Direkt abfüllen und eine Haut mit Folie auf der Oberfläche vermeiden, das ist Bindung durch Stärke, kein langes Ziehen von Trockenobst wie bei [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Quell- und Mahlschritt wie bei [Kutia](/de/rezepte/kutia).
+## Zutaten und Zeiten
 
-Kisiel ist schnell und kinderfreundlich: Tiefkühlbeeren, Stärke aus dem Vorrat, zehn Minuten am Herd. Am Vortag kochen und kaltstellen entlastet den Festtag, der Fokus bleibt dieses Rezept, der Menü-Artikel [Wigilia](/de/blog/wigilia-speiseplan) ordnet den Rahmen. Stärke-Typen und fehlende Beeren klärt ehrlich der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de), Zutaten findest du im [Polenladen](/de/blog/polenladen-einkaufen).
+Für etwa 4 Portionen:
 
-## Am Tisch
+- 400 g Himbeeren, frisch oder tiefgekühlt
+- 600 ml Wasser für die Früchte
+- 100 ml kaltes Wasser für die Stärke
+- 60 g Zucker, je nach Süße der Früchte
+- 40 g Kartoffelstärke
+- Optional: 1 TL Zitronensaft
 
-Warm, lauwarm oder kalt in Glas oder Schale servieren, löffelbar, halbtransparent, mit klarer Beerenfarbe. Optional frische Beeren oder Śmietana dazugeben. Als leichter Abschluss passt er neben den [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan), ohne den Menü-Artikel zu ersetzen. Wer ein dunkles Trockenobst-Getränk möchte, findet es bei [Kompot z suszu](/de/rezepte/kompot-z-suszu), wer Getreide mit Mohn sucht, bei [Kutia](/de/rezepte/kutia).
+Vorbereitung etwa 5 Minuten. Am Herd etwa 10–15 Minuten. Zusammen etwa 15–20 Minuten, ohne das Abkühlen. 60 g Zucker sind ein Ausgangswert für diese Himbeeren und noch nicht in einer eigenen Kostprobe bestätigt. Sehr saure Früchte brauchen mehr, sehr süße weniger.
 
-Wer Kisiel mit [Kompot z suszu](/de/rezepte/kompot-z-suszu) verwechselt, erwartet ein Trockenobst-Getränk mit ganzen Fruchtstücken statt einer Fruchtcreme, wer ihn mit [Kutia](/de/rezepte/kutia) gleichsetzt, vermisst Weizen und Mohn völlig. Klumpig eingerührte Stärke und zu langes Kochen ruinieren die seidige Textur, die den Kisiel eigentlich ausmacht.
+## Warum Kartoffelstärke?
 
-Johannisbeere macht den Kisiel säuerlicher, Erdbeere milder, gemischte Beeren ergeben eine bunte Variante. Dünner gelingt er als Trink-Kisiel, dicker fast wie ein Pudding. Passende Nachbarn sind [Kompot z suszu](/de/rezepte/kompot-z-suszu) und [Kutia](/de/rezepte/kutia), Orientierung geben [Wigilia](/de/blog/wigilia-speiseplan), der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte DE](/de/blog/ersatzprodukte-de).', 'Kisiel Rezept | Fruchtkisiel polnisch | Alemniam', 'Kisiel owocowy: Himbeer-Fruchtkisiel mit Speisestärke, anders als Kompot z suszu oder Kutia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'pl', 'Kisiel owocowy', 'kisiel', 'Kisiel malinowy: owocowa masa zagęszczona skrobią, półprzezroczysta i do łyżki, zupełnie inne danie niż kompot z suszu czy kutia.', '[{"text":"Maliny, świeże lub rozmrożone, zagotuj z 600 ml wody i cukrem, gotuj 5 minut, potem przecedź przez sito, pestki opcjonalnie usuń, tak żeby został klarowny sok.","tip":"To owocowa masa ze skrobią, nie napój z suszu jak [kompot z suszu](/pl/rezepte/kompot-z-suszu). Więcej o okazji w [menu wigilijnym](/pl/blog/menu-wigilijne)."},{"text":"Skrobię ziemniaczaną lub kukurydzianą rozetrzyj ze 100 ml zimnej wody. Sok ponownie doprowadź do lekkiego wrzenia, wlej zawiesinę skrobi, mieszając, aż kisiel zgęstnieje i nabierze połysku, zwykle w 1 do 3 minut.","tip":"Skrobię i owoce znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zamienniki opisują [zamienniki składników](/pl/blog/zamienniki-skladnikow). Nie gotuj za długo, bo kisiel zrobi się gumowaty."},{"text":"Zdejmij z ognia i dopraw, kwas cytryną, słodycz cukrem. Przelej gorący do szklanek lub miseczek, żeby uniknąć kożucha, połóż folię na powierzchni albo lekko mieszaj podczas studzenia.","tip":"To nie deser zbożowy, [kutia](/pl/rezepte/kutia) zostaje osobnym daniem. Plan stołu opisuje menu wigilijne, tu chodzi tylko o przepis."},{"text":"Podawaj ciepły, letni lub zimny. Opcjonalnie dodaj świeże owoce lub łyżkę śmietany. Resztki trzymaj przykryte w lodówce 1 do 2 dni.","tip":"Kto zamieni maliny na porzeczkę lub truskawkę, powinien uczciwie nazwać w tytule inną linię owocową."}]'::jsonb, 'Kisiel owocowy, owocowo-błyszczący i półprzezroczysty, do łyżki, deser i lekki finał. Słowo kisiel należy do tej samej słowiańskiej rodziny co kisnąć i kwas, i pierwotnie opisywało coś zupełnie innego niż dzisiejszy słodki deser: gęstą, kwaśną papkę-zupę z zakwaszonej mąki owsianej lub żytniej, jedzoną głównie w czasie postu i bliską staropolskiemu żurowi. Adam Mickiewicz w Panu Tadeuszu opisuje ten starszy kisiel jako potrawę litewską z rozczynu owsianego, a na Kresach Wschodnich to znaczenie zachowało się jeszcze długo. Dopiero na przełomie XIX i XX wieku, wraz z rozpowszechnieniem uprawy ziemniaka w Rosji i Polsce, nazwa przesunęła się na dzisiejszy kisiel owocowy zagęszczany skrobią ziemniaczaną, bo konsystencja i lekka kwaskowość były podobne, a fermentacja stała się niepotrzebna. Kisiel owocowy w tym przepisie to linia malinowa, owoce wygotować, przecedzić, spiąć skrobią, aż masa będzie gęsta, błyszcząca i półprzezroczysta, to nie kompot z suszu z całymi owocami jak [kompot z suszu](/pl/rezepte/kompot-z-suszu) i nie deser pszenno-makowy jak [kutia](/pl/rezepte/kutia). Na Wigilii porządkuje go [menu wigilijne](/pl/blog/menu-wigilijne).
+Kartoffelstärke ist die typische Zutat für polnischen Kisiel. Sie gibt eine glatte, leicht durchscheinende, gelartige Konsistenz. Maisstärke dickt ebenfalls an, die Textur kann aber anders ausfallen. Für diese Fassung bleibt es bei Kartoffelstärke. Im polnischen Küchengebrauch meint mąka ziemniaczana gewöhnlich Kartoffelstärke. Auf deutschen Packungen die Zutatenliste prüfen. Beides findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), die Benennung erklärt auch der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de).
 
-## Zakupy i gotowanie
+## Kisiel selber machen
 
-Maliny, świeże lub mrożone, znajdziesz w markecie przez cały rok. Skrobia, klasycznie ziemniaczana, jest w dziale mąk lub [sklepie polskim](/pl/blog/sklep-polski-zakupy), do tego cukier, cytryna i woda. Brak malin zastąpi porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa według [zamienników](/pl/blog/zamienniki-skladnikow). Mieszanka suszu i pszenica nie mają tu miejsca, inaczej dryfuje w stronę [kompotu z suszu](/pl/rezepte/kompot-z-suszu) lub [kutii](/pl/rezepte/kutia), rama okazji zostaje w [menu wigilijnym](/pl/blog/menu-wigilijne).
+Die Himbeeren mit 600 ml Wasser und dem Zucker aufkochen. Etwa fünf Minuten sanft köcheln, bis die Beeren weich sind und Saft abgeben. Tiefgekühlte Himbeeren können direkt in den Topf. Sie sollen vollständig erhitzt werden.
 
-Owoce najpierw ugotuj i przecedź, potem skrobię rozetrzyj na zimno i wlej mieszając, żeby uniknąć grudek. Zagęszczaj tylko krótko, nie burz minutami, inaczej kisiel zrobi się gumowaty, a nie aksamitny. Przy doprawianiu kwas owoców balansuje cukier. Przelej od razu i unikaj kożucha, kładąc folię na powierzchni, to wiązanie skrobią, nie długie gotowanie suszu jak w [kompocie z suszu](/pl/rezepte/kompot-z-suszu) i nie moczenie oraz mielenie jak w [kutii](/pl/rezepte/kutia).
+Für einen feinen Kisiel ohne Kerne die Masse durch ein feines Sieb gießen und die Beeren mit einem Löffel leicht ausdrücken. Es bleibt ein kernfreier Fruchtsud, oft mit etwas Fruchtfleisch, nicht zwingend ein klarer Saft. Wer Stückchen mag, lässt das Passieren weg.
 
-Kisiel jest szybki i przyjazny dzieciom: mrożone owoce, skrobia ze spiżarni, dziesięć minut przy kuchence. Ugotowanie dzień wcześniej i schłodzenie odciąża święto, tu zostaje ten przepis, ramę daje [menu wigilijne](/pl/blog/menu-wigilijne). Typy skrobi i brak owoców uczciwie wyjaśniają [zamienniki składników](/pl/blog/zamienniki-skladnikow), składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+40 g Kartoffelstärke mit den restlichen 100 ml kaltem Wasser glatt rühren. Die Mischung soll dünn und ohne Klümpchen sein. Trockene Stärke nie direkt in den heißen Sud geben.
 
-## Przy stole
+Den Sud wieder bis knapp zum Kochen erhitzen. Die Stärkemischung unmittelbar vorher noch einmal umrühren, weil sie sich absetzt. Langsam unter ständigem Rühren einlaufen lassen. Kurz aufkochen lassen, bis der Kisiel gleichmäßig eindickt und glänzt. Dann vom Herd nehmen. Nicht lange kräftig weiterkochen.
 
-Podawaj ciepły, letni lub zimny, w szklance lub miseczce, do łyżki, półprzezroczysty, z jasnym kolorem owoców. Opcjonalnie dodaj świeże owoce lub śmietanę. Jako lekki finał pasuje obok [menu wigilijnego](/pl/blog/menu-wigilijne), bez zastępowania artykułu o okazji. Napój z suszu znajdziesz w [kompocie z suszu](/pl/rezepte/kompot-z-suszu), zboże z makiem w [kutii](/pl/rezepte/kutia).
+Vorsichtig probieren. Sehr saure Himbeeren mit etwas Zucker ausgleichen. Für einen frischeren Geschmack den Teelöffel Zitronensaft dazugeben. Beim Abkühlen wird die Masse meist fester.
 
-Kto myli kisiel z [kompotem z suszu](/pl/rezepte/kompot-z-suszu), oczekuje napoju z całymi owocami zamiast owocowej masy, kto zrównuje go z [kutią](/pl/rezepte/kutia), zupełnie pomija pszenicę i mak. Skrobia wsypana w grudkach i za długie gotowanie niszczą aksamitną teksturę, która stanowi sedno tego deseru.
+Warm in vier Schalen oder Gläser füllen und sofort servieren oder abkühlen lassen und kalt stellen. Nach Wunsch mit frischen Himbeeren garnieren.
 
-Porzeczka daje wersję bardziej kwaskową, truskawka łagodniejszą, mieszanka jagód wariant kolorowy. Rzadszy wychodzi jak napój, gęstszy przypomina budyń. Pasujący sąsiedzi to [kompot z suszu](/pl/rezepte/kompot-z-suszu) i [kutia](/pl/rezepte/kutia), orientację dają [menu wigilijne](/pl/blog/menu-wigilijne), [sklep polski](/pl/blog/sklep-polski-zakupy) i [zamienniki składników](/pl/blog/zamienniki-skladnikow).', 'Kisiel przepis | Kisiel owocowy | Alemniam', 'Kisiel owocowy: malinowy kisiel ze skrobią, inny niż kompot z suszu i kutia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+## Konsistenz
+
+Ein gelungener Kisiel ist glatt, fruchtig und weich genug für den Löffel. Mit 40 g Kartoffelstärke, 400 g Himbeeren und 700 ml Wasser entsteht ein gut gebundener Dessertkisiel. Für eine dünnere Fassung bei einem weiteren Versuch etwas weniger Stärke nehmen. Wie viel Frucht im Sieb bleibt und wie lange der Kisiel abkühlt, ändert die Festigkeit.
+
+Klümpchen entstehen, wenn Stärke direkt in heiße Flüssigkeit kommt oder beim Eingießen nicht gerührt wird. Deshalb zuerst in kaltem Wasser anrühren und unter Rühren einlaufen lassen.
+
+## Andere Früchte
+
+Das Grundprinzip funktioniert auch mit Erdbeeren, Johannisbeeren, Blaubeeren oder entkernten Kirschen. Süße, Säure und Wassergehalt unterscheiden sich. Zucker und bei Bedarf die Stärke an die Sorte anpassen. Die Mengen hier gelten für Himbeeren. Dafür gibt es keine eigenen Seiten.
+
+## Aufbewahren
+
+Nach dem Kochen zügig abkühlen, abgedeckt in den Kühlschrank stellen und möglichst innerhalb von ein bis zwei Tagen essen. Beim Abkühlen kann die Oberfläche fester und die Masse kompakter werden. Das ist bei einem stärkegebundenen Dessert üblich.
+
+## Häufige Fragen
+
+### Ist Kisiel dasselbe wie deutscher Pudding?
+
+Kisiel ist meist ein Fruchtdessert auf Wasser- oder Saftbasis. Klassischer deutscher Pudding enthält häufig Milch.
+
+### Kann man Kisiel ohne Fertigpulver kochen?
+
+Ja. Es reichen Früchte, Wasser, Zucker und Kartoffelstärke.
+
+### Was ist der Unterschied zwischen Kartoffelstärke und Kartoffelmehl?
+
+Im polnischen Gebrauch bezeichnet mąka ziemniaczana gewöhnlich Kartoffelstärke. Bei deutschen Produkten die Zutatenliste lesen.
+
+### Kann man gefrorene Himbeeren verwenden?
+
+Ja. Sie werden mit Wasser und Zucker vollständig aufgekocht.
+
+### Warum wird Kisiel beim Abkühlen dicker?
+
+Die Stärkestruktur verändert sich beim Abkühlen und macht das Dessert oft fester.
+
+### Kann ich einen Kisiel ohne Kerne machen?
+
+Ja. Den gekochten Sud vor dem Andicken durch ein feines Sieb streichen.
+
+### Ist selbst gemachter Kisiel glutenfrei?
+
+Himbeeren, Wasser, Zucker und reine Kartoffelstärke enthalten von diesen Zutaten her kein Gluten. Bei Zöliakie zusätzlich die Kennzeichnung und mögliche Kreuzkontamination prüfen.
+', 'Kisiel Rezept – Polnischer Himbeerpudding', 'Kisiel Rezept mit Himbeeren und Kartoffelstärke: So gelingt der polnische Fruchtpudding ohne Fertigpulver, ohne Klümpchen und mit fruchtigem Geschmack.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'pl', 'Kisiel malinowy – domowy przepis bez proszku', 'kisiel', 'Kisiel malinowy ze skrobi ziemniaczanej, bez gotowego proszku. 400 g malin, około 10–15 minut przy kuchence.', '[{"text":"400 g malin zagotuj z 600 ml wody i 60 g cukru. Gotuj na małym ogniu około 5 minut, aż owoce zmiękną. Mrożone maliny wrzucasz bez rozmrażania."},{"text":"Na kisiel bez pestek przetrzyj owoce przez drobne sitko. Zostaje przecier, często z częścią miąższu. Kto lubi kawałki, pomija ten krok."},{"text":"40 g skrobi ziemniaczanej wymieszaj ze 100 ml zimnej wody. Suchej skrobi nie wsypuj do gorącego wywaru.","tip":"Tu zostaje skrobia ziemniaczana. Kukurydziana daje inny efekt. Nazwy porównują [zamienniki](/pl/blog/zamienniki-skladnikow)."},{"text":"Wywar podgrzej prawie do wrzenia. Zawiesinę zamieszaj i wlewaj przy ciągłym mieszaniu. Krótko zagotuj, aż kisiel zgęstnieje i się błyszczy, potem zdejmij z ognia.","tip":"Nie gotuj długo. Skrobię znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Spróbuj. Do kwaśnych malin dodaj cukru. Jeśli chcesz, dodaj 1 łyżeczkę soku z cytryny. Po ostudzeniu kisiel zwykle gęstnieje."},{"text":"Rozlej do miseczek i podawaj na ciepło albo po schłodzeniu. Możesz dołożyć świeże maliny. Przykryty deser zjedz w ciągu jednego do dwóch dni."}]'::jsonb, '## Domowy kisiel malinowy
+
+Kisiel malinowy to prosty deser z owoców, wody, cukru i skrobi ziemniaczanej. Ma delikatną, lekko galaretowatą konsystencję i owocowy smak. Podajesz go na ciepło albo po schłodzeniu.
+
+W tym przepisie są prawdziwe maliny, więc kisiel ma naturalny smak i kolor. Pasuje jako lekki deser do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), a także na stół przy [Wigilii](/pl/blog/menu-wigilijne).
+
+## Składniki i czas
+
+Na około 4 porcje:
+
+- 400 g malin, świeżych lub mrożonych
+- 600 ml wody do owoców
+- 100 ml zimnej wody do skrobi
+- 60 g cukru, do smaku
+- 40 g skrobi ziemniaczanej, czyli mąki ziemniaczanej
+- Opcjonalnie: 1 łyżeczka soku z cytryny
+
+Przygotowanie około 5 minut. Gotowanie około 10–15 minut. Razem około 15–20 minut, bez chłodzenia. 60 g cukru to punkt wyjścia dla tych malin i nie zostało jeszcze sprawdzone w osobnej próbie. Kwaśniejsze owoce potrzebują więcej, słodsze mniej.
+
+## Jaka skrobia?
+
+W tradycyjnych przepisach używa się skrobi ziemniaczanej. Daje gładką, lekko przejrzystą konsystencję. Skrobia kukurydziana też zagęszcza, ale wynik może być inny. Tu zostajemy przy ziemniaczanej. W kuchni polskiej mąka ziemniaczana zwykle oznacza właśnie skrobię. Na niemieckich opakowaniach sprawdzaj skład. Kupisz ją w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Nazwy porównuje też artykuł o [zamiennikach](/pl/blog/zamienniki-skladnikow).
+
+## Jak zrobić kisiel?
+
+Maliny, 600 ml wody i cukier zagotuj. Gotuj na małym ogniu około pięciu minut, aż owoce zmiękną i puszczą sok. Mrożone maliny wrzucasz bez rozmrażania. Mają się w garnku dobrze podgrzać.
+
+Na gładki kisiel bez pestek przetrzyj owoce przez drobne sitko i wyciśnij miąższ łyżką. Zostaje przecier bez pestek, często z częścią miąższu, niekoniecznie klarowny sok. Kto lubi kawałki, pomija ten krok.
+
+40 g skrobi wymieszaj ze 100 ml zimnej wody na jednolitą zawiesinę. Suchej skrobi nie wsypuj do wrzątku.
+
+Wywar ponownie podgrzej, aż będzie bardzo gorący. Zawiesinę zamieszaj tuż przed wlaniem, bo skrobia opada na dno. Wlewaj powoli i cały czas mieszaj. Doprowadź do krótkiego zagotowania, aż kisiel zgęstnieje i lekko się błyszczy. Zdejmij z ognia. Nie gotuj długo na dużym ogniu.
+
+Spróbuj. Do kwaśnych malin dodaj cukru. Łyżeczka soku z cytryny podkreśla kwaskowość. Po wystudzeniu kisiel zwykle gęstnieje.
+
+Rozlej do czterech miseczek. Podawaj na ciepło albo po schłodzeniu w lodówce. Możesz dołożyć kilka świeżych malin.
+
+## Konsystencja i grudki
+
+Dobry kisiel jest gładki i na tyle miękki, że je się go łyżką. 40 g skrobi, 400 g malin i 700 ml wody dają dość gęsty deser. Na rzadszą wersję przy kolejnej próbie weź mniej skrobi. To, ile miąższu zostanie na sitku i jak długo deser stygnie, zmienia gęstość.
+
+Grudki biorą się stąd, że sucha skrobia trafia do gorącego płynu albo że przy wlewaniu nikt nie miesza. Najpierw rozprowadź ją w zimnej wodzie.
+
+## Inne owoce
+
+Ta sama zasada działa z truskawkami, wiśniami bez pestek, borówkami i porzeczkami. Owoce różnią się wodą i kwasem, więc cukier, a czasem i skrobię, dopasuj do odmiany. Podane ilości są dla malin. Osobnych stron dla innych owoców tu nie ma.
+
+## Przechowywanie
+
+Po ugotowaniu ostudź deser, przykryj i włóż do lodówki. Najlepiej zjedz go w ciągu jednego do dwóch dni. Przy chłodzeniu może zgęstnieć, a na wierzchu pojawić się cieńsza warstwa. Przy deserze na skrobi to zwykła rzecz.
+
+## Najczęstsze pytania
+
+### Czy kisiel można zrobić bez gotowego proszku?
+
+Tak. Wystarczą owoce, woda, cukier i skrobia ziemniaczana.
+
+### Czy kisiel malinowy można zrobić z mrożonek?
+
+Tak. Mrożone maliny zagotuj z wodą i cukrem, zanim dodasz skrobię.
+
+### Dlaczego kisiel jest rzadki?
+
+Za mało skrobi, za dużo płynu albo mieszanka po dodaniu skrobi nie została krótko zagotowana.
+
+### Dlaczego kisiel po ostudzeniu jest gęstszy?
+
+Skrobia po podgrzaniu tworzy strukturę, która podczas chłodzenia może jeszcze tężeć.
+
+### Czy kisiel musi zawierać żelatynę?
+
+Nie. Tradycyjny kisiel owocowy zagęszcza skrobia, nie żelatyna.
+
+### Czy kisiel i budyń to to samo?
+
+Nie. Kisiel najczęściej powstaje z owoców i wody. Budyń zwykle zawiera mleko.
+', 'Kisiel malinowy – prosty przepis domowy', 'Kisiel malinowy z prawdziwych owoców i mąki ziemniaczanej. Zobacz, jak zrobić domowy kisiel bez proszku, grudek i zbędnych dodatków.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kisiel';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 0, 400, 'g', 'g', 'Himbeeren (frisch oder TK)', 'Maliny (świeże lub mrożone)', 'produce', 'Supermarkt TK ganzjährig, frisch saisonal', 'Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt', 'Porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 1, 700, 'ml', 'ml', 'Wasser', 'Woda', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 2, 80, 'g', 'g', 'Zucker', 'Cukier', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 3, 40, 'g', 'g', 'Speisestärke (Kartoffel- oder Mais)', 'Skrobia (ziemniaczana lub kukurydziana)', 'polish', 'Polenladen oder Backregal, Kartoffelstärke klassisch', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 4, 1, 'TL', 'łyżeczka', 'Zitronensaft (optional)', 'Sok z cytryny (opcjonalnie)', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 0, 400, 'g', 'g', 'Himbeeren (frisch oder TK)', 'Maliny (świeże lub mrożone)', 'produce', 'Frisch oder tiefgekühlt. Tiefgekühlt direkt in den Topf.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 1, 600, 'ml', 'ml', 'Wasser für die Himbeeren', 'Woda do malin', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 2, 100, 'ml', 'ml', 'Kaltes Wasser für die Stärke', 'Zimna woda do skrobi', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 3, 60, 'g', 'g', 'Zucker', 'Cukier', 'pantry', 'Ausgang 60 g. Nach der Süße der Himbeeren anpassen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 4, 40, 'g', 'g', 'Kartoffelstärke', 'Skrobia ziemniaczana', 'polish', 'Nicht Maisstärke. Auf der Packung Kartoffelstärke.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 5, 1, 'TL', 'łyżeczka', 'Zitronensaft, optional', 'Sok z cytryny, opcjonalnie', 'produce', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kisiel';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kisiel', 'occasion-wigilia'), ('recipe-kisiel', 'occasion-niedziela'), ('recipe-kisiel', 'category-suess'), ('recipe-kisiel', 'category-vegetarisch'), ('recipe-kisiel', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 

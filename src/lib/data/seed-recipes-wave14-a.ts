@@ -15,8 +15,8 @@ export const seedRecipesWave14A: Recipe[] = [
     status: "published",
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-wuzetka/af352ac0-8bba-44dd-a4d2-8bb8d02e6865.webp",
-    prepMinutes: 45,
-    cookMinutes: 35,
+    prepMinutes: 40,
+    cookMinutes: 0,
     servings: 12,
     regionIds: [],
     occasionIds: ["occasion-niedziela"],
@@ -30,64 +30,96 @@ export const seedRecipesWave14A: Recipe[] = [
     videoUrl: null,
     translations: {
       de: {
-        title: "Wuzetka",
+        title: "Wuzetka – Polnische Schoko-Sahne-Torte",
         slug: "wuzetka",
         excerpt:
-          "Polnische Schoko-Sahne-Torte aus dunklem Kakao-Biskuit, dicker Sahnefüllung und glänzender Schoko-Glasur, ein Warschauer Bäckerei-Klassiker, klar zu unterscheiden von der Blätterteig-Napoleonka sowie von Sernik und Szarlotka.",
+          "Aktive Vorbereitung etwa 40 Minuten. Backen als Richtwert 25–30 Minuten bei 180 °C. Danach auskühlen und mindestens 3–4 Stunden kühlen. Diese Zeiten sind noch nicht nachgebacken.",
         steps: [
           {
-            text: "Für den Kakao-Biskuit Eier mit Zucker schaumig schlagen, Mehl und Kakao vorsichtig unterheben. In eine gefettete Rechteckform (ca. 20×30 cm) geben und bei 180 °C etwa 25–30 Minuten backen, bis der Spieß trocken kommt. Auskühlen lassen, horizontal einmal durchschneiden.",
-            tip: "Das ist dunkler Kakao-Biskuit und kein Blätterteig, [Napoleonka](/de/rezepte/napoleonka) bleibt ein ganz anderes Rezept. Gutes Kakaopulver und Vanille bekommst du oft günstiger im [Polenladen](/de/blog/polenladen-einkaufen).",
+            text: "Den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Den Boden einer rechteckigen Form von etwa 20 × 30 cm mit Backpapier auslegen. Eier und Zucker sollen nicht eiskalt sein.",
           },
           {
-            text: "Sahne sehr kalt steif schlagen, leicht süßen (Puderzucker) und optional mit etwas Gelatine oder Speisestärke stabilisieren. Untere Biskuithälfte leicht mit Kaffee oder Kakao-Milch bepinseln, dicke Sahne-Schicht gleichmäßig streichen, zweite Hälfte daraufsetzen. Fest andrücken.",
-            tip: "Zwischen Blätterteig gehört Vanillecreme, das wäre [Napoleonka](/de/rezepte/napoleonka), und mit Quark hätte die Torte eher etwas von [Sernik](/de/rezepte/sernik).",
+            text: "Die 6 Eier mit 180 g Zucker mehrere Minuten aufschlagen, bis eine helle, deutlich voluminöse und dicklich-schaumige Masse entsteht. Der Biskuit enthält kein Backpulver. Das Volumen kommt von der eingearbeiteten Luft.",
           },
           {
-            text: "Für die Glasur Kuvertüre oder dunkle Schokolade mit etwas Butter oder Sahne schmelzen, über die kalte Torte gießen und glatt streichen. Mindestens 2–3 Stunden kühlen, besser über Nacht, bis der Schnitt sauber ist.",
-            tip: "Apfelkuchen vom Blech bleibt bei [Szarlotka](/de/rezepte/szarlotka). Zum Kaffee nach dem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) passt die Wuzetka besonders gut.",
+            text: "120 g Mehl Type 405 und 40 g Backkakao vermischen, sieben und portionsweise mit einem Teigschaber unter die Eimasse heben. Nicht kräftig rühren.",
+            tip: "Was Type 405 bedeutet, steht bei den [Mehltypen](/de/blog/mehltypen-deutschland). Kakao findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).",
           },
           {
-            text: "Mit einem scharfen Messer in Rechtecke schneiden und kalt servieren, klassisch mit einem optionalen Sahnetupfer obendrauf. Reste halten sich gekühlt zwei bis drei Tage, vor dem Servieren die Glasur bei Bedarf kurz glattstreichen.",
-            tip: "Falls gute Sahne oder Kakao fehlen, findest du ehrliche Alternativen unter [Ersatzprodukte DE](/de/blog/ersatzprodukte-de), ohne dass die Torte ihren Charakter verliert.",
+            text: "Den Teig in die Form füllen und auf der mittleren Schiene etwa 25–30 Minuten backen. Gegen Ende soll an einem Holzstäbchen aus der Mitte kein flüssiger Teig hängen. Den Biskuit vollständig auskühlen lassen und waagerecht in zwei möglichst gleich dicke Böden schneiden.",
+          },
+          {
+            text: "500 ml kalte Schlagsahne in eine saubere, möglichst gekühlte Schüssel geben. 40 g Puderzucker mit 2 Päckchen Sahnesteif vermischen und nach Packungsanleitung einarbeiten. Nur so lange schlagen, bis die Creme standfest und glatt ist. Etwa vier bis fünf Esslöffel für die Dekoration abnehmen und sofort kalt stellen.",
+          },
+          {
+            text: "Den unteren Boden auf eine Platte oder zurück in die Form legen und mit etwa der Hälfte von 80 ml abgekühltem, ungesüßtem schwarzem Tee sparsam tränken. Wer die optionale Variante macht, streicht jetzt eine dünne Schicht glattes Pflaumenmus darauf.",
+          },
+          {
+            text: "Die übrige Sahne gleichmäßig verteilen. Den zweiten Boden vorsichtig auflegen, ohne stark zu drücken. Mit dem restlichen Tee leicht tränken. Den Kuchen kalt stellen, während die Glasur entsteht.",
+          },
+          {
+            text: "150 g dunkle Schokolade mit 30 g Butter langsam über einem warmen Wasserbad schmelzen. Kein Wasser in die Schokolade, nicht überhitzen. Glatt rühren, etwas abkühlen lassen, bis die Masse noch fließt, aber nicht mehr heiß ist, und auf den oberen Boden streichen.",
+          },
+          {
+            text: "Die Wuzetka mindestens 3 bis 4 Stunden kühlen, damit die Sahne fester wird und die Glasur sich stabilisiert. Länger kühlen gibt oft ein saubereres Schnittbild.",
+          },
+          {
+            text: "Mit einem scharfen, kurz erwärmten und abgetrockneten Messer etwa 12 Stücke schneiden und die Klinge dazwischen reinigen. Aus der zurückbehaltenen Sahne einen kleinen Tupfer auf jedes Stück spritzen. Gekühlt servieren.",
+            tip: "Zum Kaffee nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch). Blätterteig mit Vanillecreme ist [Napoleonka](/de/rezepte/napoleonka), nicht dieser Kuchen.",
           },
         ],
-        seoTitle: "Wuzetka Rezept | Schoko-Sahne-Torte polnisch | Alemniam",
+        seoTitle: "Wuzetka Rezept – Polnische Schoko-Sahne-Torte",
         seoDescription:
-          "Wuzetka backen: Kakao-Biskuit, Sahnefüllung, Schoko-Glasur. Bilingual, klar unterschieden von Napoleonka, Sernik und Szarlotka.",
+          "Wuzetka Rezept: Polnische Schoko-Sahne-Torte mit Kakao-Biskuit, luftiger Sahnecreme und Schokoglasur. Mit Backzeit, Kühlzeit und Tipps.",
       },
       pl: {
-        title: "Wuzetka",
+        title: "Wuzetka – klasyczne ciasto W-Z z bitą śmietaną",
         slug: "wuzetka",
         excerpt:
-          "Polski tort czekoladowo-śmietankowy z ciemnego biszkoptu kakaowego, gęstej śmietany i błyszczącej polewy, warszawski klasyk cukierniczy, wyraźnie inny niż napoleonka z ciasta francuskiego oraz niż sernik i szarlotka.",
+          "Aktywne przygotowanie około 40 minut. Pieczenie orientacyjnie 25–30 minut w 180 °C. Potem studzenie i minimum 3–4 godziny w lodówce. Tych czasów jeszcze nie sprawdzono wypiekiem.",
         steps: [
           {
-            text: "Na biszkopt kakaowy ubij jajka z cukrem na puszysto, delikatnie wmieszaj mąkę i kakao. Przełóż do natłuszczonej formy prostokątnej (ok. 20×30 cm) i piecz w 180 °C ok. 25–30 min, aż patyczek będzie suchy. Ostudź, przekrój poziomo na pół.",
-            tip: "To ciemny biszkopt kakaowy, a nie ciasto francuskie, [napoleonka](/pl/rezepte/napoleonka) to zupełnie inny przepis. Dobre kakao i wanilię kupisz często taniej w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
+            text: "Rozgrzej piekarnik do 180 °C z grzaniem góra–dół. Dno prostokątnej formy około 20 × 30 cm wyłóż papierem do pieczenia.",
           },
           {
-            text: "Bardzo zimną śmietankę ubij na sztywno, lekko osłodź (cukier puder) i opcjonalnie ustabilizuj żelatyną lub skrobią. Dolną połowę biszkoptu lekko skrop kawą lub kakao z mlekiem, nałóż grubą warstwę śmietany, przykryj drugą połową. Dociskaj równo.",
-            tip: "Między płatami ciasta francuskiego jest krem waniliowy, to byłaby [napoleonka](/pl/rezepte/napoleonka), a z twarogiem wyszedłby raczej [sernik](/pl/rezepte/sernik).",
+            text: "6 jajek ubij z 180 g cukru przez kilka minut, aż masa będzie jasna, gęsta i wyraźnie większa. Biszkopt nie zawiera proszku do pieczenia. Objętość bierze się z powietrza.",
           },
           {
-            text: "Na polewę rozpuść czekoladę z odrobiną masła lub śmietanki, wylej na zimny tort i wygładź. Chłodź co najmniej 2–3 godziny, lepiej przez noc, aż krojenie będzie czyste.",
-            tip: "Jabłecznik z blachy zostaje przy [szarlotce](/pl/rezepte/szarlotka). Do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny) wuzetka pasuje wyjątkowo dobrze.",
+            text: "120 g mąki typu 405 wymieszaj z 40 g kakao, przesiej i dodawaj partiami, delikatnie szpatułką. Nie mieszaj długo.",
+            tip: "Co znaczy typ 405, opisuje tekst o [typach mąki](/pl/blog/typy-maki-w-niemczech). Kakao często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
           },
           {
-            text: "Ostrym nożem kroić w prostokąty i podawać na zimno, klasycznie z opcjonalnym czubkiem śmietany na wierzchu. Resztki trzymają się w chłodzie dwa do trzech dni, przed podaniem polewę w razie potrzeby krótko wygładź.",
-            tip: "Gdy brakuje dobrej śmietanki lub kakao, uczciwe zamienniki znajdziesz pod [zamiennikami składników](/pl/blog/zamienniki-skladnikow), bez utraty charakteru ciasta.",
+            text: "Przelej masę do formy i piecz na środkowym poziomie około 25–30 minut. Patyczek ze środka nie powinien mieć surowego ciasta. Biszkopt całkowicie wystudź i przekrój poziomo na dwa możliwie równe blaty.",
+          },
+          {
+            text: "500 ml zimnej śmietanki wlej do czystej, najlepiej schłodzonej miski. 40 g cukru pudru wymieszaj z 2 opakowaniami stabilizatora i dodaj według opakowania. Ubijaj tylko do gładkiego, sztywnego kremu. Odłóż około czterech do pięciu łyżek do dekoracji i włóż od razu do lodówki.",
+          },
+          {
+            text: "Dolny blat ułóż na paterze albo z powrotem w formie i nasącz go oszczędnie około połową z 80 ml ostudzonej, niesłodzonej czarnej herbaty. Przy wersji z powidłami posmaruj go cienką warstwą.",
+          },
+          {
+            text: "Rozłóż pozostały krem równo. Drugi blat połóż ostrożnie, bez mocnego dociskania. Wierzch skrop resztą herbaty. Na czas polewy trzymaj ciasto w lodówce.",
+          },
+          {
+            text: "150 g gorzkiej czekolady rozpuść powoli z 30 g masła w kąpieli wodnej. Woda nie może wpaść do czekolady, a masa nie może się przegrzać. Wymieszaj, chwilę przestudź, aż polewa płynie, ale nie jest gorąca, i rozprowadź ją na wierzchu.",
+          },
+          {
+            text: "Wstaw wuzetkę do lodówki na minimum 3–4 godziny, aż krem stężeje, a polewa się ustabilizuje. Dłuższe chłodzenie często daje równiejszy przekrój.",
+          },
+          {
+            text: "Pokrój ciasto ostrym, lekko ogrzanym i osuszonym nożem na około 12 kawałków. Między cięciami wyczyść nóż. Z odłożonego kremu wyciśnij mały kleks na każdy kawałek. Podawaj schłodzone.",
+            tip: "Do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Ciasto francuskie z kremem waniliowym to [napoleonka](/pl/rezepte/napoleonka), nie to ciasto.",
           },
         ],
-        seoTitle: "Wuzetka przepis | Tort czekoladowo-śmietankowy | Alemniam",
+        seoTitle: "Wuzetka – przepis na klasyczne ciasto W-Z",
         seoDescription:
-          "Wuzetka w domu: biszkopt kakaowy, śmietana, polewa. Dwujęzycznie, jasno różna od napoleonki, sernika i szarlotki.",
+          "Wuzetka z kakaowym biszkoptem, bitą śmietaną i polewą czekoladową. Sprawdź składniki, czas pieczenia, chłodzenie i porady krok po kroku.",
       },
     },
     ingredients: [
       {
         id: "wz-1",
-        name: { de: "Eier", pl: "Jajka" },
+        name: { de: "Eier, Größe M", pl: "Jajka, rozmiar M" },
         amount: 6,
         unit: { de: "Stück", pl: "szt." },
         group: "dairy",
@@ -101,7 +133,7 @@ export const seedRecipesWave14A: Recipe[] = [
       },
       {
         id: "wz-3",
-        name: { de: "Mehl", pl: "Mąka" },
+        name: { de: "Weizenmehl Type 405", pl: "Mąka pszenna, typ 405" },
         amount: 120,
         unit: { de: "g", pl: "g" },
         group: "pantry",
@@ -109,8 +141,8 @@ export const seedRecipesWave14A: Recipe[] = [
       {
         id: "wz-4",
         name: {
-          de: "Kakaopulver (ungesüßt)",
-          pl: "Kakao (niesłodzone)",
+          de: "Ungesüßtes Backkakaopulver",
+          pl: "Gorzkie kakao bez cukru",
         },
         amount: 40,
         unit: { de: "g", pl: "g" },
@@ -120,8 +152,8 @@ export const seedRecipesWave14A: Recipe[] = [
       {
         id: "wz-5",
         name: {
-          de: "Schlagsahne (sehr kalt)",
-          pl: "Śmietanka do ubijania (bardzo zimna)",
+          de: "Kalte Schlagsahne, mindestens 30 % Fett",
+          pl: "Śmietanka kremówka, minimum 30% tłuszczu",
         },
         amount: 500,
         unit: { de: "ml", pl: "ml" },
@@ -140,8 +172,8 @@ export const seedRecipesWave14A: Recipe[] = [
       {
         id: "wz-7",
         name: {
-          de: "Dunkle Schokolade / Kuvertüre (Glasur)",
-          pl: "Czekolada gorzka / couverture (polewa)",
+          de: "Dunkle Schokolade oder Zartbitterkuvertüre",
+          pl: "Gorzka czekolada lub kuwertura",
         },
         amount: 150,
         unit: { de: "g", pl: "g" },
@@ -160,20 +192,40 @@ export const seedRecipesWave14A: Recipe[] = [
       {
         id: "wz-9",
         name: {
-          de: "Kaffee oder Kakao-Milch zum Tränken (optional)",
-          pl: "Kawa lub kakao z mlekiem do nasączenia (opcjonalnie)",
+          de: "Sahnesteif",
+          pl: "Stabilizator do śmietany",
+        },
+        amount: 2,
+        unit: { de: "Päckchen", pl: "opakowania" },
+        group: "pantry",
+        storeHintDe:
+          "Jedes Päckchen nach Herstellerangabe für 250 ml Sahne. Keine rohe Speisestärke.",
+      },
+      {
+        id: "wz-10",
+        name: {
+          de: "Abgekühlter ungesüßter schwarzer Tee",
+          pl: "Ostudzona niesłodzona czarna herbata",
         },
         amount: 80,
         unit: { de: "ml", pl: "ml" },
         group: "other",
-        substitute: {
-          de: "Weglassen, dann wird der Biskuit etwas trockener, das im Rezept ehrlich benennen",
-          pl: "Pominąć, wtedy biszkopt będzie nieco suchszy, warto to uczciwie napisać",
+      },
+      {
+        id: "wz-11",
+        name: {
+          de: "Glattes Pflaumenmus, optional",
+          pl: "Gładkie powidła śliwkowe, opcjonalnie",
         },
+        amount: 100,
+        unit: { de: "g", pl: "g" },
+        group: "pantry",
+        storeHintDe:
+          "Optional, etwa 100–150 g für eine dünne Schicht. Nicht zwingend.",
       },
     ],
     createdAt: "2026-07-21T12:00:00.000Z",
-    updatedAt: "2026-07-21T12:00:00.000Z",
+    updatedAt: "2026-10-15T17:40:00.000Z",
   },
   {
     id: "recipe-drozdzowka",

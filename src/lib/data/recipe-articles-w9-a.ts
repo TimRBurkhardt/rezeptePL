@@ -3,6 +3,11 @@
  * E merges into recipe-articles.ts FACTS map — do not import here until Integrator.
  */
 
+import {
+  ALM010_ARTICLE_DE,
+  ALM010_ARTICLE_PL,
+} from "./recipe-copy/alm-010-zeberka";
+
 export type W9ArticleFacts = {
  dishDe: string;
  dishPl: string;
@@ -22,42 +27,32 @@ export type W9ArticleFacts = {
  mistakesPl: string;
  variantsDe: string;
  variantsPl: string;
+ fullArticleDe?: string;
+ fullArticlePl?: string;
 };
 
 export const W9_FACTS_A: Record<string, W9ArticleFacts> = {
  "recipe-zeberka": {
  dishDe: "Żeberka pieczone",
  dishPl: "Żeberka pieczone",
- vibeDe: "ofenwarm, majeranek-würzig, knusprig am Rand",
- vibePl: "z pieca, majerankowo-korzenne, chrupiące na brzegach",
- originDe:
- "Żeberka pieczone sind schlicht das, was der Name sagt: Schweinerippchen aus dem Ofen, meist in einer Marinade aus Senf und [Majoran](/de/blog/majeranek). Anders als beim geschmorten [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), bei dem Würfelfleisch lange in Flüssigkeit gart, übernimmt hier die trockene Ofenhitze die Arbeit, während Marinade und etwas Flüssigkeit in der Form das Austrocknen verhindern. Der Senf in der Marinade macht dabei mehr als nur würzen, denn seine Säure lockert leicht die äußeren Fleischfasern, sodass sich Aromen besser festsetzen und die Kruste beim Backen gleichmäßiger bräunt. Rippchenmarinaden mit Honig oder Senf sind in vielen europäischen Küchen verbreitet, weil sie günstiges, bindegewebsreiches Fleisch mit langer, geduldiger Hitze in etwas Zartes verwandeln, ganz ohne Grill oder Räucherofen. In polnischen Haushalten stehen Żeberka oft als ruhige Alternative zum [Kotlet schabowy](/de/rezepte/kotlet-schabowy) auf dem Sonntagstisch, weil der Ofen fast von allein arbeitet, während man sich um Beilagen und Gäste kümmert.",
- originPl:
- "Żeberka pieczone to dokładnie to, co obiecuje nazwa: żeberka wieprzowe z piekarnika, najczęściej w marynacie z musztardą i [majerankiem](/pl/blog/majeranek-leksykon). W przeciwieństwie do duszonego [gulaszu wieprzowego](/pl/rezepte/gulasz-wieprzowy), gdzie mięso w kostce długo gotuje się w płynie, tutaj pracę wykonuje sucha temperatura piekarnika, a marynata i odrobina płynu w naczyniu chronią mięso przed wysuszeniem. Musztarda w marynacie robi więcej niż tylko przyprawia, bo jej kwasowość delikatnie rozluźnia zewnętrzne włókna mięsa, dzięki czemu aromaty lepiej się wchłaniają, a skórka podczas pieczenia równiej się rumieni. Marynaty miodowo-musztardowe do żeberek są popularne w wielu kuchniach europejskich, bo zamieniają tanie, bogate w tkankę łączną mięso w coś kruchego dzięki długiej, cierpliwej temperaturze, bez grilla czy wędzarni. W polskich domach żeberka bywają spokojną alternatywą dla [kotleta schabowego](/pl/rezepte/kotlet-schabowy) na niedzielnym stole, bo piekarnik pracuje niemal sam, a czas zostaje na dodatki i gości.",
- shopDe:
- "Nimm Schweinerippchen von der Fleischtheke, möglichst gleichmäßig geschnitten und mit etwas Fett, damit sie beim langen Backen nicht austrocknen. Dazu Senf, getrockneter Majoran, der im Polenladen oft aromatischer ist als abgepackte Ware, Knoblauch, Öl, Salz und Pfeffer. Mehr zu Herkunft und Einkauf von Gewürzen steht im [Polenladen-Einkaufsguide](/de/blog/polenladen-einkaufen). Einen Schmortopf brauchst du hier nicht, eine stabile Auflaufform oder ein Blech mit Gitter reicht völlig aus.",
- shopPl:
- "Weź żeberka wieprzowe z lady mięsnej, najlepiej równo pokrojone i z odrobiną tłuszczu, żeby nie wyschły podczas długiego pieczenia. Do tego musztarda, majeranek suszony, który w sklepie polskim bywa aromatyczniejszy niż paczkowany, czosnek, olej, sól i pieprz. Więcej o pochodzeniu i zakupie przypraw znajdziesz w [przewodniku po sklepie polskim](/pl/blog/sklep-polski-zakupy). Garnek do duszenia nie jest tu potrzebny, wystarczy solidne naczynie żaroodporne albo blacha z rusztem.",
- techniqueDe:
- "Tupfe die Rippchen trocken, reibe die Marinade großzügig ein und gib ihnen Zeit im Kühlschrank, damit Senf und Majoran wirklich einziehen können. Backe bei mittlerer Hitze mit etwas Flüssigkeit in der Form, wende die Rippchen zwischendurch und lasse sie erst am Ende bei höherer Hitze knusprig werden. Entscheidend ist die Geduld, nicht die Uhr, denn zu heiß und zu früh macht die Oberfläche trocken, während der Kern noch zäh bleibt.",
- techniquePl:
- "Osusz żebra papierowym ręcznikiem, natrzyj je hojnie marynatą i daj im czas w lodówce, żeby musztarda i majeranek naprawdę wniknęły w mięso. Piecz w średniej temperaturze z odrobiną płynu w naczyniu, przewracaj je od czasu do czasu i dopiero na końcu podnieś temperaturę, żeby brzegi zrobiły się chrupiące. Liczy się cierpliwość, nie zegar, bo zbyt gorąco i zbyt wcześnie wysusza powierzchnię, zanim środek zdąży zmięknąć.",
- serveDe:
- "Am besten heiß mit Kartoffeln, Kraut oder einem einfachen Salat servieren. Als ruhiger Fleisch-Mittelpunkt passt das Gericht gut in den Rahmen des [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch), weil der Ofen die meiste Arbeit übernimmt. Wer am selben Tag lieber paniert, bleibt beim [Kotlet schabowy](/de/rezepte/kotlet-schabowy) als eigenem Gericht. Reste am nächsten Tag im Ofen statt in der Mikrowelle aufwärmen, sonst trocknen sie schnell aus.",
- servePl:
- "Najlepiej podawać na gorąco z ziemniakami, kapustą lub prostą surówką. Jako spokojny, mięsny środek stołu pasuje do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), bo piekarnik wykonuje większość pracy sam. Kto tego samego dnia woli panierować, zostaje przy [kotlecie schabowym](/pl/rezepte/kotlet-schabowy) jako osobnym daniu. Resztki odgrzewaj następnego dnia w piekarniku, a nie w mikrofalówce, bo inaczej szybko wysychają.",
- diasporaDe:
- "In Deutschland ist das Gericht oft einfacher als gedacht: Rippchen gibt es im Supermarkt, Majoran im Gewürzregal oder im [Polenladen](/de/blog/polenladen-einkaufen), und der Ofen übernimmt anschließend die Zeit. Viele marinieren am Samstagabend und backen erst am Sonntag, was den Tag spürbar entlastet. Wer lieber im Topf schmort, findet passende Anregungen im [Dutch-Oven-Guide](/de/blog/dutch-oven-kaufberatung), auch wenn dieses Rezept ganz auf den Ofen setzt.",
- diasporaPl:
- "W Niemczech danie bywa prostsze, niż się wydaje: żeberka kupisz w markecie, majeranek na półce z przyprawami albo w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a piekarnik sam zajmie się resztą czasu. Wiele osób marynuje w sobotni wieczór, a piecze dopiero w niedzielę, co wyraźnie odciąża dzień. Kto woli dusić w garnku, znajdzie inspirację w [przewodniku po garnku do duszenia](/pl/blog/garnek-do-duszenia), choć ten przepis stawia właśnie na piekarnik.",
- mistakesDe:
- "Eine zu kurze Marinierzeit, ein zu heißer Ofen ohne jede Flüssigkeit in der Form und zu mageres Fleisch ohne Fettrand machen die Rippchen trocken statt saftig. Verwechsle das Gericht auch nicht mit [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), denn dort zählen Würfelfleisch und lange Schmorzeit im Topf, nicht Knochen und trockene Ofenhitze.",
- mistakesPl:
- "Zbyt krótkie marynowanie, zbyt gorący piekarnik bez odrobiny płynu w naczyniu i zbyt chude mięso bez tłuszczu sprawiają, że żeberka wychodzą suche zamiast soczyste. Nie myl ich też z [gulaszem wieprzowym](/pl/rezepte/gulasz-wieprzowy), bo tam liczy się mięso w kostce i długie duszenie w garnku, a nie kość i sucha temperatura piekarnika.",
- variantsDe:
- "Beliebt sind eine Honig-Senf-Glasur als Hausvariante, etwas Chili für Schärfe oder die Zubereitung auf dem Grill statt im Ofen, was eine ganz andere, rauchigere Textur ergibt. [Rolada śląska](/de/rezepte/rolada-slaska) ist eine geschmorte Roulade und damit ein völlig anderes Sonntagsgericht, kein Ersatz für Rippchen. Der [Kotlet schabowy](/de/rezepte/kotlet-schabowy) bleibt der panierte Nachbar auf demselben Menüplatz.",
- variantsPl:
- "Popularna jest glazura miodowo-musztardowa jako wariant domowy, odrobina chili dla ostrości albo pieczenie na grillu zamiast w piekarniku, co daje zupełnie inną, bardziej dymną teksturę. [Rolada śląska](/pl/rezepte/rolada-slaska) to duszona rolada i zupełnie inne danie niedzielne, a nie zamiennik żeberek. [Kotlet schabowy](/pl/rezepte/kotlet-schabowy) zostaje panierowanym sąsiadem na tym samym miejscu w menu.",
+ vibeDe: "abgedeckt im Ofen, danach kurz gebräunt",
+ vibePl: "najpierw pod przykryciem, na końcu krótko zrumienione",
+ originDe: "Żeberka pieczone sind Schweinerippchen aus dem Ofen. Zur Garführung dieser Menge steht hier die abgedeckte Form.",
+ originPl: "Żeberka pieczone to żeberka wieprzowe z piekarnika. Przy tej ilości pieczemy je najpierw pod przykryciem.",
+ shopDe: "1,2 kg fleischige Rippchen, 3 EL Senf, 2 TL Majoran, 3 Knoblauchzehen, 2 EL Rapsöl, 1½ TL Salz, 1 TL Pfeffer, 150 ml Wasser oder Brühe. Nicht abwaschen.",
+ shopPl: "1,2 kg mięsistych żeberek, 3 łyżki musztardy, 2 łyżeczki majeranku, 3 ząbki czosnku, 2 łyżki oleju rzepakowego, 1½ łyżeczki soli, 1 łyżeczka pieprzu, 150 ml wody lub bulionu. Nie myć pod wodą.",
+ techniqueDe: "Mindestens eine Stunde kalt marinieren. Etwa 90–110 Minuten bei 170 °C abgedeckt, Richtwert und noch nicht nachgebacken. Innen mindestens 70 °C für zwei Minuten. Danach 10–20 Minuten bräunen.",
+ techniquePl: "Minimum godzina w lodówce. Orientacyjnie 90–110 minut w 170 °C pod przykryciem, jeszcze bez wypieku próbnego. W środku co najmniej 70 °C przez dwie minuty. Potem 10–20 minut rumienienia.",
+ serveDe: "Etwa fünf Minuten ruhen lassen. Kartoffeln, Kapusta, Buraczki oder Surówka. Reste zwei bis drei Tage gekühlt, beim Aufwärmen durcherhitzen.",
+ servePl: "Około pięciu minut odpoczynku. Ziemniaki, kapusta, buraczki albo surówka. Resztki dwa do trzech dni w lodówce, przed podaniem dokładnie podgrzać.",
+ diasporaDe: "Die aktive Vorbereitung dauert etwa 20 Minuten. Marinieren, Backen und Ruhen stehen daneben, nicht in einer Summe von 115 Minuten.",
+ diasporaPl: "Aktywne przygotowanie trwa około 20 minut. Marynowanie, pieczenie i odpoczynek są obok, nie w jednej sumie 115 minut.",
+ mistakesDe: "Rohes Fleisch nicht abwaschen. Knoblauch und Öl gehören in die Marinade. Senf macht die Rippchen nicht von allein weich. Eine braune Kruste ist keine Garprobe.",
+ mistakesPl: "Surowego mięsa nie myjemy pod wodą. Czosnek i olej wchodzą do marynaty. Musztarda sama nie zmiękcza żeberek. Rumiana skórka nie jest próbą gotowości.",
+ variantsDe: "Honig verändert die Bräunung und ist hier nicht die Grundfassung. Chili und Schmoren haben keine eigene Seite.",
+ variantsPl: "Miód zmienia rumienienie i nie jest w tej wersji. Chili i duszenie nie mają tu osobnej strony.",
+ fullArticleDe: ALM010_ARTICLE_DE,
+ fullArticlePl: ALM010_ARTICLE_PL,
  },
  "recipe-rolada-slaska": {
  dishDe: "Rolada śląska",

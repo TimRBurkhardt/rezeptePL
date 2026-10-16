@@ -49,6 +49,7 @@ export function SearchHitRow({
           <span>{matchLabel}</span>
           <span className="recipe-search__time">
             {t("minutes", { count: hit.minutes })}
+            {hit.waitingNote ? ` · ${hit.waitingNote}` : ""}
           </span>
         </span>
       </span>

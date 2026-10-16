@@ -16,7 +16,7 @@ import {
 } from "@/lib/data/repository";
 import { familyVariantPath, recipePath } from "@/lib/data/recipe-paths";
 import { getRecipeRatingSummary } from "@/lib/data/recipe-ratings";
-import { breadcrumbJsonLd, recipeJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, faqPageJsonLd, parseFaqFromMarkdown, recipeJsonLd } from "@/lib/seo/jsonld";
 import {
   recipeDocumentMetadata,
   standaloneRecipePaths,
@@ -147,6 +147,7 @@ export default async function RecipePage({
     listClusters(),
     getRecipeRatingSummary(recipe.id),
   ]);
+  const faqLd = faqPageJsonLd(parseFaqFromMarkdown(article));
   const jsonLd = [
     recipeJsonLd(recipe, locale, url, clusters, rating),
     breadcrumbJsonLd([
@@ -154,6 +155,7 @@ export default async function RecipePage({
       { name: tNav("recipes"), url: `${siteUrl()}/${locale}/rezepte` },
       { name: recipeTitle, url },
     ]),
+    ...(faqLd ? [faqLd] : []),
   ];
 
   return (

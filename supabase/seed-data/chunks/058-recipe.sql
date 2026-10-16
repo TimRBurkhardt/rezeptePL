@@ -3,54 +3,211 @@
 begin;
 
 -- recipe:recipe-flaki
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-flaki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-flaki/b12717f8-dc1b-4cf6-9b11-eeb535d8dafc.webp', 40, 120, 6, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-majeranek', 'post-polenladen', 'post-sonntagsessen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'de', 'Flaki', 'flaki', 'Flaki ist die deftige polnische Kuttelsuppe mit viel Majeranek, ein langsam gekochter Sonntagsklassiker mit jahrhundertealter Geschichte.', '[{"text":"Kutteln (vorbereitet gekauft oder gut gereinigt) in feine Streifen schneiden. In leicht gesalzenem Wasser 45 bis 60 Minuten vorkochen, abgießen und mit klarem Wasser abspülen, damit die Suppe später mild statt streng schmeckt.","tip":"Fertig geputzte Rinderkutteln bekommst du oft frischer und günstiger im [Polenladen](/de/blog/polenladen-einkaufen), das erspart dir zu Hause viel Arbeit und Geruch in der Küche."},{"text":"In einem großen Topf Zwiebel, Karotte, Sellerie und Lauch in etwas Fett anschwitzen. Paprika und etwas Tomatenmark kurz mitrösten, dann mit Brühe auffüllen.","tip":"Das Fond-Gefühl erinnert an [Rosół](/de/rezepte/rosol), doch hier geht es um eine kräftige Kuttelsuppe und nicht um eine klare Sonntagsbrühe."},{"text":"Kutteln, Lorbeer, Piment und reichlich [Majeranek](/de/blog/majeranek) zugeben. Sanft 60 bis 90 Minuten köcheln lassen, bis die Kutteln weich sind, dann mit Salz, Pfeffer und nach Belieben etwas Paprikapulver abschmecken.","tip":"Gib den Majoran früh genug hinzu, damit er richtig ziehen kann, sonst bleibt die Suppe am Ende flach im Geschmack."},{"text":"Heiß mit frischem Brot servieren. Einen Überblick über die ganze Suppenfamilie gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen).","tip":"Verwechsle Flaki nicht mit [Barszcz](/de/rezepte/barszcz-czerwony), [Żurek](/de/rezepte/zurek) oder [Ogórkowa](/de/rezepte/ogorkowa): Rote Bete, Sauerteig und Gurke geben jeweils einen völlig anderen Charakter."}]'::jsonb, 'Flaki, deftig, majeranek-würzig, stundenlang geköchelt, sonntäglich. Flaki gehören zu den ältesten Gerichten der polnischen Küche: Schon im 14. Jahrhundert stand die Kuttelsuppe auf dem Tisch, und König Władysław II. Jagiełło soll sie zu seinen Lieblingsspeisen gezählt haben. Der Name kommt vom polnischen Wort flak für Eingeweide, das wiederum vom deutschen Fleck (Flecken, Stück) abstammt, weshalb die Suppe im Deutschen früher auch Flecksuppe hieß. Die alte polnische Küche würzte kräftig, oft sogar mit teurem Safran, heute trägt vor allem reichlich [Majeranek](/de/blog/majeranek) den Geschmack. Traditionell kam Flaki bei Hochzeiten auf den Tisch und gilt bis heute als bewährtes Mittel gegen den Kater nach einer langen Feier. Das ist ausdrücklich kein [Barszcz](/de/rezepte/barszcz-czerwony), kein [Żurek](/de/rezepte/zurek) und keine [Ogórkowa](/de/rezepte/ogorkowa): Rote Bete, Sauerteig und Kiszone-Gurke geben jeweils einen ganz anderen Charakter, während Flaki über zarte Kuttelstreifen und Majoran funktioniert. Einen Überblick über die ganze Suppenfamilie gibt der Beitrag [Polnische Suppen](/de/blog/polnische-suppen).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-flaki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-flaki/b12717f8-dc1b-4cf6-9b11-eeb535d8dafc.webp', 20, 0, 6, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-majeranek', 'post-polenladen', 'post-sonntagsessen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'de', 'Flaki – Polnische Kuttelsuppe mit Majoran', 'flaki', 'Polnische Kuttelsuppe mit vollständig vorgegarten Rinderkutteln, Gemüse und Majoran. Köcheln etwa 45–75 Minuten, je nach Produkt.', '[{"text":"Prüfe die Packung: Für dieses Rezept brauchst du gereinigte, vollständig vorgegarte Rinderkutteln. Große Stücke in etwa 5 mm breite Streifen schneiden. Ein zusätzliches Vorkochen in Wasser ist kein Pflichtschritt für jedes vorgegarte Produkt.","tip":"Rohe oder nur geputzte Kutteln brauchen eine eigene, längere Vorbereitung. Im [Polenladen](/de/blog/polenladen-einkaufen) steht oft flaki wołowe gotowane auf der Packung."},{"text":"Zwiebeln und Petersilienwurzel schälen und fein würfeln. Karotten und Knollensellerie schälen und klein schneiden. Den Lauch gründlich putzen und in dünne Ringe schneiden."},{"text":"2 EL Rapsöl oder Schweineschmalz erhitzen. Die Zwiebeln etwa 3 Minuten glasig dünsten. Karotten, Sellerie, Petersilienwurzel und Lauch dazugeben und 3 bis 4 Minuten anschwitzen, ohne stark zu bräunen."},{"text":"2 EL Tomatenmark kurz mitdünsten. 1½ TL edelsüßes Paprikapulver einrühren und sofort mit etwas Brühe ablöschen.","tip":"Paprika wird bitter, wenn es lange in sehr heißem Fett bleibt."},{"text":"Die restlichen 2 l Rinderbrühe angießen. Kuttelstreifen, 2 Lorbeerblätter und 4 Pimentkörner dazugeben. Aufkochen, dann die Hitze senken."},{"text":"Etwa 30 Minuten sanft köcheln lassen und die Kutteln prüfen. Sie sollen weich sein, nicht hart oder gummiartig. Je nach Produkt weitere 15 bis 45 Minuten garen. Bei Bedarf heiße Brühe oder Wasser angießen.","tip":"45 bis 75 Minuten sind ein Richtwert für vorgegarte Ware und noch nicht an einem konkreten Produkt nachgekocht."},{"text":"1 EL getrockneten Majoran zwischen den Fingern zerreiben und einrühren. ¼ TL Pfeffer und nach Wunsch eine Prise Muskat, Ingwer oder scharfes Paprika dazugeben. 5 bis 10 Minuten ziehen lassen. Salz vorsichtig dosieren, weil die Brühe schon salzig sein kann.","tip":"Zum Majoran mehr im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Lorbeer und Piment möglichst entfernen. Heiß servieren, dazu Brot oder Brötchen. Reste zügig abkühlen, abgedeckt im Kühlschrank innerhalb von zwei bis drei Tagen verbrauchen und vor dem Servieren gründlich erhitzen."}]'::jsonb, '## Was sind Flaki?
 
-## Einkaufen und kochen
+Flaki, auch Flaczki wołowe genannt, sind eine traditionelle polnische Suppe aus fein geschnittenen Rinderkutteln, kräftiger Fleischbrühe, Wurzelgemüse und Gewürzen.
 
-Vorbereitete Rinderkutteln bekommst du am einfachsten im [Polenladen](/de/blog/polenladen-einkaufen) oder an einer guten Fleischtheke, oft sind sie dort schon geputzt. Für die Brühe brauchst du außerdem Suppengrün, Tomatenmark, Paprikapulver, Lorbeer und Piment. Guter Majoran macht hier den größten Unterschied, ungewürzte Kutteln schmecken schnell fade. Wer eine klare Brühe ohne Einlage sucht, findet sie bei [Rosół](/de/rezepte/rosol), nicht in diesem Rezept.
+Besonders typisch sind Majoran, schwarzer Pfeffer, Piment und Lorbeer. Je nach Familienrezept kommen auch Ingwer, Muskatnuss, Paprika oder eine leichte Mehlschwitze dazu. Was Majoran in der polnischen Küche leistet, steht im [Majoran-Lexikon](/de/blog/majeranek).
 
-Die Kutteln müssen zuerst vorgekocht und gut abgespült werden, sonst bleibt ein strenger Geruch in der Suppe zurück. Das Gemüse anschwitzen, Paprika und Mark kurz mitrösten, dann mit Brühe auffüllen und lange sanft köcheln lassen, bis die Streifen wirklich weich sind. Der Majoran gehört früh in den Topf, denn er braucht Zeit, um sich zu entfalten, zu spätes Würzen macht die Suppe flach. Nicht sprudelnd kochen und den Schaum regelmäßig abnehmen, das hält die Brühe klar. Das Fond-Gefühl kann an [Rosół](/de/rezepte/rosol) erinnern, doch Einlage und Würzung machen bei Flaki den entscheidenden Unterschied.
+Die Suppe ist herzhaft, würzig und durch die Kuttelstreifen sättigend. Sie wird in Polen oft zu Familienfeiern und an Feiertagen gegessen, auch im Rahmen eines [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch).
 
-In Deutschland sind schon geputzte Kutteln der Schlüssel zu diesem Rezept, denn ohne stundenlanges Putzen bleibt Flaki gut planbar. Fleisch und aromatischer Majoran kommen oft aus dem Polenladen, Gemüse und Tomatenmark aus jedem Supermarkt. Wer die ganze Suppenlandschaft ordnen will, startet beim Überblick [Polnische Suppen](/de/blog/polnische-suppen) und landet hier beim konkreten Topf.
+Diese Variante verwendet bereits gereinigte und vollständig vorgegarte Rinderkutteln sowie fertige Rinderbrühe. Rohe Kutteln brauchen eine andere, deutlich längere Vorbereitung und sind mit diesem Zeitplan nicht abgedeckt.
 
-## Am Tisch
+## Zutaten und Zeiten
 
-Heiß mit frischem Brot oder Kartoffeln servieren. Als deftiger Suppen-Mittelpunkt passt Flaki gut in ein [polnisches Sonntagsessen](/de/blog/sonntagsessen-polnisch), wenn der Tisch nach Wärme und Majoran verlangt. Mehr Zusammenhang liefert der Überblick [Polnische Suppen](/de/blog/polnische-suppen). Reste schmecken am nächsten Tag oft noch runder, einfach erneut erhitzen, abschmecken und bei Bedarf etwas Brühe nachgießen.
+Für etwa 6 Portionen:
 
-Unzureichend gereinigte Kutteln, zu wenig Majoran und zu hartes Kochen machen Flaki streng im Geruch oder zäh im Biss. Nimm dir Zeit fürs Vorkochen, Spülen und Würzen, das entscheidet mehr als jede Zutatenliste. Verwechsle den Topf außerdem nicht mit [Barszcz](/de/rezepte/barszcz-czerwony), [Żurek](/de/rezepte/zurek) oder [Ogórkowa](/de/rezepte/ogorkowa), die alle einen ganz anderen Charakter haben.
+- 800 g gereinigte, vollständig vorgegarte Rinderkutteln, in Streifen
+- 2 Liter kräftige Rinderbrühe
+- 2 mittelgroße Zwiebeln
+- 2 Karotten, etwa 200 g
+- 100 g Knollensellerie
+- 1 kleine Petersilienwurzel, etwa 80 g
+- ½ kleine Stange Lauch, etwa 80 g
+- 2 EL Tomatenmark
+- 1½ TL edelsüßes Paprikapulver
+- 1 EL getrockneter Majoran
+- 2 Lorbeerblätter
+- 4 Pimentkörner
+- 2 EL Rapsöl oder Schweineschmalz
+- ¼ TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack
+- Optional: je eine kleine Prise Muskatnuss, gemahlener Ingwer oder scharfes Paprikapulver
 
-In manchen Häusern kommt mehr Paprika oder etwas Chili in den Topf, andere lassen das Tomatenmark ganz weg für eine hellere Brühe, solche Hausvarianten sollte man ehrlich benennen. [Rosół](/de/rezepte/rosol) bleibt die klare Brühe ohne Einlage, während Flaki die deftige Kuttelsuppe ist. Die frühlingshafte [Botwinka](/de/rezepte/botwinka) hat einen völlig anderen, leichteren Charakter.', 'Flaki Rezept | Kuttelsuppe polnisch | Alemniam', 'Flaki, polnische Kuttelsuppe mit Majeranek. Bilingual mit DE-Einkauf, klar getrennt von Barszcz und Żurek.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'pl', 'Flaki', 'flaki', 'Flaki po polsku z dużą ilością majeranku, treściwa zupa gotowana godzinami, znana na polskich stołach od wieków.', '[{"text":"Flaki (kupione przygotowane lub dobrze oczyszczone) pokrój w drobne paski. Podgotuj 45 do 60 minut w lekko osolonej wodzie, odcedź i przepłucz czystą wodą, żeby zupa wyszła później łagodna, a nie ostra.","tip":"Gotowe, oczyszczone flaki wołowe najłatwiej i najświeższe kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), co oszczędza czas w kuchni."},{"text":"W dużym garnku zeszklij cebulę, marchew, seler i por na odrobinie tłuszczu. Krótko podsmaż paprykę i koncentrat pomidorowy, a potem zalej bulionem.","tip":"Wyczucie wywaru przypomina [rosół](/pl/rezepte/rosol), ale tutaj chodzi o mocną zupę z flakami, nie o klarowny bulion niedzielny."},{"text":"Dodaj flaki, liść laurowy, ziele angielskie i solidną porcję [majeranku](/pl/blog/majeranek-leksykon). Gotuj łagodnie 60 do 90 minut, aż flaki będą miękkie, a na końcu dopraw solą, pieprzem i ewentualnie papryką.","tip":"Majeranek dodaj wcześnie, żeby zdążył się rozwinąć, inaczej zupa wyjdzie płaska w smaku."},{"text":"Podawaj gorące z chlebem. Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).","tip":"Nie myl flaków z [barszczem](/pl/rezepte/barszcz-czerwony), [żurkiem](/pl/rezepte/zurek) czy [ogórkową](/pl/rezepte/ogorkowa): burak, zakwas i ogórek dają zupełnie inny charakter."}]'::jsonb, 'Flaki, treściwe, majerankowe, godzinami gotowane, niedzielne. Flaki należą do najstarszych dań polskiej kuchni: już w XIV wieku zupa z flaków trafiała na stół, a król Władysław Jagiełło miał ją bardzo lubić. Nazwa pochodzi od polskiego słowa flak, oznaczającego wnętrzności, które z kolei wywodzi się z niemieckiego Fleck, czyli kawałek albo plama, dlatego po niemiecku zupę tę nazywano też Flecksuppe. Kuchnia staropolska mocno przyprawiała potrawy, często drogim szafranem, dziś smak niosą przede wszystkim duże ilości [majeranku](/pl/blog/majeranek-leksykon). Flaki tradycyjnie podawano na weselach, a do dziś uznaje się je za sprawdzony sposób na kaca po dłuższej zabawie. To zdecydowanie nie [barszcz](/pl/rezepte/barszcz-czerwony), nie [żurek](/pl/rezepte/zurek) i nie [ogórkowa](/pl/rezepte/ogorkowa): burak, zakwas i kiszony ogórek budują zupełnie inny charakter, podczas gdy flaki opierają się na miękkich paskach flaków i majeranku. Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).
+Vorbereitung etwa 20 Minuten. Köcheln voraussichtlich 45–75 Minuten, abhängig vom Produkt. Zusammen etwa 65–95 Minuten. Die Zeit gilt nur für vollständig vorgegarte Kutteln. Die Packung beachten. Diese Spanne ist für das konkrete Produkt noch nicht in einer eigenen Kochprobe bestätigt.
 
-## Zakupy i gotowanie
+## Flaki zubereiten
 
-Przygotowane flaki wołowe najłatwiej kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo u dobrego rzeźnika, gdzie często są już oczyszczone. Do wywaru potrzebujesz jeszcze włoszczyzny, koncentratu pomidorowego, papryki w proszku, liścia laurowego i ziela angielskiego. Dobry majeranek robi tu największą różnicę, bez przyprawy flaki szybko wychodzą mdłe. Kto szuka klarownego wywaru bez dodatków, powinien sięgnąć po [rosół](/pl/rezepte/rosol), nie po ten przepis.
+Prüfe die Bezeichnung und die Hinweise auf der Packung. Für dieses Rezept brauchst du vollständig vorgegarte, gereinigte Kutteln. Sind sie noch nicht in Streifen, schneide sie etwa 5 mm breit. Ein zusätzliches Abkochen in Wasser ist kein Pflichtschritt für jedes vorgegarte Produkt. Ob es den Geschmack mildert, hängt von der Ware ab. Rohe oder nur gereinigte, noch nicht gegarte Kutteln gehören in eine eigene, längere Zubereitung.
 
-Flaki trzeba najpierw podgotować i dobrze spłukać, inaczej w zupie zostaje ostry zapach. Warzywa zeszklić, paprykę i koncentrat krótko podsmażyć, zalać bulionem i długo, łagodnie gotować, aż paski będą naprawdę miękkie. Majeranek dodaj wcześnie, bo potrzebuje czasu, aby się rozwinąć, za późne doprawienie robi zupę płaską. Nie gotuj gwałtownie i regularnie zbieraj pianę, dzięki temu wywar zostaje klarowny. Wyczucie bulionu może przypominać [rosół](/pl/rezepte/rosol), ale to dodatek i przyprawy odróżniają flaki od klarownej zupy.
+Zwiebeln und Petersilienwurzel schälen und fein würfeln. Karotten und Sellerie schälen und klein würfeln oder in feine Streifen schneiden. Den Lauch gründlich putzen und in dünne Ringe schneiden.
 
-W Niemczech kluczem do tego przepisu są już oczyszczone flaki, bo bez wielogodzinnego czyszczenia dania łatwo zaplanować. Mięso i aromatyczny majeranek kupisz w sklepie polskim, warzywa i koncentrat w każdym markecie. Kto chce uporządkować całą rodzinę zup, zaczyna od przeglądu [polskich zup](/pl/blog/polskie-zupy) i trafia tu przy konkretnym garnku.
+Öl oder Schmalz in einem großen Topf erhitzen. Die Zwiebeln etwa drei Minuten glasig dünsten. Karotten, Sellerie, Petersilienwurzel und Lauch dazugeben und weitere drei bis vier Minuten anschwitzen, ohne stark zu bräunen.
 
-## Przy stole
+Tomatenmark unterrühren und kurz mitdünsten. Paprikapulver dazugeben, rasch verrühren und sofort mit etwas Brühe ablöschen. Paprika darf nicht lange in sehr heißem Fett bleiben, sonst kann es bitter werden.
 
-Podawaj gorące z chlebem lub ziemniakami. Jako treściwa zupa na środku stołu pasuje flaki do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), gdy dom potrzebuje ciepła i majeranku. Szerszy kontekst daje przegląd [polskich zup](/pl/blog/polskie-zupy). Resztki następnego dnia często smakują jeszcze lepiej, wystarczy odgrzać, doprawić i ewentualnie dolać bulionu.
+Die restliche Rinderbrühe angießen. Kuttelstreifen, Lorbeer und Piment dazugeben. Einmal aufkochen, dann bei niedriger bis mittlerer Hitze sanft köcheln lassen.
 
-Niedostatecznie oczyszczone flaki, za mało majeranku i zbyt gwałtowne gotowanie robią zupę ostrą w zapachu albo łykowatą w kęsie. Daj sobie czas na wstępne gotowanie, płukanie i doprawianie, to decyduje bardziej niż sama lista składników. Nie myl też tego garnka z [barszczem](/pl/rezepte/barszcz-czerwony), [żurkiem](/pl/rezepte/zurek) czy [ogórkową](/pl/rezepte/ogorkowa), które mają zupełnie inny charakter.
+Nach etwa 30 Minuten die Kutteln prüfen. Sie sollen weich und angenehm zu kauen sein, nicht hart oder gummiartig. Je nach Produkt weitere 15–45 Minuten garen. Wird die Suppe zu dick, heiße Brühe oder Wasser angießen.
 
-W niektórych domach do garnka trafia więcej papryki albo odrobina chili, inni całkiem pomijają koncentrat pomidorowy dla jaśniejszego wywaru, takie warianty domowe warto uczciwie nazywać. [Rosół](/pl/rezepte/rosol) zostaje klarownym wywarem bez dodatku, a flaki treściwą zupą z flakami. Wiosenna [botwinka](/pl/rezepte/botwinka) ma zupełnie inny, lżejszy charakter.', 'Flaki przepis | Zupa flaczki | Alemniam', 'Flaki, polska zupa z flaków z majerankiem. Dwujęzycznie z zakupami w DE, osobno od barszczu i żurku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Den Majoran zwischen den Fingern zerreiben und einrühren. Pfeffer und nach Wunsch eine Prise Muskat, Ingwer oder scharfes Paprika dazugeben. Weitere fünf bis zehn Minuten ziehen lassen. Salz erst vorsichtig dosieren, weil die Brühe schon salzig sein kann.
+
+Lorbeer und Piment möglichst entfernen. Heiß servieren, dazu Bauernbrot, Roggenbrot oder Brötchen. Einen Überblick über weitere polnische Suppen gibt [Polnische Suppen](/de/blog/polnische-suppen).
+
+## Welche Kutteln?
+
+Beim Einkauf zählt der Verarbeitungszustand. Vorgegarte Rinderkutteln sind für dieses Rezept die einfachste Wahl. Sie werden in der gewürzten Brühe nur noch erhitzt und weich gekocht. Gereinigte, aber rohe Kutteln brauchen eine eigene Vorbereitung, und die Dauer hängt stark vom Stück ab. Frage ausdrücklich nach vorgegarten Kutteln zum Weiterkochen. Im [Polenladen](/de/blog/polenladen-einkaufen) steht auf vielen Packungen flaki wołowe gotowane.
+
+## Würzen
+
+Majoran ist das typische Gewürz. Sein herbes Aroma passt zur Rinderbrühe. Ingwer und Muskat kommen in vielen Rezepten vor, zuerst sparsam, damit sie den Majoran nicht überdecken. Tomatenmark gibt etwas Farbe und eine leichte Säure. Es gehört zu dieser Version, ist aber nicht in jeder traditionellen Flaki-Suppe Pflicht. Edelsüßes Paprikapulver bringt Farbe und milde Würze. Eine kleine Menge scharfes Paprika macht die Suppe kräftiger.
+
+## Mehlschwitze
+
+Manche Familienrezepte binden die Suppe mit einer Zasmażka aus Butter und Mehl. Diese Grundversion bleibt ohne Mehl und eher brüheartig. Wer sie dicker mag, verwendet eine gesondert zubereitete, vollständig ausgekochte Mehlschwitze. Die Konsistenz ändert sich dadurch.
+
+## Aufbewahren
+
+Reste zügig abkühlen, in geeignete Behälter füllen und im Kühlschrank innerhalb von zwei bis drei Tagen verbrauchen. Vor dem erneuten Servieren gründlich durcherhitzen. Die abgekühlte Suppe lässt sich portionsweise einfrieren.
+
+## Häufige Fragen
+
+### Was bedeutet Flaki auf Deutsch?
+
+Flaki ist in der polnischen Küche eine Suppe aus Kutteln. Im Deutschen sagt man meist polnische Kuttelsuppe.
+
+### Sind Flaki und Flaczki dasselbe?
+
+Ja. Flaczki ist eine Verkleinerungsform von Flaki. Beide Namen meinen die Kuttelsuppe.
+
+### Warum werden Flaki manchmal zäh?
+
+Das kann an der Vorverarbeitung der Kutteln und an zu kurzer Garzeit liegen. Die Streifen müssen weich sein.
+
+### Muss man vorgegarte Kutteln erneut vorkochen?
+
+Nicht grundsätzlich. Maßgeblich sind die Herstellerangaben. Ein extra Abkochen kann den Eigengeschmack verändern.
+
+### Sind Flaki immer mit Tomatenmark?
+
+Nein. Es gibt hellere Versionen mit Fleischbrühe und Majoran. Tomatenmark ist eine mögliche Ergänzung.
+
+### Kann man Flaki ohne Mehlschwitze kochen?
+
+Ja. Diese Fassung bleibt eine brüheartige Kuttelsuppe. Eine Mehlschwitze ist eine Ergänzung, keine Voraussetzung.
+
+### Was ist der Unterschied zu Flaczki z boczniaków?
+
+Klassische Flaki enthalten Rinderkutteln. Flaczki z boczniaków sind eine fleischfreie Abwandlung mit Austernpilzen in Streifen und ähnlicher Würzung. Dafür gibt es hier keine eigene Seite.
+', 'Flaki Rezept – Polnische Kuttelsuppe', 'Flaki Rezept: Traditionelle polnische Kuttelsuppe mit Rinderkutteln, Gemüse und Majoran. Mit Zutaten, Garzeiten und Tipps für zarte Flaczki.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'pl', 'Flaki wołowe – tradycyjny przepis na polskie flaczki', 'flaki', 'Flaki z całkowicie obgotowanych flaków wołowych, warzyw i majeranku. Gotowanie około 45–75 minut, zależnie od produktu.', '[{"text":"Sprawdź opakowanie: do tego przepisu użyj oczyszczonych, całkowicie obgotowanych flaków wołowych. Duże kawałki pokrój w paski o szerokości około 5 mm. Nie gotuj ich automatycznie przez kolejną godzinę w osobnej wodzie.","tip":"Surowe flaki wymagają innego, dłuższego przygotowania. W [sklepie polskim](/pl/blog/sklep-polski-zakupy) często są opisane jako flaki wołowe gotowane."},{"text":"Obierz cebulę, marchew, pietruszkę i seler. Cebulę drobno posiekaj, resztę pokrój w małą kostkę. Por dokładnie oczyść i pokrój w cienkie plasterki."},{"text":"Rozgrzej 2 łyżki oleju rzepakowego lub smalcu. Cebulę smaż około 3 minut, aż się zeszkli. Dodaj marchew, seler, pietruszkę i por i podsmażaj 3 do 4 minut, bez mocnego rumienienia."},{"text":"Dodaj 2 łyżki koncentratu i krótko go podsmaż. Wsyp 1½ łyżeczki słodkiej papryki, szybko wymieszaj i od razu podlej odrobiną bulionu.","tip":"Papryka zbyt długo na mocnym tłuszczu może zgorzknieć."},{"text":"Wlej resztę 2 litrów bulionu wołowego. Dodaj flaki, 2 liście laurowe i 4 ziarna ziela angielskiego. Zagotuj i zmniejsz ogień."},{"text":"Gotuj około 30 minut i sprawdź miękkość. Paski mają być miękkie, nie gumowate. W razie potrzeby gotuj jeszcze 15 do 45 minut. Jeśli zupa zgęstnieje, dolej gorącego bulionu lub wody.","tip":"45 do 75 minut to orientacja dla flaków obgotowanych. Czas zależy od produktu."},{"text":"1 łyżkę suszonego majeranku rozetrzyj w dłoniach i dodaj do zupy. Wsyp pieprz oraz ewentualnie szczyptę gałki, imbiru albo ostrej papryki. Gotuj jeszcze 5 do 10 minut. Sól dodawaj ostrożnie.","tip":"O majeranku więcej w [leksykonie](/pl/blog/majeranek-leksykon)."},{"text":"Wyjmij liść laurowy i ziarna ziela angielskiego. Podawaj na gorąco z pieczywem. Resztki szybko ostudź, trzymaj w lodówce do dwóch, trzech dni i przed podaniem dokładnie podgrzej."}]'::jsonb, '## Flaki wołowe
+
+Flaki wołowe, nazywane też flaczkami, to tradycyjna polska zupa z pasków flaków, mocnego wywaru, warzyw i przypraw. Charakter daje jej majeranek. Więcej o tym ziele znajdziesz w [leksykonie majeranku](/pl/blog/majeranek-leksykon).
+
+W różnych domach dodaje się imbir, gałkę muszkatołową, paprykę, koncentrat pomidorowy albo zasmażkę. Ta wersja używa oczyszczonych, całkowicie obgotowanych flaków i gotowego bulionu. Surowe flaki wymagają innego, dłuższego przygotowania i nie mieszczą się w tym czasie.
+
+Zupa jest sycąca i dobrze pasuje do [obiadu niedzielnego](/pl/blog/obiad-niedzielny).
+
+## Składniki i czas
+
+Na około 6 porcji:
+
+- 800 g oczyszczonych, całkowicie obgotowanych flaków wołowych
+- 2 litry mocnego bulionu wołowego
+- 2 średnie cebule
+- 2 marchewki, około 200 g
+- 100 g selera korzeniowego
+- 1 korzeń pietruszki, około 80 g
+- ½ małego pora, około 80 g
+- 2 łyżki koncentratu pomidorowego
+- 1½ łyżeczki słodkiej papryki
+- 1 łyżka suszonego majeranku
+- 2 liście laurowe
+- 4 ziarna ziela angielskiego
+- 2 łyżki oleju rzepakowego lub smalcu
+- ¼ łyżeczki mielonego czarnego pieprzu
+- Sól do smaku
+- Opcjonalnie: szczypta gałki muszkatołowej, mielonego imbiru albo ostrej papryki
+
+Przygotowanie około 20 minut. Gotowanie orientacyjnie 45–75 minut, zależnie od produktu. Razem około 65–95 minut. Czas dotyczy wyłącznie flaków wcześniej całkowicie obgotowanych. Sprawdź opakowanie. Ten przedział nie został jeszcze sprawdzony na konkretnym produkcie.
+
+## Jak ugotować flaki?
+
+Sprawdź, czy flaki są już ugotowane. Do tego przepisu użyj oczyszczonych, obgotowanych flaków wołowych. Duże kawałki pokrój w paski o szerokości około 5 mm. Nie gotuj ich automatycznie przez kolejną godzinę w osobnej wodzie. Trzymaj się informacji producenta. Surowe flaki to osobne, dłuższe przygotowanie.
+
+Obierz cebulę, marchew, pietruszkę i seler. Cebulę drobno posiekaj, resztę pokrój w małą kostkę lub cienkie paski. Por dokładnie oczyść i pokrój w plasterki.
+
+W dużym garnku rozgrzej olej lub smalec. Cebulę smaż około trzech minut, aż się zeszkli. Dodaj marchew, pietruszkę, seler i por i podsmażaj jeszcze trzy do czterech minut.
+
+Dodaj koncentrat i krótko go podsmaż. Wsyp słodką paprykę, szybko wymieszaj i od razu wlej odrobinę bulionu. Papryka zbyt długo na mocnym ogniu może zgorzknieć.
+
+Wlej resztę bulionu. Dodaj flaki, liście laurowe i ziele angielskie. Zagotuj i zmniejsz ogień.
+
+Gotuj około 30 minut, potem sprawdź miękkość. Paski mają być miękkie, ale nie rozgotowane na papkę. W razie potrzeby gotuj jeszcze 15–45 minut. Jeśli zupa zgęstnieje, dolej gorącej wody albo bulionu.
+
+Majeranek rozetrzyj w dłoniach i dodaj do zupy. Wsyp pieprz oraz ewentualnie szczyptę gałki, imbiru albo ostrej papryki. Gotuj jeszcze około pięciu do dziesięciu minut. Sól dodawaj ostrożnie, bo bulion może już być słony.
+
+Przed podaniem wyjmij liść laurowy i ziarna ziela angielskiego. Podawaj na gorąco z pieczywem. Przegląd innych zup jest w artykule [Polskie zupy](/pl/blog/polskie-zupy).
+
+## Jakie flaki kupić?
+
+W sklepach są flaki świeże, oczyszczone, obgotowane albo mrożone. Do tego przepisu wybierz flaki już ugotowane. Obgotowane skracają czas: dogotowujesz je w przyprawionym bulionie według zaleceń producenta. Surowe wymagają osobnej obróbki i mogą zająć znacznie więcej czasu. Takie produkty często znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+## Przyprawy
+
+Majeranek nadaje zupie charakterystyczny, ziołowy aromat. Gałkę i imbir dodawaj stopniowo. Słodka papryka poprawia kolor. Odrobina ostrej papryki doda pikantności. Koncentrat pomidorowy jest w tej wersji, ale można go pominąć, jeśli wolisz jaśniejszy wywar.
+
+## Zasmażka
+
+W polskiej kuchni spotyka się flaki z zasmażką i bez niej. Zasmażka z masła i mąki zagęszcza zupę. W tym przepisie mąki nie dodajemy, więc wywar zostaje bardziej płynny.
+
+## Przechowywanie
+
+Po ugotowaniu szybko ostudź resztę i przełóż do pojemników. Trzymaj w lodówce i zjedz w ciągu dwóch do trzech dni. Przed podaniem dokładnie podgrzej. Można też zamrozić zupę w porcjach.
+
+## Najczęstsze pytania
+
+### Ile czasu gotować flaki wołowe?
+
+To zależy od produktu. Wcześniej ugotowane flaki potrzebują zwykle mniej czasu niż surowe. Liczy się miękkość i instrukcja producenta, nie sam zegar.
+
+### Czy flaki i flaczki to to samo?
+
+Tak. Obie nazwy oznaczają tradycyjną zupę z flaków wołowych.
+
+### Czy do flaków trzeba dodawać mąkę?
+
+Nie. Zasmażka występuje w części przepisów i nie jest obowiązkowa.
+
+### Czy flaki można zrobić bez koncentratu?
+
+Tak. Wiele receptur opiera się na jasnym wywarze, warzywach i przyprawach.
+
+### Dlaczego flaki bywają twarde?
+
+Najczęściej przez rodzaj i wstępną obróbkę flaków albo przez zbyt krótkie gotowanie.
+
+### Czym różnią się flaki od flaczków z boczniaków?
+
+Klasyczne flaki zawierają wołowe żołądki. Flaczki z boczniaków to odmiana z grzybów pokrojonych w paski i podobnie przyprawionych. Nie ma tu dla niej osobnej strony.
+', 'Flaki wołowe – tradycyjny przepis krok po kroku', 'Flaki wołowe na aromatycznym bulionie z warzywami i majerankiem. Sprawdź składniki, przyprawy, czas gotowania i sposób przygotowania flaczków.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-flaki';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 0, 800, 'g', 'g', 'Rinderkutteln (vorbereitet)', 'Flaki wołowe (przygotowane)', 'other', 'Polenladen oder Fleischtheke, oft schon geputzt und vorgekocht', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 1, 2, 'l', 'l', 'Fleisch- oder Knochenbrühe', 'Bulion mięsny lub kostny', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 2, 2, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 3, 2, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 4, 200, 'g', 'g', 'Sellerie / Suppengrün', 'Seler / włoszczyzna', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 5, 2, 'EL', 'łyżki', 'Tomatenmark', 'Koncentrat pomidorowy', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 6, 1.5, 'TL', 'łyżeczki', 'Paprikapulver (edelsüß)', 'Papryka słodka', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 7, 2, 'TL', 'łyżeczki', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer, siehe auch das Majeranek-Lexikon', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 8, 2, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 9, 4, 'Stück', 'szt.', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 10, 2, 'EL', 'łyżki', 'Öl oder Schmalz', 'Olej lub smalec', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 11, 1, 'nach Bedarf', 'do smaku', 'Salz, Pfeffer', 'Sól, pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 0, 800, 'g', 'g', 'Vorgegarte Rinderkutteln, gereinigt', 'Obgotowane flaki wołowe, oczyszczone', 'other', 'Vollständig vorgegart. Rohe Kutteln sind ein anderes Produkt.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 1, 2, 'l', 'l', 'Kräftige Rinderbrühe', 'Mocny bulion wołowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 2, 2, 'Stück', 'szt.', 'Zwiebeln', 'Cebule', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 3, 200, 'g', 'g', 'Karotten, etwa 2 mittelgroße', 'Marchew, około 2 średnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 4, 100, 'g', 'g', 'Knollensellerie', 'Seler korzeniowy', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 5, 80, 'g', 'g', 'Petersilienwurzel', 'Korzeń pietruszki', 'produce', 'Eine kleine Wurzel, etwa 80 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 6, 80, 'g', 'g', 'Lauch', 'Por', 'produce', 'Etwa eine halbe kleine Stange.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 7, 2, 'EL', 'łyżki', 'Tomatenmark', 'Koncentrat pomidorowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 8, 1.5, 'TL', 'łyżeczki', 'Paprikapulver (edelsüß)', 'Papryka słodka', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 9, 1, 'EL', 'łyżka', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 10, 2, 'Stück', 'szt.', 'Lorbeerblätter', 'Liście laurowe', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 11, 4, 'Stück', 'ziarna', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 12, 2, 'EL', 'łyżki', 'Rapsöl oder Schweineschmalz', 'Olej rzepakowy lub smalec', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 13, 0.25, 'TL', 'łyżeczki', 'Schwarzer Pfeffer, gemahlen', 'Czarny pieprz mielony', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 14, 1, 'Prise', 'szczypta', 'Muskat, Ingwer oder scharfes Paprika, optional', 'Gałka, imbir lub ostra papryka, opcjonalnie', 'spices', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-flaki';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-flaki', 'occasion-niedziela'), ('recipe-flaki', 'technique-bulion'), ('recipe-flaki', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 

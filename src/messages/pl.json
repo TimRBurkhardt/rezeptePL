@@ -109,6 +109,7 @@
     "nextStep": "Dalej",
     "switchToShop": "Do listy zakupów",
     "switchToCook": "Gotuj teraz",
+    "updatedOn": "Ostatnia aktualizacja: {date}",
     "articleHeading": "Więcej o tym daniu",
     "variants": "Wybierz wariant",
     "variantsCount": "warianty",

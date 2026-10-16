@@ -3,7 +3,7 @@ import type { Recipe } from "@/types/content";
 /**
  * Wave 15 Paket D — Suppe + Kisiel (2 Rezepte).
  * - recipe-koperkowa — Zupa koperkowa (Dillsuppe: Kartoffel/Ei/Śmietana)
- * - recipe-kisiel — Kisiel owocowy (Himbeer-/Beeren-Linie)
+ * - recipe-kisiel — Kisiel malinowy (Himbeeren, Kartoffelstärke)
  *
  * Ownership: Koperkowa ≠ Rosół ≠ Szczawiowa ≠ Botwinka ≠ Ogórkowa.
  * Kisiel ≠ Kompot z suszu ≠ Kutia. Wigilia/Suppen-Overview nur descriptive.
@@ -176,8 +176,8 @@ export const seedRecipesWave15D: Recipe[] = [
     status: "published",
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kisiel/4907c5d0-2f4e-49d0-b95f-1105eed24779.webp",
-    prepMinutes: 10,
-    cookMinutes: 15,
+    prepMinutes: 5,
+    cookMinutes: 0,
     servings: 4,
     regionIds: [],
     occasionIds: ["occasion-wigilia", "occasion-niedziela"],
@@ -191,58 +191,66 @@ export const seedRecipesWave15D: Recipe[] = [
     videoUrl: null,
     translations: {
       de: {
-        title: "Kisiel owocowy",
+        title: "Kisiel – Polnischer Himbeerpudding ohne Pulver",
         slug: "kisiel",
         excerpt:
-          "Himbeer-Kisiel: eine mit Speisestärke gebundene, halbtransparente Fruchtcreme zum Löffeln, ganz anders als Kompot z suszu oder Kutia.",
+          "Himbeer-Kisiel mit Kartoffelstärke, ohne Fertigpulver. 400 g Himbeeren, etwa 10–15 Minuten am Herd.",
         steps: [
           {
-            text: "Himbeeren, frisch oder aufgetaut, mit 600 ml Wasser und Zucker aufkochen und 5 Minuten köcheln lassen, dann durch ein Sieb streichen, Kerne dabei optional entfernen, sodass ein klarer Fruchtsaft übrig bleibt.",
-            tip: "Das ist eine mit Stärke gebundene Fruchtcreme, kein Trockenobstgetränk wie der [Kompot z suszu](/de/rezepte/kompot-z-suszu). Zum Anlass mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).",
+            text: "400 g Himbeeren mit 600 ml Wasser und 60 g Zucker aufkochen und etwa 5 Minuten sanft köcheln lassen, bis die Beeren weich sind. Tiefgekühlte Himbeeren direkt verwenden und vollständig erhitzen.",
           },
           {
-            text: "Speisestärke, Kartoffel- oder Maisstärke, mit 100 ml kaltem Wasser glatt rühren. Den heißen Fruchtsaft wieder leicht köcheln lassen, die Stärkemilch unter Rühren einlaufen lassen, bis der Kisiel innerhalb von 1 bis 3 Minuten dicklich und glänzend bindet.",
-            tip: "Stärke und Beeren findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen beschreibt der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de). Nicht zu lange kochen, sonst wird der Kisiel gummiartig.",
+            text: "Für einen Kisiel ohne Kerne die Masse durch ein feines Sieb gießen und die Beeren leicht ausdrücken. Es entsteht ein kernfreier Sud, oft noch mit etwas Fruchtfleisch. Wer Stückchen mag, lässt das Passieren weg.",
           },
           {
-            text: "Vom Herd nehmen und abschmecken, Säure mit etwas Zitrone, Süße mit Zucker. Heiß in Gläser oder Schalen füllen, um eine Haut zu vermeiden, entweder Folie direkt auf die Oberfläche legen oder beim Abkühlen leicht umrühren.",
-            tip: "Das ist kein Weizen-Mohn-Dessert, [Kutia](/de/rezepte/kutia) bleibt ein eigenes Gericht. Der Speiseplan bleibt bei Wigilia, hier geht es nur um das Rezept.",
+            text: "40 g Kartoffelstärke mit 100 ml kaltem Wasser glatt rühren. Trockene Stärke nicht in den heißen Sud geben.",
+            tip: "Kartoffelstärke ist hier der Standard. Maisstärke bindet anders. Die Benennung klärt der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de).",
           },
           {
-            text: "Warm, lauwarm oder kalt servieren. Optional frische Beeren oder einen Löffel Śmietana dazugeben. Reste abgedeckt im Kühlschrank 1 bis 2 Tage aufbewahren.",
-            tip: "Wer Beeren gegen Johannisbeere oder Erdbeere tauscht, sollte die andere Fruchtlinie im Titel ehrlich benennen.",
+            text: "Den Sud wieder bis knapp zum Kochen bringen. Die Stärkemischung noch einmal umrühren und unter ständigem Rühren einlaufen lassen. Kurz aufkochen, bis der Kisiel gleichmäßig eindickt und glänzt, dann vom Herd nehmen.",
+            tip: "Nicht lange weiterkochen. Stärke findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).",
+          },
+          {
+            text: "Abschmecken. Sehr saure Himbeeren mit etwas Zucker ausgleichen. Nach Wunsch 1 TL Zitronensaft dazugeben. Beim Abkühlen wird die Masse meist fester.",
+          },
+          {
+            text: "Warm in Schalen füllen und sofort servieren oder abkühlen lassen und kalt stellen. Nach Wunsch mit frischen Himbeeren garnieren. Abgedeckt im Kühlschrank innerhalb von ein bis zwei Tagen essen.",
           },
         ],
-        seoTitle: "Kisiel Rezept | Fruchtkisiel polnisch | Alemniam",
+        seoTitle: "Kisiel Rezept – Polnischer Himbeerpudding",
         seoDescription:
-          "Kisiel owocowy: Himbeer-Fruchtkisiel mit Speisestärke, anders als Kompot z suszu oder Kutia.",
+          "Kisiel Rezept mit Himbeeren und Kartoffelstärke: So gelingt der polnische Fruchtpudding ohne Fertigpulver, ohne Klümpchen und mit fruchtigem Geschmack.",
       },
       pl: {
-        title: "Kisiel owocowy",
+        title: "Kisiel malinowy – domowy przepis bez proszku",
         slug: "kisiel",
         excerpt:
-          "Kisiel malinowy: owocowa masa zagęszczona skrobią, półprzezroczysta i do łyżki, zupełnie inne danie niż kompot z suszu czy kutia.",
+          "Kisiel malinowy ze skrobi ziemniaczanej, bez gotowego proszku. 400 g malin, około 10–15 minut przy kuchence.",
         steps: [
           {
-            text: "Maliny, świeże lub rozmrożone, zagotuj z 600 ml wody i cukrem, gotuj 5 minut, potem przecedź przez sito, pestki opcjonalnie usuń, tak żeby został klarowny sok.",
-            tip: "To owocowa masa ze skrobią, nie napój z suszu jak [kompot z suszu](/pl/rezepte/kompot-z-suszu). Więcej o okazji w [menu wigilijnym](/pl/blog/menu-wigilijne).",
+            text: "400 g malin zagotuj z 600 ml wody i 60 g cukru. Gotuj na małym ogniu około 5 minut, aż owoce zmiękną. Mrożone maliny wrzucasz bez rozmrażania.",
           },
           {
-            text: "Skrobię ziemniaczaną lub kukurydzianą rozetrzyj ze 100 ml zimnej wody. Sok ponownie doprowadź do lekkiego wrzenia, wlej zawiesinę skrobi, mieszając, aż kisiel zgęstnieje i nabierze połysku, zwykle w 1 do 3 minut.",
-            tip: "Skrobię i owoce znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zamienniki opisują [zamienniki składników](/pl/blog/zamienniki-skladnikow). Nie gotuj za długo, bo kisiel zrobi się gumowaty.",
+            text: "Na kisiel bez pestek przetrzyj owoce przez drobne sitko. Zostaje przecier, często z częścią miąższu. Kto lubi kawałki, pomija ten krok.",
           },
           {
-            text: "Zdejmij z ognia i dopraw, kwas cytryną, słodycz cukrem. Przelej gorący do szklanek lub miseczek, żeby uniknąć kożucha, połóż folię na powierzchni albo lekko mieszaj podczas studzenia.",
-            tip: "To nie deser zbożowy, [kutia](/pl/rezepte/kutia) zostaje osobnym daniem. Plan stołu opisuje menu wigilijne, tu chodzi tylko o przepis.",
+            text: "40 g skrobi ziemniaczanej wymieszaj ze 100 ml zimnej wody. Suchej skrobi nie wsypuj do gorącego wywaru.",
+            tip: "Tu zostaje skrobia ziemniaczana. Kukurydziana daje inny efekt. Nazwy porównują [zamienniki](/pl/blog/zamienniki-skladnikow).",
           },
           {
-            text: "Podawaj ciepły, letni lub zimny. Opcjonalnie dodaj świeże owoce lub łyżkę śmietany. Resztki trzymaj przykryte w lodówce 1 do 2 dni.",
-            tip: "Kto zamieni maliny na porzeczkę lub truskawkę, powinien uczciwie nazwać w tytule inną linię owocową.",
+            text: "Wywar podgrzej prawie do wrzenia. Zawiesinę zamieszaj i wlewaj przy ciągłym mieszaniu. Krótko zagotuj, aż kisiel zgęstnieje i się błyszczy, potem zdejmij z ognia.",
+            tip: "Nie gotuj długo. Skrobię znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
+          },
+          {
+            text: "Spróbuj. Do kwaśnych malin dodaj cukru. Jeśli chcesz, dodaj 1 łyżeczkę soku z cytryny. Po ostudzeniu kisiel zwykle gęstnieje.",
+          },
+          {
+            text: "Rozlej do miseczek i podawaj na ciepło albo po schłodzeniu. Możesz dołożyć świeże maliny. Przykryty deser zjedz w ciągu jednego do dwóch dni.",
           },
         ],
-        seoTitle: "Kisiel przepis | Kisiel owocowy | Alemniam",
+        seoTitle: "Kisiel malinowy – prosty przepis domowy",
         seoDescription:
-          "Kisiel owocowy: malinowy kisiel ze skrobią, inny niż kompot z suszu i kutia.",
+          "Kisiel malinowy z prawdziwych owoców i mąki ziemniaczanej. Zobacz, jak zrobić domowy kisiel bez proszku, grudek i zbędnych dodatków.",
       },
     },
     ingredients: [
@@ -255,42 +263,43 @@ export const seedRecipesWave15D: Recipe[] = [
         amount: 400,
         unit: { de: "g", pl: "g" },
         group: "produce",
-        storeHintDe: "Supermarkt TK ganzjährig, frisch saisonal",
-        substitute: {
-          de: "Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt",
-          pl: "Porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa",
-        },
+        storeHintDe: "Frisch oder tiefgekühlt. Tiefgekühlt direkt in den Topf.",
       },
       {
         id: "kis-2",
-        name: { de: "Wasser", pl: "Woda" },
-        amount: 700,
+        name: { de: "Wasser für die Himbeeren", pl: "Woda do malin" },
+        amount: 600,
         unit: { de: "ml", pl: "ml" },
         group: "pantry",
       },
       {
         id: "kis-3",
-        name: { de: "Zucker", pl: "Cukier" },
-        amount: 80,
-        unit: { de: "g", pl: "g" },
+        name: { de: "Kaltes Wasser für die Stärke", pl: "Zimna woda do skrobi" },
+        amount: 100,
+        unit: { de: "ml", pl: "ml" },
         group: "pantry",
       },
       {
         id: "kis-4",
-        name: {
-          de: "Speisestärke (Kartoffel- oder Mais)",
-          pl: "Skrobia (ziemniaczana lub kukurydziana)",
-        },
-        amount: 40,
+        name: { de: "Zucker", pl: "Cukier" },
+        amount: 60,
         unit: { de: "g", pl: "g" },
-        group: "polish",
-        storeHintDe: "Polenladen oder Backregal, Kartoffelstärke klassisch",
+        group: "pantry",
+        storeHintDe: "Ausgang 60 g. Nach der Süße der Himbeeren anpassen.",
       },
       {
         id: "kis-5",
+        name: { de: "Kartoffelstärke", pl: "Skrobia ziemniaczana" },
+        amount: 40,
+        unit: { de: "g", pl: "g" },
+        group: "polish",
+        storeHintDe: "Nicht Maisstärke. Auf der Packung Kartoffelstärke.",
+      },
+      {
+        id: "kis-6",
         name: {
-          de: "Zitronensaft (optional)",
-          pl: "Sok z cytryny (opcjonalnie)",
+          de: "Zitronensaft, optional",
+          pl: "Sok z cytryny, opcjonalnie",
         },
         amount: 1,
         unit: { de: "TL", pl: "łyżeczka" },
@@ -298,6 +307,6 @@ export const seedRecipesWave15D: Recipe[] = [
       },
     ],
     createdAt: "2026-07-21T13:00:00.000Z",
-    updatedAt: "2026-07-21T13:00:00.000Z",
+    updatedAt: "2026-10-16T12:20:00.000Z",
   },
 ];

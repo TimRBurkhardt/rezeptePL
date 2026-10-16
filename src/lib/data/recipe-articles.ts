@@ -53,10 +53,13 @@ type ArticleFacts = {
  servePl: string;
  diasporaDe: string;
  diasporaPl: string;
- mistakesDe: string;
- mistakesPl: string;
- variantsDe: string;
- variantsPl: string;
+  mistakesDe: string;
+  mistakesPl: string;
+  variantsDe: string;
+  variantsPl: string;
+  /** When set, replaces the generic two-section assembler for this recipe. */
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 const FACTS: Record<string, ArticleFacts> = {
@@ -1345,6 +1348,9 @@ Object.assign(FACTS, W17_MALOSOLNE_FACTS);
  * Prefer 2–3 earned sections; FACTS fields must already be full sentences.
  */
 function expand(locale: Locale, f: ArticleFacts): string {
+  if (locale === "de" && f.fullArticleDe) return f.fullArticleDe;
+  if (locale === "pl" && f.fullArticlePl) return f.fullArticlePl;
+
   if (locale === "de") {
     return [
       `${f.dishDe}, ${f.vibeDe}. ${f.originDe}`,

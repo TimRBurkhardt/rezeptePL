@@ -9,9 +9,14 @@
  * (≥2 recipe + ≥2 blog) in FACTS longform fields.
  * Affiliate: guide-only (no relatedProductIds on recipes).
  *
- * Cross-links to keep distinct: Wuzetka vs Napoleonka (Blätterteig) / Sernik / Szarlotka / Mazurek;
+ * Cross-links to keep distinct: Wuzetka vs Napoleonka (one FAQ, not a repeated comparison);
  * Drożdżówka vs Chałka (Zopf) / Babka (Gugelhupf) / Pączki / Racuchy.
  */
+
+import {
+  ALM007_ARTICLE_DE,
+  ALM007_ARTICLE_PL,
+} from "./recipe-copy/alm-007-wuzetka";
 
 export type ArticleFacts = {
   dishDe: string;
@@ -32,46 +37,33 @@ export type ArticleFacts = {
   mistakesPl: string;
   variantsDe: string;
   variantsPl: string;
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 export const W14_FACTS_A: Record<string, ArticleFacts> = {
   "recipe-wuzetka": {
     dishDe: "Wuzetka",
     dishPl: "Wuzetka",
-    vibeDe:
-      "dunkel-schokoladig, sahnig-kalt, ein Bäckerei-Schnitt aus Kakao-Biskuit und Sahne, kein Blätterteig",
-    vibePl:
-      "ciemno-czekoladowy, śmietankowo-zimny, cukierniczy przekrój z biszkoptu kakaowego i śmietany, nie francuskie",
-    originDe:
-      "Wuzetka ist eines der wenigen polnischen Gebäcke mit einem exakt dokumentierten Geburtsdatum: Ende der 1940er Jahre schrieb die Warschauer Zunft der Lebensmittelhandwerker (Cech Rzemiosł Spożywczych) einen Wettbewerb für ein neues Konditoreistück aus, das zum süßen Symbol der Hauptstadt werden sollte. Die Warschauer Zakłady Ciastkarskie gewannen mit genau diesem Schnitt aus Kakao-Biskuit, Sahnefüllung und Schokoglasur und verkauften ihn zunächst exklusiv in den Cafés der Kette Camargo. Woher der Name kommt, ist bis heute umstritten: Die meisten Historiker verbinden ihn mit der Warschauer Ost-West-Trasse, kurz W-Z, die am 22. Juli 1949 eröffnet wurde und in deren Nähe eine der ersten Konditoreien lag, andere leiten ihn vom Kürzel WZC (Warszawskie Zakłady Ciastkarskie) oder von „wypiek z kremem“ ab. Weil das Rezept nie patentiert wurde, verbreitete es sich in den 1970er Jahren über ganz Polen, nachdem ehemalige WZC-Mitarbeiter eigene Betriebe gegründet hatten. Popkulturell unsterblich wurde die Wuzetka durch Stanisław Barejas Kultfilm „Miś“ von 1980, in dem der Satz fällt, Kaffee und Wuzetka seien für jeden Pflicht. Heute steht sie auf der Liste der traditionellen Warschauer Produkte. Wer stattdessen Blätterteig mit Vanillecreme sucht, findet [Napoleonka](/de/rezepte/napoleonka); Quarkkuchen bleibt [Sernik](/de/rezepte/sernik), Apfelkuchen [Szarlotka](/de/rezepte/szarlotka).",
-    originPl:
-      "Wuzetka ma coś rzadkiego jak na polskie ciasto: dobrze udokumentowaną metrykę. Pod koniec lat czterdziestych Cech Rzemiosł Spożywczych w Warszawie ogłosił konkurs na nowe ciastko, które miało stać się słodkim symbolem stolicy. Warszawskie Zakłady Ciastkarskie wygrały właśnie tym przekrojem z biszkoptu kakaowego, śmietany i polewy czekoladowej i sprzedawały go najpierw wyłącznie w kawiarniach sieci Camargo. Skąd wzięła się nazwa, do dziś nie wiadomo na pewno: większość badaczy łączy ją z warszawską Trasą W-Z, otwartą 22 lipca 1949 roku, w pobliżu której działała jedna z pierwszych cukierni, inni wywodzą ją od skrótu WZC (Warszawskie Zakłady Ciastkarskie) albo od „wypieku z kremem”. Ponieważ przepisu nigdy nie opatentowano, w latach siedemdziesiątych rozprzestrzenił się po całej Polsce, gdy byli pracownicy WZC zakładali własne cukiernie. Nieśmiertelność popkulturową zapewnił jej kultowy film Stanisława Barei „Miś” z 1980 roku, w którym pada zdanie, że kawa i wuzetka są obowiązkowe dla każdego. Dziś figuruje na liście warszawskich produktów tradycyjnych. Kto szuka ciasta francuskiego z kremem waniliowym, znajdzie [napoleonkę](/pl/rezepte/napoleonka); sernikiem zostaje [sernik](/pl/rezepte/sernik), a jabłecznikiem [szarlotka](/pl/rezepte/szarlotka).",
-    shopDe:
-      "Für Biskuit und Füllung brauchst du Kakao, Mehl, Eier, Zucker, Schlagsahne, dunkle Schokolade oder Kuvertüre und Butter. Die Basis findest du im Supermarkt, gutes Kakaopulver und manchmal bessere Kuvertüre im [Polenladen](/de/blog/polenladen-einkaufen). Fehlt Sahne in guter Qualität oder passendes Kakaopulver, hilft [Ersatzprodukte DE](/de/blog/ersatzprodukte-de) weiter, ohne dass die Torte in Richtung Blätterteig kippt. Fertiger Blätterteig als Basis führt eigentlich zu [Napoleonka](/de/rezepte/napoleonka), ein Quark- oder Apfelkern zu [Sernik](/de/rezepte/sernik) beziehungsweise [Szarlotka](/de/rezepte/szarlotka).",
-    shopPl:
-      "Na biszkopt i nadzienie potrzebujesz kakao, mąki, jajek, cukru, śmietanki, gorzkiej czekolady lub couverture i masła. Bazę kupisz w markecie, dobre kakao i czasem lepszą couverture w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Gdy brakuje śmietanki dobrej jakości albo odpowiedniego kakao, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow), bez zbaczania w stronę ciasta francuskiego. Gotowe ciasto francuskie jako baza prowadzi właściwie do [napoleonki](/pl/rezepte/napoleonka), a twaróg lub jabłko do [sernika](/pl/rezepte/sernik) albo [szarlotki](/pl/rezepte/szarlotka).",
-    techniqueDe:
-      "Der Biskuit muss vollständig auskühlen, bevor er geteilt wird, warm reißt er und saugt die Sahne ungleichmäßig auf. Die Sahne sollte sehr kalt und wirklich steif geschlagen sein, eine leichte Stabilisierung mit Gelatine oder Speisestärke verhindert, dass die Schicht beim Anschneiden wegrutscht. Beim Tränken mit Kaffee oder Kakao-Milch lieber sparsam arbeiten, sonst wird der Boden matschig statt saftig. Die Glasur kommt erst auf die bereits kalte Torte, danach braucht sie mehrere Stunden Kühlzeit, damit der Schnitt sauber bleibt statt zu verschmieren. Zu weiche Sahne oder zu kurze Kühlzeit sind die häufigsten Gründe, warum der charakteristische Schnitt mit dunklen Biskuitstreifen und heller Füllung nicht gelingt. Das unterscheidet die Wuzetka technisch klar vom Blätterteig-Aufbau der [Napoleonka](/de/rezepte/napoleonka) und vom Quarkboden des [Sernik](/de/rezepte/sernik).",
-    techniquePl:
-      "Biszkopt musi całkowicie wystygnąć, zanim go przekroisz, na gorąco się rwie i nierówno wchłania śmietanę. Śmietankę ubij bardzo zimną i naprawdę na sztywno, lekka stabilizacja żelatyną lub skrobią chroni warstwę przed zsuwaniem się podczas krojenia. Przy nasączaniu kawą lub kakao z mlekiem lepiej działać oszczędnie, inaczej spód zrobi się rozmokły zamiast wilgotny. Polewę nakładaj dopiero na zimny tort, potem potrzeba kilku godzin chłodzenia, żeby krojenie zostało czyste, a nie się rozmazywało. Za miękka śmietana albo za krótkie chłodzenie to najczęstsze powody, dla których charakterystyczny przekrój z ciemnymi paskami biszkoptu i jasnym nadzieniem się nie udaje. To odróżnia wuzetkę technicznie od budowy z ciasta francuskiego w [napoleonce](/pl/rezepte/napoleonka) i od spodu twarogowego w [serniku](/pl/rezepte/sernik).",
-    serveDe:
-      "Am besten kalt in Rechtecken, oft mit einem Sahnetupfer obendrauf, zu Kaffee oder Tee. Als süßer Abschluss passt sie gut zum [Sonntagsessen](/de/blog/sonntagsessen-polnisch). Auf dem Kaffeetisch bleibt die Zuordnung einfach: Blätterteig mit Creme ist [Napoleonka](/de/rezepte/napoleonka), Quark ist [Sernik](/de/rezepte/sernik), Apfelkuchen vom Blech ist [Szarlotka](/de/rezepte/szarlotka). Typische Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen). Gekühlt hält sie sich zwei bis drei Tage, die Glasur vor dem Servieren bei Bedarf kurz glattstreichen.",
-    servePl:
-      "Najlepiej na zimno w prostokątach, często z czubkiem śmietany na wierzchu, do kawy lub herbaty. Jako słodkie zwieńczenie pasuje dobrze do [obiadu niedzielnego](/pl/blog/obiad-niedzielny). Przy stole zapamiętać łatwo: ciasto francuskie z kremem to [napoleonka](/pl/rezepte/napoleonka), twaróg to [sernik](/pl/rezepte/sernik), jabłecznik z blachy to [szarlotka](/pl/rezepte/szarlotka). Typowe składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). W chłodzie trzyma się dwa do trzech dni, polewę przed podaniem w razie potrzeby wygładź.",
-    diasporaDe:
-      "Wuzetka ist der Bäckerei-Klassiker, den deutsche Gäste einfach als Schoko-Sahne-Schnitt verstehen und polnische Familien sofort erkennen, sobald der dunkle Biskuit und die helle Sahnefüllung im Schnitt sichtbar werden. Ein Blech reicht für den Sonntagskaffee mit Gästen, der Rest hält sich gut bis zum nächsten Tag. Die Kühlzeit ist kein Luxus, sondern nötig, damit der Schnitt beim Servieren nicht zerfließt. Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen unter [Ersatzprodukte DE](/de/blog/ersatzprodukte-de). Der kulturelle Rahmen bleibt beim [Sonntagsessen](/de/blog/sonntagsessen-polnisch).",
-    diasporaPl:
-      "Wuzetka to cukierniczy klasyk, który niemieccy goście rozumieją po prostu jako przekrój czekoladowo-śmietankowy, a polskie rodziny rozpoznają od razu, gdy w przekroju widać ciemny biszkopt i jasną śmietanę. Jedna blacha starcza na niedzielną kawę z gośćmi, reszta dobrze trzyma się do następnego dnia. Czas chłodzenia to nie luksus, tylko konieczność, żeby przekrój nie rozjechał się przy podawaniu. Składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zamienniki pod [zamiennikami składników](/pl/blog/zamienniki-skladnikow). Rama kulturowa zostaje przy [obiedzie niedzielnym](/pl/blog/obiad-niedzielny).",
-    mistakesDe:
-      "Die Torte mit [Napoleonka](/de/rezepte/napoleonka) zu verwechseln ist der häufigste Fehler, dabei ist Blätterteig ein komplett anderer Teig. Auch die Verwechslung mit [Sernik](/de/rezepte/sernik) oder [Szarlotka](/de/rezepte/szarlotka) kommt vor, beide haben einen anderen Boden. Technisch scheitert die Wuzetka meist an zu weicher Sahne, an einem noch warm geschichteten Biskuit oder an zu kurzer Kühlzeit vor dem Anschneiden.",
-    mistakesPl:
-      "Najczęstszy błąd to mylenie wuzetki z [napoleonką](/pl/rezepte/napoleonka), a przecież ciasto francuskie to zupełnie inny wypiek. Zdarza się też mylenie z [sernikiem](/pl/rezepte/sernik) lub [szarlotką](/pl/rezepte/szarlotka), obie mają inny spód. Technicznie wuzetka najczęściej nie wychodzi przez zbyt miękką śmietanę, przekładanie jeszcze ciepłego biszkoptu albo zbyt krótkie chłodzenie przed krojeniem.",
-    variantsDe:
-      "Mit stärkerer Kaffeetränke wird der Biskuit intensiver, mit einem Hauch Kakao in der Sahne entsteht eine mokka-artige Variante, die man ehrlich benennen sollte, und mit dünnerer Glasur wird der Schnitt insgesamt leichter. Wer lieber Blätterteig mag, findet sein Rezept bei [Napoleonka](/de/rezepte/napoleonka), Quarkfans bei [Sernik](/de/rezepte/sernik) und Apfelkuchen-Liebhaber bei [Szarlotka](/de/rezepte/szarlotka). Zum Menürahmen passt das [Sonntagsessen](/de/blog/sonntagsessen-polnisch), Einkaufshilfen liefern der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte](/de/blog/ersatzprodukte-de).",
-    variantsPl:
-      "Z mocniejszym nasączeniem kawą biszkopt zyskuje intensywność, z odrobiną kakao w śmietanie powstaje wariant mokka, który warto uczciwie nazwać, a z cieńszą polewą całość robi się lżejsza. Kto woli ciasto francuskie, znajdzie swój przepis przy [napoleonce](/pl/rezepte/napoleonka), fani twarogu przy [serniku](/pl/rezepte/sernik), a miłośnicy jabłecznika przy [szarlotce](/pl/rezepte/szarlotka). Do ramy menu pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny), zakupy ułatwią [sklep polski](/pl/blog/sklep-polski-zakupy) i [zamienniki składników](/pl/blog/zamienniki-skladnikow).",
+    vibeDe: "Kakao-Biskuit, Sahnefüllung und Schokoladenglasur, rechteckig geschnitten",
+    vibePl: "kakaowy biszkopt przełożony bitą śmietaną i polany czekoladą",
+    originDe: "Wuzetka gehört zur Warschauer Konditoreitradition. Zur Herkunft des Namens gibt es unterschiedliche Erklärungen. Keine davon wird hier als Tatsache behauptet.",
+    originPl: "Wuzetka kojarzy się z warszawskimi cukierniami. O nazwie jest kilka teorii, między innymi Trasa W-Z. Żadnej nie podajemy jako ustalonego faktu.",
+    shopDe: "6 Eier, 180 g Zucker, 120 g Mehl Type 405, 40 g Kakao, 500 ml Sahne, 40 g Puderzucker, 2 Päckchen Sahnesteif, 150 g Schokolade, 30 g Butter, 80 ml Tee. Pflaumenmus optional.",
+    shopPl: "6 jajek, 180 g cukru, 120 g mąki typu 405, 40 g kakao, 500 ml śmietanki, 40 g cukru pudru, 2 opakowania stabilizatora, 150 g czekolady, 30 g masła, 80 ml herbaty. Powidła opcjonalnie.",
+    techniqueDe: "Eier aufschlagen, Mehl und Kakao nur unterheben. Richtwert 25–30 Minuten bei 180 °C, noch nicht nachgebacken. Sahne mit Sahnesteif. Schichten vorsichtig auflegen. Mindestens 3–4 Stunden kühlen.",
+    techniquePl: "Jajka ubić, mąkę i kakao tylko wmieszać. Orientacyjnie 25–30 minut w 180 °C, jeszcze bez wypieku próbnego. Śmietana ze stabilizatorem. Blaty kłaść ostrożnie. Minimum 3–4 godziny w lodówce.",
+    serveDe: "Gekühlt, mit einem Sahnetupfer aus der zurückbehaltenen Sahne. Innerhalb von zwei Tagen aufbrauchen.",
+    servePl: "Schłodzona, z kleksem z odłożonej śmietany. Najlepiej w ciągu dwóch dni.",
+    diasporaDe: "Die aktive Vorbereitung dauert etwa 40 Minuten. Auskühlen des Biskuits und die Kühlzeit danach sind davon getrennt.",
+    diasporaPl: "Aktywne przygotowanie trwa około 40 minut. Studzenie biszkoptu i późniejsze chłodzenie są od tego osobne.",
+    mistakesDe: "Rohe Speisestärke ersetzt hier kein Sahnesteif. Festes Andrücken und eine Glasur mit extra Sahne gehören nicht mehr zu den Schritten.",
+    mistakesPl: "Surowej skrobi nie używamy zamiast stabilizatora. Mocne dociskanie i polewa z dodatkowej śmietanki wypadły z kroków.",
+    variantsDe: "Pflaumenmus ist optional. Kirschen und Halva haben keine eigene Seite.",
+    variantsPl: "Powidła są opcjonalne. Wiśnie i chałwa nie mają tu osobnej strony.",
+    fullArticleDe: ALM007_ARTICLE_DE,
+    fullArticlePl: ALM007_ARTICLE_PL,
   },
-
   "recipe-drozdzowka": {
     dishDe: "Drożdżówka / Placek drożdżowy",
     dishPl: "Drożdżówka / placek drożdżowy",

@@ -15,6 +15,11 @@
  * - Kompot z suszu = Getränk-Primary; Wigilia-Pillar bleibt Anlass-Owner
  */
 
+import {
+ ALM015_ARTICLE_DE,
+ ALM015_ARTICLE_PL,
+} from "./recipe-copy/alm-015-kompot";
+
 export type ArticleFacts = {
  dishDe: string;
  dishPl: string;
@@ -34,6 +39,8 @@ export type ArticleFacts = {
  mistakesPl: string;
  variantsDe: string;
  variantsPl: string;
+ fullArticleDe?: string;
+ fullArticlePl?: string;
 };
 
 export const W11_FACTS_D: Record<string, ArticleFacts> = {
@@ -114,37 +121,23 @@ export const W11_FACTS_D: Record<string, ArticleFacts> = {
  "recipe-kompot-z-suszu": {
  dishDe: "Kompot z suszu",
  dishPl: "Kompot z suszu",
- vibeDe:
- "dunkel, würzig-süß, nach Pflaume und Zimt, gleichzeitig Getränk und fruchtiger Nachtisch",
- vibePl:
- "ciemny, korzenno-słodki, ze śliwką i cynamonem, jednocześnie napój i deser",
- originDe:
- "Kompot z suszu geht vermutlich auf die Łemken zurück, eine Volksgruppe aus dem Niedrigen Beskiden im Südosten Polens, wo der Trockenobstkompot lokal „juha” hieß. Im Sommer wurde Obst getrocknet, um im Winter aus Pflaumen, Äpfeln und Birnen ein wärmendes, verdauungsförderndes Getränk zu kochen, lange bevor es überhaupt zur Wigilia gehörte. Der Brauch, ihn beim Weihnachtsessen zu servieren, kam erst später dazu und hat einen praktischen Grund: Die Wigilia besteht traditionell aus zwölf Gerichten, viele davon gebraten oder in Öl zubereitet wie Fisch und Pilze, und die Fruchtsäuren sowie die Ballaststoffe im Kompot helfen dabei, diese schwere Mahlzeit zu verdauen. Symbolisch stehen Äpfel für Gesundheit, Frieden und Liebe, während Pflaumen ein langes Leben andeuten sollen. Klar getrennt bleibt das Getränk vom gestärkten Fruchtdessert [Kisiel](/de/rezepte/kisiel), das mit Stärke gebunden wird und keine ganzen Fruchtstücke enthält. Den gesamten Menürahmen der Wigilia zeigt der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).",
- originPl:
- "Kompot z suszu wywodzi się prawdopodobnie od Łemków, grupy etnicznej z Beskidu Niskiego, gdzie lokalnie nazywano go juhą. Latem suszono owoce, żeby zimą ugotować z nich rozgrzewający, wspomagający trawienie napój ze śliwek, jabłek i gruszek, długo zanim w ogóle trafił na wigilijny stół. Zwyczaj podawania go podczas wieczerzy pojawił się później i ma praktyczne uzasadnienie: Wigilia tradycyjnie składa się z dwunastu potraw, z których wiele jest smażonych albo tłustych, jak ryba czy grzyby, a kwasy owocowe i błonnik z kompotu pomagają strawić ten ciężki posiłek. Symbolicznie jabłka mają oznaczać zdrowie, pokój i miłość, a śliwki długie życie. Wyraźnie osobno zostaje przy tym gęsty, zagęszczany skrobią [kisiel](/pl/rezepte/kisiel), w którym nie ma całych kawałków owoców. Cały plan wigilijnego stołu pokazuje [menu wigilijne](/pl/blog/menu-wigilijne).",
- shopDe:
- "Eine fertige Susz-Mischung aus Pflaumen, Äpfeln, Birnen und Aprikosen bekommst du oft im [Polenladen](/de/blog/polenladen-einkaufen), aber auch gutes Trockenobst aus dem Supermarkt funktioniert, solange die Qualität stimmt. Fehlt eine bestimmte Sorte, findest du im Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) einen ehrlichen Ersatz. Zimtstange, Gewürznelken und ungespritzte Orangenschale kommen aus dem Gewürzregal, Wasser und Zucker oder Honig bilden die Basis.",
- shopPl:
- "Gotową mieszankę suszu ze śliwek, jabłek, gruszek i moreli często znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), ale dobry susz z supermarketu też się sprawdzi, jeśli jakość jest odpowiednia. Gdy brakuje jednej odmiany, uczciwy zamiennik podpowiadają [zamienniki składników](/pl/blog/zamienniki-skladnikow). Laska cynamonu, goździki i nieopryskiwana skórka pomarańczy pochodzą z przypraw, a woda z cukrem lub miodem tworzą bazę.",
- techniqueDe:
- "Der Kompot startet immer mit kaltem Wasser, damit die Aromen langsam aus dem Trockenobst gezogen werden, statt sofort zu verkochen. Nach dem ersten Aufkochen sollte die Hitze klein bleiben, denn zu starkes Blubbern zerkocht die Früchte zu Brei, statt sie sanft weich werden zu lassen. Gesüßt wird erst am Ende, weil Trockenobst schon von Natur aus viel Süße mitbringt und zu früh zugegebener Zucker das Gleichgewicht verschiebt. Gewürze wie Zimt und Nelken vor dem Servieren zu entfernen verhindert, dass ihr Aroma beim Ziehen im Kühlschrank zu dominant wird.",
- techniquePl:
- "Kompot zawsze zaczyna się od zimnej wody, żeby aromaty powoli wydobywały się z suszu, zamiast od razu się rozgotować. Po pierwszym zagotowaniu ogień powinien być mały, bo zbyt mocne bulgotanie rozgotuje owoce na papkę, zamiast delikatnie je zmiękczyć. Słodzi się dopiero na końcu, bo susz sam w sobie ma sporo cukru, a zbyt wczesne dosładzanie zaburza równowagę smaku. Wyjęcie cynamonu i goździków przed podaniem zapobiega temu, żeby ich aromat zdominował smak podczas stania w lodówce.",
- serveDe:
- "Kalt in einer Karaffe mit den Früchten oder abgeseiht als klares Getränk serviert, passt der Kompot an den Wigilia-Tisch neben Barszcz und Fischgang, ganz gleich ob [Karp](/de/rezepte/karp) oder [Ryba po grecku](/de/rezepte/ryba-po-grecku) auf dem Menü steht. Am Folgetag schmeckt er gut zu [Makowiec](/de/rezepte/makowiec) oder einfach zum Frühstück. Verwechseln sollte man ihn nicht mit einem frischen Apfelkompot, denn hier prägt allein das Trockenobst den Charakter.",
- servePl:
- "Podany na zimno w karafce z owocami albo przecedzony jako czysty napój, kompot pasuje do stołu wigilijnego obok barszczu i dania rybnego, niezależnie od tego, czy jest to [karp](/pl/rezepte/karp) czy [ryba po grecku](/pl/rezepte/ryba-po-grecku). Następnego dnia dobrze komponuje się z [makowcem](/pl/rezepte/makowiec) albo po prostu ze śniadaniem. Nie warto mylić go ze świeżym kompotem jabłkowym, bo tutaj charakter buduje wyłącznie susz.",
- diasporaDe:
- "In Deutschland wird der Kompot oft schon am 23. Dezember gekocht, damit am Heiligabend selbst nur noch kaltgestellt werden muss und der Herd frei bleibt. Kinder dürfen das Obst abmessen und an Zimt und Nelken riechen, den heißen Topf übernehmen die Erwachsenen. Reste schmecken am nächsten Morgen gut zum Frühstück oder als fruchtige Beilage. Wer früh einkauft, findet die besten Susz-Mischungen im [Polenladen](/de/blog/polenladen-einkaufen), bevor sie kurz vor den Feiertagen knapp werden.",
- diasporaPl:
- "W Niemczech kompot często gotuje się już 23 grudnia, żeby w Wigilię trzeba było go tylko schłodzić, a kuchenka zostawała wolna. Dzieci mogą odmierzać owoce i wąchać cynamon z goździkami, gorący garnek zostaje przy dorosłych. Resztki dobrze smakują następnego ranka na śniadanie albo jako owocowy dodatek. Kto robi zakupy wcześnie, znajdzie najlepsze mieszanki suszu w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zanim zabraknie ich tuż przed świętami.",
- mistakesDe:
- "Zu viel Zucker von Anfang an übertönt die natürliche Fruchtsüße, die der Kompot eigentlich schon mitbringt. Zu starkes Kochen zerfällt die Früchte zu Brei, statt sie sanft weich werden zu lassen. Frisches statt getrocknetes Obst im Verhältnis eins zu eins zu verwenden ergibt ein völlig anderes, viel dünneres Getränk. Verwechseln lässt sich der Kompot außerdem leicht mit dem gestärkten [Kisiel](/de/rezepte/kisiel), der keine ganzen Fruchtstücke enthält, und vergessene Gewürznelken im fertigen Getränk sorgen für unangenehme Überraschungen beim Trinken.",
- mistakesPl:
- "Zbyt duża ilość cukru od razu zagłusza naturalną słodycz, którą susz sam w sobie wnosi do kompotu. Zbyt mocne gotowanie rozgotowuje owoce na papkę, zamiast delikatnie je zmiękczyć. Użycie świeżych owoców w proporcji jeden do jednego zamiast suszu daje zupełnie inny, dużo rzadszy napój. Kompot łatwo pomylić też z gęstym [kisielem](/pl/rezepte/kisiel), w którym nie ma całych kawałków owoców, a zapomniane w gotowym napoju goździki potrafią nieprzyjemnie zaskoczyć podczas picia.",
- variantsDe:
- "Mehr Pflaumenanteil macht den Kompot dunkler und kräftiger, mehr Aprikose dagegen heller und milder süß. Ohne Gewürznelke wird die Note insgesamt sanfter, ein Spritzer Zitronensaft am Ende bringt zusätzliche Frische. Am Wigilia-Tisch passen als Nachbarn die Fischgerichte [Ryba po grecku](/de/rezepte/ryba-po-grecku) und [Karp](/de/rezepte/karp) sowie [Makowiec](/de/rezepte/makowiec) zum Nachtisch, während das gestärkte Pendant weiterhin [Kisiel](/de/rezepte/kisiel) heißt. Einkaufshilfen für Trockenobst und Ersatzzutaten liefern der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte](/de/blog/ersatzprodukte-de).",
- variantsPl:
- "Więcej śliwek robi kompot ciemniejszym i mocniejszym, a więcej moreli jaśniejszym i łagodniej słodkim. Bez goździka smak staje się delikatniejszy, a odrobina soku z cytryny na końcu dodaje świeżości. Przy stole wigilijnym sąsiadują z nim dania rybne [ryba po grecku](/pl/rezepte/ryba-po-grecku) i [karp](/pl/rezepte/karp) oraz [makowiec](/pl/rezepte/makowiec) na deser, podczas gdy zagęszczanym odpowiednikiem pozostaje [kisiel](/pl/rezepte/kisiel). Wskazówek zakupowych dotyczących suszu i zamienników szukaj w [sklepie polskim](/pl/blog/sklep-polski-zakupy) i w [zamiennikach składników](/pl/blog/zamienniki-skladnikow).",
+ vibeDe: "Trockenobstgetränk mit Zimt und Nelken",
+ vibePl: "napój z suszu, cynamonu i goździków",
+ originDe: "Traditionelles Getränk aus getrockneten Früchten, in vielen Familien zu Wigilia.",
+ originPl: "Tradycyjny napój z suszonych owoców, w wielu domach na Wigilii.",
+ shopDe: "Getrocknete Äpfel, Birnen, Pflaumen und Aprikosen.",
+ shopPl: "Suszone jabłka, gruszki, śliwki i morele.",
+ techniqueDe: "Etwa 30 Minuten einweichen, dann 30–40 Minuten sanft köcheln.",
+ techniquePl: "Około 30 minut moczenia, potem 30–40 minut łagodnego gotowania.",
+ serveDe: "Warm, lauwarm oder gekühlt.",
+ servePl: "Na ciepło, letnio albo po schłodzeniu.",
+ diasporaDe: "Lässt sich am Vortag kochen.",
+ diasporaPl: "Można ugotować dzień wcześniej.",
+ mistakesDe: "Zucker erst nach dem Kosten. Nicht sprudelnd kochen.",
+ mistakesPl: "Cukier dopiero po spróbowaniu. Nie gotuj gwałtownie.",
+ variantsDe: "Geräucherte Früchte sind möglich, keine Pflicht.",
+ variantsPl: "Owoce wędzone są możliwe, nie obowiązkowe.",
+ fullArticleDe: ALM015_ARTICLE_DE,
+ fullArticlePl: ALM015_ARTICLE_PL,
  },
 };

@@ -1,41 +1,42 @@
 /**
- * Wave 8 Paket C — FACTS for recipe-paczki (Markdown inline links).
- * Integrator E merges `W8_FACTS_C` into recipe-articles.ts FACTS.
+ * Wave 8 Paket C — FACTS for recipe-paczki.
+ * The long article replaces the generated facts text.
  */
 
+import {
+  ALM017_ARTICLE_DE,
+  ALM017_ARTICLE_PL,
+} from "./recipe-copy/alm-017-paczki";
+
 export const W8_FACTS_C = {
- "recipe-paczki": {
- dishDe: "Pączki",
- dishPl: "Pączki",
- vibeDe: "weich, gefüllt, puderzuckerweiß am Fettdonnerstag",
- vibePl: "miękkie, nadziewane, w cukrze pudrze na Tłusty Czwartek",
- originDe:
- "Pączki sind in Polen seit dem Mittelalter bekannt, ursprünglich aber als herzhafte Variante: frittierter Brotteig mit einem Stück Speck oder Wurst darin, den man Pampuchy oder Kreple nannte, und der umso besser galt, je fetter er war. Der Dichter Mikołaj Rej hielt schon 1567 fest, dass die einfacheren Stände Kreple backten und die reicheren Torten. Der Name Pączek stammt vom altslawischen pąk für Knospe, eine runde, pralle Form, die kurz davor ist aufzuplatzen, genau wie der Teigling in heißem Fett. Süß wurden die Krapfen erst im 16. und 17. Jahrhundert durch orientalische und französische Einflüsse, und unter der Herrschaft von August III. verfeinerten aus Frankreich mitgebrachte Köche den Teig so, dass er leichter, schwammiger und widerstandsfähiger wurde, wie der Chronist Jędrzej Kitowicz notierte. Weil Zucker und tierisches Fett lange teuer waren, galten Pączki über Jahrhunderte als kleiner Luxus, den man sich nur zu besonderen Anlässen leistete, allen voran am Tłusty Czwartek, dem letzten Donnerstag vor der Fastenzeit, an dem Fett, Zucker und Eier vor dem Verzicht aufgebraucht werden sollten. Traditionell werden sie mit Rosenblütenmarmelade oder Pflaumenmus gefüllt, während Berliner-Klischee und Chrust eine eigene Form und Technik behalten. Den Menü-Rahmen dieses Tages setzt [Tłusty Czwartek](/de/blog/tlusty-czwartek), Handgriffe für den Teig stehen im [Pączki-Technik-Guide](/de/blog/paczek-technik), und [Faworki](/de/rezepte/faworki) bleiben das verwandte, aber ungefüllte Fettgebäck desselben Tages.",
- originPl:
- "Pączki są znane w Polsce od średniowiecza, ale pierwotnie w wersji wytrawnej: smażone ciasto chlebowe z kawałkiem słoniny lub kiełbasy w środku, nazywane pampuchami albo kreplami, tym lepszymi, im były tłustsze. Już w 1567 roku Mikołaj Rej pisał, że mniejsi stanowie pieką kreple, więtsi torty. Nazwa pączek pochodzi od prasłowiańskiego pąk, oznaczającego pąk kwiatowy, czyli okrągłą, nabrzmiałą formę, która za chwilę ma pęknąć, podobnie jak kęs ciasta w gorącym tłuszczu. Słodkie stały się dopiero w XVI i XVII wieku pod wpływem kuchni orientalnej i francuskiej, a za panowania Augusta III sprowadzeni z Francji kucharze udoskonalili ciasto tak, że zrobiło się lżejsze, bardziej puszyste i sprężyste, jak odnotował kronikarz Jędrzej Kitowicz. Ponieważ cukier i tłuszcz zwierzęcy długo były drogie, pączki przez wieki uchodziły za mały luksus zarezerwowany na wyjątkowe okazje, przede wszystkim na Tłusty Czwartek, ostatni czwartek przed Wielkim Postem, gdy należało zużyć tłuszcz, cukier i jajka przed nadchodzącym wyrzeczeniem. Tradycyjnie nadziewa się je konfiturą z płatków róży albo powidłami, podczas gdy klisza Berlinera i chrust mają zupełnie inną formę i technikę. Rama tego dnia to [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy), gesty przy cieście opisuje [przewodnik techniki pączków](/pl/blog/paczki-technika), a [faworki](/pl/rezepte/faworki) zostają pokrewnym, ale bez nadzienia ciastem tego samego dnia.",
- shopDe:
- "Für Teig und Füllung brauchst du Mehl vom Typ 405 oder 550, Hefe, Milch, Butter, Eier und Zucker sowie Rosenmarmelade oder Pflaumenmus, Frittierfett und Puderzucker. Charaktervolle Füllung findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), und wenn etwas fehlt, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter. Die Handgriffe solltest du dir am besten schon vor dem Einkauf im Guide zur [Pączki-Technik](/de/blog/paczek-technik) ansehen.",
- shopPl:
- "Na ciasto i nadzienie potrzebujesz mąki typu 405 lub 550, drożdży, mleka, masła, jajek i cukru oraz konfitury różanej lub powideł, tłuszczu do smażenia i cukru pudru. Nadzienie z charakterem często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a gdy czegoś brakuje, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow). Chwyty warto obejrzeć jeszcze przed zakupami w [technice pączków](/pl/blog/technika-paczkow).",
- techniqueDe:
- "Die Hefe lauwarm aktivieren, den Teig elastisch kneten und gehen lassen, dann die abgetropfte Füllung einlegen und die Ränder fest verschließen, damit beim Frittieren nichts ausläuft. Nach dem zweiten Gehen bei 170 bis 180 Grad schwimmend frittieren und noch warm zuckern. Details und typische Fehler erklärt die [Pączki-Technik](/de/blog/paczek-technik), eine knusprige Alternative für denselben Tag liefert die [Faworki-Technik](/de/blog/faworki-technik).",
- techniquePl:
- "Drożdże aktywować na letnio, ciasto elastycznie wyrobić i wyrastać, potem włożyć odsączone nadzienie i mocno skleić brzegi, żeby nic nie wypłynęło podczas smażenia. Po drugim wyrastaniu smażyć na pływająco w 170 do 180 stopniach i posypać cukrem jeszcze na ciepło. Szczegóły i typowe błędy opisuje [technika pączków](/pl/blog/paczki-technika), a chrupiącą alternatywę na ten sam dzień daje [technika faworków](/pl/blog/faworki-technika).",
- serveDe:
- "Am besten noch warm mit Puderzucker oder einer leichten Glasur, dazu Kaffee oder Tee. Am [Tłusty Czwartek](/de/blog/tlusty-czwartek) stehen sie oft neben [Faworki](/de/rezepte/faworki) auf dem Tisch, wobei eine Charge selbst gemacht und eine gekauft völlig legitim ist. Wer Hefeteig lieber in der Pfanne statt im Fettbad mag, findet das bei [Racuchy](/de/rezepte/racuchy-jablka).",
- servePl:
- "Najlepiej jeszcze ciepłe z cukrem pudrem lub lekkim lukrem, do kawy albo herbaty. Na [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy) często stoją obok [faworków](/pl/rezepte/faworki), a jedna partia domowa i jedna kupiona to całkiem uczciwe rozwiązanie. Kto woli ciasto drożdżowe na patelni zamiast w kąpieli tłuszczu, znajdzie to w [racuchach](/pl/rezepte/racuchy-jablka).",
- diasporaDe:
- "In Deutschland rettet ein früher Teigstart oft den ganzen Donnerstagmorgen, denn der Teig braucht Zeit zum Gehen. Gute Pączki aus der Bäckerei sind dabei kein Scheitern, Selbermachen bleibt einfach ein eigenes Lernprojekt für alle, die Lust darauf haben. Typische Füllungen findest du im [Polenladen](/de/blog/polenladen-einkaufen), den kulturellen Rahmen ohne den Zwang, jedes Jahr selbst zu backen, liefert der Beitrag zu [Tłusty Czwartek](/de/blog/tlusty-czwartek).",
- diasporaPl:
- "W Niemczech wcześniejszy start ciasta ratuje cały czwartkowy poranek, bo ciasto potrzebuje czasu na wyrośnięcie. Dobre pączki z cukierni wcale nie są porażką, samodzielne pieczenie zostaje po prostu osobnym projektem dla tych, którzy mają na to ochotę. Typowe nadzienia kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a ramy kulturowe bez presji corocznego pieczenia daje wpis o [Tłustym Czwartku](/pl/blog/tlusty-czwartek-przepisy).",
- mistakesDe:
- "Zu kaltes Fett, eine zu nasse Füllung, zu viel Mehl, abgetötete Hefe und zu kurzes Gehen machen Pączki schwer oder rissig. Zu große Stücke braten außerdem ungleichmäßig, deshalb lohnt es sich, sie eher kleiner zu formen und die Öltemperatur konstant zu halten. Die Technik nicht mit der von [Faworki](/de/rezepte/faworki) zu verwechseln, hilft ebenfalls, denn beide Gebäcke verlangen ein unterschiedliches Vorgehen.",
- mistakesPl:
- "Za chłodny tłuszcz, za mokre nadzienie, za dużo mąki, zabite drożdże i za krótkie wyrastanie robią pączki ciężkie albo spękane. Za duże sztuki smażą się poza tym nierówno, dlatego lepiej formować je mniejsze i trzymać stałą temperaturę oleju. Warto też nie mylić tej techniki z techniką [faworków](/pl/rezepte/faworki), bo oba wypieki wymagają innego podejścia.",
- variantsDe:
- "Rose, Pflaume oder Vanillepudding sind gängige Füllungen nach Hausbrauch, eine Ofenvariante ist möglich, ergibt aber eine andere Textur als frittiert. Knusprig und ganz ohne Füllung bleiben [Faworki](/de/rezepte/faworki), Hefeteig aus der Pfanne liefern [Racuchy](/de/rezepte/racuchy-jablka), und ein geflochtener Hefezopf ohne Frittieren ist die [Chałka](/de/rezepte/chalka). In Schlesien heißen sie Kreple, in Deutschland würde man am ehesten Pfannkuchen oder Berliner dazu sagen, auch wenn die Technik jeweils leicht abweicht. Der Technik-Guide bleibt in jedem Fall die [Pączki-Technik](/de/blog/paczek-technik).",
- variantsPl:
- "Róża, powidła albo budyń to popularne nadzienia według zwyczaju domu, wariant pieczony w piekarniku jest możliwy, ale daje inną teksturę niż smażony. Chrupiące i całkiem bez nadzienia zostają [faworki](/pl/rezepte/faworki), drożdżowe ciasto z patelni dają [racuchy](/pl/rezepte/racuchy-jablka), a pleciony chleb drożdżowy bez smażenia to [chałka](/pl/rezepte/chalka). Na Śląsku nazywa się je kreple, a w Niemczech najbliżej byłoby do Pfannkuchen albo Berlinera, choć technika w każdym przypadku nieco się różni. Filarem techniki zostaje [technika pączków](/pl/blog/paczki-technika).",
- },
+  "recipe-paczki": {
+    dishDe: "Pączki",
+    dishPl: "Pączki",
+    vibeDe: "lockere Hefekrapfen, nach dem Frittieren gefüllt",
+    vibePl: "puszyste pączki drożdżowe, nadziewane po smażeniu",
+    originDe:
+      "Traditionelle polnische Hefekrapfen, besonders am Tłusty Czwartek. Die Geschichte des Tages steht im verlinkten Artikel.",
+    originPl:
+      "Tradycyjne polskie pączki drożdżowe, szczególnie na Tłusty Czwartek. Historia dnia jest w podlinkowanym artykule.",
+    shopDe: "Mehl Type 550 oder 405, frische Hefe, dicke Rosenkonfitüre oder Pflaumenmus.",
+    shopPl: "Mąka typ 550 lub 405, świeże drożdże, gęsta konfitura różana lub powidła.",
+    techniqueDe:
+      "Zweimal gehen lassen, bei etwa 175 °C frittieren, die erste Charge aufschneiden und erst danach füllen.",
+    techniquePl:
+      "Dwa wyrastania, smażenie około 175 °C, sprawdzenie pierwszej sztuki i nadziewanie po smażeniu.",
+    serveDe: "Mit Puderzucker, am besten am selben Tag.",
+    servePl: "Z cukrem pudrem, najlepiej tego samego dnia.",
+    diasporaDe: "Der Teig braucht Zeit. Das Frittieren kann am Serviertag erfolgen.",
+    diasporaPl: "Ciasto potrzebuje czasu. Smażyć można w dniu podania.",
+    mistakesDe:
+      "Zu heißes Fett, zu große Teiglinge und zu viel Mehl. Die Mitte der ersten Charge prüfen.",
+    mistakesPl:
+      "Za gorący tłuszcz, za duże kulki i za dużo mąki. Sprawdź środek pierwszej sztuki.",
+    variantsDe:
+      "Rosenkonfitüre oder Pflaumenmus sind Füllungen dieser Seite, keine eigenen Adressen. Eine Ofenversion ist ein anderes Gebäck.",
+    variantsPl:
+      "Konfitura różana i powidła są nadzieniami tej strony, bez osobnych adresów. Wersja z piekarnika to inne ciasto.",
+    fullArticleDe: ALM017_ARTICLE_DE,
+    fullArticlePl: ALM017_ARTICLE_PL,
+  },
 };

@@ -3,52 +3,190 @@
 begin;
 
 -- recipe:recipe-kapusniak
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kapusniak', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kapusniak/d602b625-35e3-4b65-88c1-1202fd7d9507.webp', 25, 60, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-kiszenie', 'post-kielbasa-arten', 'post-majeranek']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'de', 'Kapuśniak', 'kapusniak', 'Sauerkrautsuppe mit Kartoffeln und geräucherter Wurst, ein löffelbarer Suppenklassiker und klar kein Bigos.', '[{"text":"Rauchfleisch oder Kiełbasa anbraten, Zwiebel glasig anschwitzen und mit Brühe aufgießen.","tip":"Bei der Wurstwahl hilft [Kiełbasa-Arten](/de/blog/kielbasa-arten), denn geräucherte Wurst trägt die Suppe besser als milde biała kiełbasa."},{"text":"Kartoffeln und Karotte zugeben, Sauerkraut ausdrücken, grob schneiden und ebenfalls in den Topf geben.","tip":"Die Qualität der Kapusta entscheidet über den Geschmack der ganzen Suppe, mehr dazu im [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Mit Lorbeer, Piment und Majoran 40 bis 50 Minuten sanft köcheln lassen und dann abschmecken.","tip":"Majoran sparsam und möglichst frisch dosieren, mehr Hintergrund liefert das Lexikon zu [Majeranek](/de/blog/majeranek)."},{"text":"Heiß mit Brot servieren, optional mit einem Klecks Schmand.","tip":"Das hier ist eine Suppe zum Löffeln, kein Schmorgericht wie [Bigos](/de/rezepte/bigos). Eine verwandte Schwester-Suppe ist [Ogórkowa](/de/rezepte/ogorkowa)."}]'::jsonb, 'Kapuśniak, säuerlich-rauchig, sättigend, winterfest. Kapuśniak ist seit mindestens dem 15. oder 16. Jahrhundert in mehreren regionalen Varianten in Polen belegt, aus einer Zeit, in der Kohl über den Königshof von Władysław Jagiełło aus Italien nach Polen kam, sich aber erst unter der Wasa-Dynastie im ganzen Land durchsetzte. Fermentierter Kohl in Holzfässern war neben eingelegtem Hering damals das Rückgrat der Vorratshaltung, weil die Milchsäuregärung Vitamin C über Monate erhielt, wenn frisches Gemüse längst verbraucht war. Aus dieser Notwendigkeit wurde ein Alltagsgericht, das gleichzeitig festtagstauglich war: einfache Brühe für den Wochentag, kräftige Rippchen und viel Speck für Hochzeiten und Taufen. Charmant ist auch die sprachliche Nebenbedeutung, denn Kapuśniaczek bezeichnet im Polnischen bis heute den feinen Herbstregen, der einst genau zur Erntezeit des Kohls fiel. Regional trägt die Suppe eigene Namen: in den Bergen des Podhale heißt sie Kwaśnica und verzichtet auf Wurzelgemüse, in Pommern unterscheidet man Szarpak mit kiszonem Kraut von Parzybroda mit frischem Kohl. Bewusst getrennt bleibt sie von [Bigos](/de/rezepte/bigos), der als Schmorgericht ganz ohne Suppencharakter auskommt. Die Säure kommt hier von Kapusta kiszona, nicht von Zakwas wie bei [Żurek](/de/rezepte/zurek) und nicht von Roter Bete wie bei [Barszcz](/de/rezepte/barszcz-czerwony).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kapusniak', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kapusniak/d602b625-35e3-4b65-88c1-1202fd7d9507.webp', 15, 0, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-kiszenie', 'post-kielbasa-arten', 'post-majeranek']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'de', 'Kapuśniak Rezept – Polnische Sauerkrautsuppe mit Wurst', 'kapusniak', 'Sauerkrautsuppe mit 500 g Kraut, 250 g geräucherter Kiełbasa und Kartoffeln. Die Kartoffeln werden vor dem Kraut fast weich.', '[{"text":"400 g Kartoffeln in Würfel von etwa 1,5 cm schneiden, 100 g Karotte klein schneiden, 1 Zwiebel hacken und 250 g verzehrfertige geräucherte Kiełbasa in Scheiben schneiden. Das Sauerkraut probieren. Nur sehr salziges oder sehr saures Kraut kurz abspülen.","tip":"Zum Kraut mehr im [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Die Wurst bei mittlerer Hitze anbraten, bis sie Farbe und etwas Fett gibt. Bei magerer Wurst 1 EL Rapsöl zugeben. Die Zwiebel etwa 3 Minuten glasig dünsten.","tip":"Welche geräucherte Wurst passt, steht bei [Kiełbasa-Arten](/de/blog/kielbasa-arten)."},{"text":"1,5 l Brühe, die Karotte, 2 Lorbeerblätter und 4 Pimentkörner angießen. Aufkochen und etwa 5 Minuten sanft köcheln."},{"text":"Die Kartoffeln dazugeben und etwa 10–15 Minuten kochen, bis sie beinahe weich sind."},{"text":"500 g Sauerkraut unterrühren und weitere 15–25 Minuten köcheln, bis es die gewünschte Weichheit hat. Bei Bedarf heiße Brühe nachgießen."},{"text":"1 TL Majoran jetzt zerreiben, 1/4 TL Pfeffer zugeben und etwa 5 Minuten ziehen lassen. Erst dann probieren und nur bei Bedarf salzen.","tip":"Zur Menge mehr bei [Majoran](/de/blog/majeranek)."},{"text":"Lorbeer und Piment möglichst entfernen und die Suppe heiß servieren. Reste abkühlen, kalt stellen und innerhalb von zwei bis drei Tagen gründlich erhitzen.","tip":"Eine Suppe, kein Schmorgericht: [Bigos](/de/rezepte/bigos)."}]'::jsonb, '## Was ist Kapuśniak?
 
-## Einkaufen und kochen
+Kapuśniak ist eine polnische Sauerkrautsuppe. Sie verbindet fermentierten Weißkohl mit Kartoffeln, Gemüse, Brühe und oft einer geräucherten Wurst. In dieser Fassung sind das geräucherte Kiełbasa, Karotte, Kartoffeln und Majoran. Die Suppe hat viel Brühe und wird heiß gegessen, am besten mit Brot.
 
-Gute Kapusta kiszona und geräucherte Wurst findest du im [Polenladen](/de/blog/polenladen-einkaufen), Qualität und passende Wurstsorte erklärt [Kiełbasa-Arten](/de/blog/kielbasa-arten). Majoran sollte frisch genug riechen, dazu mehr im Lexikon zu [Majeranek](/de/blog/majeranek). Wer selbst säuert, findet Details im [Kiszenie-Guide](/de/blog/kiszenie-guide). Kartoffeln und Zwiebel bekommst du im normalen Supermarkt, wichtig ist eine Brühe mit Körper und nicht nur Wasser mit Würfel.
+Anders als [Bigos](/de/rezepte/bigos) ist Kapuśniak eine Suppe, kein Schmorgericht. Welche geräucherte Wurst passt, steht bei [Kiełbasa-Arten](/de/blog/kielbasa-arten).
 
-Die Rauchware zuerst anbraten, damit sie Tiefe entwickelt, danach Brühe und Kartoffeln dazugeben. Das Kraut nicht zu lange nachkochen, wenn es bereits sehr weich ist, sonst zerfällt es komplett. Kraut vorher ausdrücken, damit die Suppe nicht wässrig-salzig kippt, und die Lake nur vorsichtig nachjustieren. Majoran erst gegen Ende dazugeben. Die Suppe sanft köcheln lassen, denn die Bigos-Logik mit stundenlangem Einkochen gehört hier nicht hin.
+## Zutaten und Zeiten
 
-Kapuśniak ist freezer-freundlich, weil im Topf keine Milchprodukte stecken, also portionieren, beschriften, auftauen und frisch abschmecken. In Deutschland ist es oft das Gericht, das Nachbarn ohne weitere Erklärung einfach als Sauerkrautsuppe verstehen, ohne dass man den Unterschied zu Bigos ausführen muss. So wird aus dem Vorrat im Kiszenie-Glas ganz nebenbei ein Essen für die ganze Woche.
+Für etwa 4–5 Portionen aus diesem Topf. Der Rechner plant mit 4.
 
-## Am Tisch
+- 500 g Sauerkraut aus milchsauer vergorenem Weißkohl
+- 250 g geräucherte polnische Kiełbasa, nach Herstellerangabe verzehrfertig
+- 400 g Kartoffeln
+- 100 g Karotte, etwa eine mittelgroße
+- 1 mittelgroße Zwiebel
+- 1,5 l Fleisch- oder Gemüsebrühe
+- 1 EL Rapsöl, falls die Wurst wenig Fett abgibt
+- 2 Lorbeerblätter
+- 4 Pimentkörner
+- 1 TL getrockneter Majoran
+- 1/4 TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack
 
-Als Hauptsuppe mit kräftigem Brot, optional mit Schmand. Nach Kapuśniak passt eher ein leichter Nachtisch oder gar nichts Schweres mehr. Für Gurkensäure greift man zu [Ogórkowa](/de/rezepte/ogorkowa), für den Zakwas-Festtag zu [Żurek](/de/rezepte/zurek), und wer lieber schmoren statt löffeln möchte, kocht Bigos.
+Vorbereiten etwa 15–20 Minuten. Anbraten etwa 5–7 Minuten. Köcheln etwa 35–45 Minuten, je nach Kartoffelsorte, Würfelgröße und Kraut. Die Suppe ist fertig, wenn die Kartoffeln weich sind und das Kraut die gewünschte Weichheit hat, nicht nach einer festen Minute.
 
-Zu nasses, nicht ausgedrücktes Kraut und danach zu starkes Überwürzen sind ein häufiges Muster. Kapuśniak wie Bigos stundenlang einzukochen, bis eine Art Paste entsteht, passt nicht zum Charakter der Suppe. Zu wenig Raucharoma zu Beginn führt oft dazu, dass später zu stark nachgewürzt wird. Zu starkes Kochen macht außerdem die Kartoffeln matschig und die Suppe insgesamt trüb und aggressiv sauer.
+Sauerkraut und geräucherte Wurst findest du oft im [Polenladen](/de/blog/polenladen-einkaufen). Woran man milchsauer vergorene Kapusta erkennt, erklärt der [Kiszenie-Guide](/de/blog/kiszenie-guide).
 
-Mit Räucherrippchen wird die Suppe deftiger, vegetarisch gelingt sie mit geräuchertem Tofu, wenn man den fehlenden Rauchgeschmack ehrlich benennt, oder mit mehr Kartoffel als sättigender Winterteller. Die Bergversion Kwaśnica verzichtet komplett auf Wurzelgemüse, während Szarpak und Parzybroda in Pommern zwischen kiszonem und frischem Kohl unterscheiden. Übersicht und Einordnung liefert [Polnische Suppen](/de/blog/polnische-suppen), den Kraut-Kontext der [Kiszenie-Guide](/de/blog/kiszenie-guide) und die Wurstwahl [Kiełbasa-Arten](/de/blog/kielbasa-arten). Mit Bigos-Varianten sollte man das Gericht trotzdem nicht verwechseln.', 'Kapuśniak Rezept | Sauerkrautsuppe | Alemniam', 'Kapuśniak kochen, polnische Sauerkrautsuppe mit Wurst und Kartoffeln. Bilingual, klar getrennt von Bigos.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'pl', 'Kapuśniak', 'kapusniak', 'Zupa z kapusty kiszonej z ziemniakami i wędzoną kiełbasą, klasyczna zupa na łyżkę, zdecydowanie nie bigos.', '[{"text":"Podsmaż wędzonkę lub kiełbasę, zeszklij cebulę i zalej wywarem.","tip":"Przy wyborze kiełbasy pomogą [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy), bo wędzona niesie smak zupy lepiej niż łagodna biała kiełbasa."},{"text":"Dodaj ziemniaki i marchew, kapustę odciśnij, pokrój i również wrzuć do garnka.","tip":"Jakość kapusty decyduje o smaku całej zupy, więcej w [kiszeniu w domu](/pl/blog/kiszenie-w-domu)."},{"text":"Gotuj łagodnie 40 do 50 minut z liściem laurowym, zielem angielskim i majerankiem, a potem dopraw.","tip":"Majeranek dodawaj oszczędnie i możliwie świeży, więcej opisuje leksykon [majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Podawaj gorący z chlebem, opcjonalnie z łyżką śmietany.","tip":"To zupa na łyżkę, nie danie duszone jak [bigos](/pl/rezepte/bigos). Siostrzana zupa to [ogórkowa](/pl/rezepte/ogorkowa)."}]'::jsonb, 'Kapuśniak, kwaśno-wędzony, sycący, zimowy. Kapuśniak jest udokumentowany w kilku regionalnych odmianach co najmniej od XV lub XVI wieku, z czasów gdy kapusta trafiła do Polski za sprawą dworu Władysława Jagiełły z Italii, ale upowszechniła się w całym kraju dopiero za czasów Wazów. Kiszona kapusta w drewnianych beczkach była wtedy, obok śledzi w occie, podstawą przechowywania żywności, bo fermentacja mlekowa zachowywała witaminę C przez wiele miesięcy, gdy świeże warzywa dawno się skończyły. Z tej konieczności powstało danie zarazem codzienne i świąteczne: skromny wywar na co dzień, mocne żeberka i dużo boczku na wesela i chrzciny. Ciekawa jest też językowa uboczna historia, bo kapuśniaczek do dziś oznacza w polszczyźnie drobny jesienny deszcz, który padał właśnie w porze zbioru kapusty. Regionalnie zupa nosi własne nazwy: w górach Podhala to kwaśnica bez warzyw korzeniowych, na Pomorzu rozróżnia się szarpak z kapusty kiszonej od parzybrody z kapusty świeżej. Świadomie oddzielona zostaje od [bigosu](/pl/rezepte/bigos), który jako danie duszone obywa się bez charakteru zupy. Kwas pochodzi tu z kapusty kiszonej, nie z zakwasu jak w [żurku](/pl/rezepte/zurek) i nie z buraków jak w [barszczu](/pl/rezepte/barszcz-czerwony).
+## Kapuśniak kochen
 
-## Zakupy i gotowanie
+Kartoffeln schälen und in Würfel von etwa 1,5 cm schneiden. Die Karotte schälen und klein schneiden. Die Zwiebel fein hacken. Die Wurst in Scheiben oder Halbmonde schneiden.
 
-Dobrą kapustę kiszoną i wędzoną kiełbasę kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), jakość i rodzaj opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Majeranek powinien pachnieć świeżo, więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon). Kto kisi sam, znajdzie szczegóły w [kiszeniu w domu](/pl/blog/kiszenie-w-domu). Ziemniaki i cebulę kupisz w zwykłym supermarkecie, ważny jest wywar z ciałem, a nie sama woda z kostką.
+Das Kraut probieren. Lange Fäden bei Bedarf kürzen. Sehr salziges oder sehr saures Kraut kannst du kurz abspülen und abtropfen. Angenehm säuerliches Kraut bleibt ungewaschen. Abspülen nimmt auch Aroma mit.
 
-Najpierw podsmaż wędzonkę, żeby dała głębię smaku, potem dodaj wywar i ziemniaki. Kapusty nie gotuj zbyt długo, jeśli jest już bardzo miękka, bo się rozpadnie. Kapustę wcześniej odciśnij, żeby zupa nie zrobiła się wodnisto-słona, a zalewę koryguj ostrożnie. Majeranek dodaj dopiero pod koniec. Gotuj łagodnie, bo logika bigosu z wielogodzinnym gęstnieniem tutaj nie pasuje.
+Die Wurst bei mittlerer Hitze anbraten, bis sie etwas Farbe und Fett gibt. Bei magerer Wurst 1 EL Rapsöl zugeben. Die Zwiebel etwa drei Minuten glasig dünsten.
 
-Kapuśniak lubi zamrażarkę, bo w garnku nie ma nabiału, więc wystarczy porcjować, opisywać, rozmrażać i doprawiać świeżo. W Niemczech to często danie, które sąsiedzi rozumieją po prostu jako zupę z kapusty, bez tłumaczenia różnicy wobec bigosu. Tak zapas z kiszenia zamienia się bez wysiłku w obiad na cały tydzień.
+Brühe, Karotte, Lorbeer und Piment angießen. Aufkochen und etwa fünf Minuten sanft köcheln.
 
-## Przy stole
+Die Kartoffeln dazugeben und etwa 10–15 Minuten kochen, bis sie beinahe weich sind. Die Säure des Krauts kann das Weichwerden danach verlangsamen. Deshalb kommen die Kartoffeln zuerst in die Brühe. Das ist eine planbare Reihenfolge, keine Behauptung, dass Kartoffeln in Säure nie gar werden.
 
-Jako zupa główna z mocnym chlebem, opcjonalnie ze śmietaną. Po kapuśniaku pasuje raczej lekki deser albo nic ciężkiego. Kwas ogórkowy daje [ogórkowa](/pl/rezepte/ogorkowa), świąteczny zakwas [żurek](/pl/rezepte/zurek), a kto chce dusić zamiast jeść łyżką, gotuje bigos.
+Dann das Kraut unterrühren und weitere 15–25 Minuten bei niedriger bis mittlerer Hitze köcheln, bis es die gewünschte Weichheit hat. Wird die Suppe zu dick, heißes Wasser oder Brühe nachgießen.
 
-Za mokra, nieodciśnięta kapusta i późniejsza przesada z przyprawami to częsty błąd. Gotowanie kapuśniaku jak bigosu, aż zamieni się w pastę, nie pasuje do charakteru tej zupy. Za mało dymu na początku często prowadzi do przesadnego doprawiania później. Zbyt gwałtowne gotowanie rozgotowuje ziemniaki i robi zupę mętną oraz nieprzyjemnie ostro kwaśną.
+Den Majoran zwischen den Fingern zerreiben und erst jetzt zugeben. Mehr zur Menge steht bei [Majoran](/de/blog/majeranek). Pfeffer dazu und etwa fünf Minuten ziehen lassen. Dann probieren und nur bei Bedarf salzen. Kraut, Wurst und fertige Brühe sind oft schon salzig. Für mehr Säure kannst du etwas einwandfreien, zurückbehaltenen Sauerkrautsaft zugeben.
 
-Z żeberkami wędzonymi zupa robi się bardziej sycąca, wegetariańsko można ją zrobić z wędzonym tofu, jeśli uczciwie zaznaczy się brak prawdziwego dymu, albo z większą ilością ziemniaka jako zimowy talerz. Górska kwaśnica całkiem rezygnuje z warzyw korzeniowych, a pomorski szarpak i parzybroda różnią się kapustą kiszoną i świeżą. Przegląd i uporządkowanie daje [polskie zupy](/pl/blog/polskie-zupy), kontekst kapusty [kiszenie w domu](/pl/blog/kiszenie-w-domu), a wybór kiełbasy [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Mimo to nie warto mylić tego dania z wariantami bigosu.', 'Kapuśniak przepis | Zupa z kapusty | Alemniam', 'Kapuśniak, zupa z kapusty kiszonej z kiełbasą i ziemniakami. Dwujęzycznie, jasno odróżniony od bigosu.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Lorbeer und Piment möglichst herausnehmen. Heiß servieren, nach Wunsch mit Petersilie und Brot.
+
+## Kraut, Wurst und Abwandlungen
+
+Polnische kapusta kiszona ist milchsauer vergorener Weißkohl. Der Geschmack schwankt von mild bis sehr sauer. Deshalb vor dem Kochen probieren. Kraut in Essiglake schmeckt anders als eine klassische Fermentation.
+
+Diese Fassung ist für bereits verzehrfertige geräucherte Wurst geschrieben. Rohe Wurst muss nach ihrer eigenen Anleitung vollständig durchgegart werden. Geräucherter Speck ist in vielen Häusern üblich, hier aber nicht die Hauptzutat.
+
+Eine Version mit Schweinerippchen beginnt mit einer eigenen Fleischbrühe und dauert länger. Sie hat hier keine eigene Seite. Fleischfrei geht es mit Gemüsebrühe und zum Beispiel angebratenem Räuchertofu. Der Rauchgeschmack ist dann ein anderer. Die Säure kommt weiter vom Kraut. Kapuśniak aus frischem Kohl ist eine andere Zubereitung.
+
+Kwaśnica ist eine verwandte, besonders mit Podhale verbundene, kräftig saure Suppe, oft mit Rippchen. Sie ist nicht automatisch dasselbe Rezept.
+
+## Aufbewahren
+
+Reste zügig abkühlen, abgedeckt in den Kühlschrank und innerhalb von zwei bis drei Tagen essen. Vor dem Servieren gründlich durcherhitzen. Beim Aufwärmen etwas Brühe zugeben, wenn die Suppe dick geworden ist. Einfrieren geht portionsweise. Nach dem Auftauen sind die Kartoffeln oft weicher.
+
+## Häufige Fragen
+
+### Kann ich Kapuśniak ohne Wurst kochen?
+
+Ja. Nimm Gemüsebrühe und ersetze die Wurst zum Beispiel durch Räuchertofu oder mehr Gemüse.
+
+### Muss das Kraut vorher extra kochen?
+
+Nein. Es kommt in diesen Topf, wenn die Kartoffeln schon beinahe weich sind.
+
+### Kann man die Suppe am Vortag machen?
+
+Ja. Abkühlen, kalt stellen und am nächsten Tag gründlich erhitzen.
+
+### Warum ist die Suppe zu sauer?
+
+Oft liegt es am Kraut. Nächstes Mal ein milderes Produkt nehmen oder sehr saures Kraut kurz abspülen.
+
+### Kann man Kapuśniak einfrieren?
+
+Ja, portionsweise und abgekühlt. Die Kartoffeln werden nach dem Auftauen oft weicher.
+
+### Ist Kapuśniak dasselbe wie Bigos?
+
+Nein. Kapuśniak ist eine Suppe. Bigos ist ein Kohl-Schmorgericht mit deutlich weniger freier Flüssigkeit.
+', 'Kapuśniak Rezept – Polnische Sauerkrautsuppe', 'Kapuśniak Rezept: Polnische Sauerkrautsuppe mit Kartoffeln, geräucherter Wurst und Majoran. Einfach erklärt mit Garzeiten und Tipps zur Säure.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'pl', 'Kapuśniak z kiszonej kapusty – tradycyjny przepis z kiełbasą', 'kapusniak', 'Zupa z 500 g kapusty kiszonej, 250 g wędzonej kiełbasy i ziemniaków. Ziemniaki podgotuj, zanim dodasz kapustę.', '[{"text":"400 g ziemniaków pokrój w kostkę około 1,5 cm, 100 g marchewki drobno, 1 cebulę posiekaj, a 250 g wędzonej kiełbasy gotowej do spożycia pokrój w plasterki. Kapustę spróbuj. Płucz tylko bardzo słoną albo bardzo kwaśną.","tip":"O kiszeniu więcej we wpisie [kiszenie w domu](/pl/blog/kiszenie-w-domu)."},{"text":"Kiełbasę podsmaż na średnim ogniu, aż puści trochę tłuszczu. Przy chudej kiełbasie dodaj 1 łyżkę oleju. Cebulę duś około 3 minut.","tip":"Wybór kiełbasy opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy)."},{"text":"Wlej 1,5 l bulionu, dodaj marchewkę, 2 liście laurowe i 4 ziarna ziela angielskiego. Zagotuj i gotuj łagodnie około 5 minut."},{"text":"Dodaj ziemniaki i gotuj około 10–15 minut, aż będą prawie miękkie."},{"text":"Dodaj 500 g kapusty kiszonej i gotuj kolejne 15–25 minut, aż zmięknie. W razie potrzeby dolej gorącego bulionu."},{"text":"1 łyżeczkę majeranku rozetrzyj dopiero teraz, dodaj 1/4 łyżeczki pieprzu i pogotuj około 5 minut. Sól dołóż tylko po spróbowaniu.","tip":"O ilości więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Liście i ziarna wyjmij i podawaj na gorąco. Resztę ostudź, trzymaj w lodówce i zjedz w ciągu dwóch do trzech dni po dokładnym podgrzaniu.","tip":"To zupa, nie danie duszone: [bigos](/pl/rezepte/bigos)."}]'::jsonb, '## Kapuśniak z kiszonej kapusty
+
+Kapuśniak to zupa z kiszonej kapusty, wywaru, warzyw i często wędzonej kiełbasy. W tej wersji są ziemniaki, marchewka i wędzona kiełbasa. Majeranek, liść laurowy i ziele angielskie dają domowy aromat. Dobrze smakuje z chlebem.
+
+To zupa, nie duszone danie. [Bigos](/pl/rezepte/bigos) ma mniej wolnego płynu. Jaką kiełbasę wybrać, opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy).
+
+## Składniki i czas
+
+Na około 4–5 porcji z tego garnka. Kalkulator liczy 4.
+
+- 500 g kapusty kiszonej
+- 250 g wędzonej kiełbasy, gotowej do spożycia według producenta
+- 400 g ziemniaków
+- 100 g marchewki, około jednej średniej
+- 1 średnia cebula
+- 1,5 l bulionu mięsnego lub warzywnego
+- 1 łyżka oleju rzepakowego, jeśli kiełbasa jest chuda
+- 2 liście laurowe
+- 4 ziarna ziela angielskiego
+- 1 łyżeczka suszonego majeranku
+- 1/4 łyżeczki mielonego czarnego pieprzu
+- sól do smaku
+
+Przygotowanie około 15–20 minut. Obsmażanie około 5–7 minut. Gotowanie około 35–45 minut, zależnie od ziemniaków, kostki i kapusty. Zupa jest gotowa, gdy ziemniaki są miękkie, a kapusta ma pożądaną miękkość.
+
+Kapustę i kiełbasę kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Czym jest kiszenie, opisuje [kiszenie w domu](/pl/blog/kiszenie-w-domu).
+
+## Jak zrobić kapuśniak?
+
+Ziemniaki obierz i pokrój w kostkę około 1,5 cm. Marchewkę obierz i pokrój drobno. Cebulę posiekaj. Kiełbasę pokrój w plasterki.
+
+Kapustę spróbuj. Długie nitki w razie potrzeby posiekaj. Bardzo słoną albo bardzo kwaśną możesz krótko przepłukać. Przyjemnie kwaśnej nie płucz. Wraz z wodą schodzi też aromat.
+
+Kiełbasę podsmaż na średnim ogniu, aż puści trochę tłuszczu i lekko się zrumieni. Przy chudej kiełbasie dodaj łyżkę oleju. Cebulę duś około trzech minut.
+
+Wlej bulion, dodaj marchewkę, liście laurowe i ziele angielskie. Zagotuj i gotuj łagodnie około pięciu minut.
+
+Dodaj ziemniaki i gotuj około 10–15 minut, aż będą prawie miękkie. Kwas kapusty może potem spowalniać ich mięknięcie. Dlatego ziemniaki idą najpierw do wywaru. To wygodniejsza kolejność, a nie twierdzenie, że w kwasie nigdy nie zmiękną.
+
+Potem dodaj kapustę i gotuj kolejne 15–25 minut na małym albo średnim ogniu, aż zmięknie tak, jak lubisz. Gdy zupa gęstnieje, dolej gorącej wody albo bulionu.
+
+Majeranek rozetrzyj w palcach i dodaj dopiero teraz. O ilości więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon). Dodaj pieprz i pogotuj około pięciu minut. Spróbuj i sól dołóż tylko w razie potrzeby. Kapusta, kiełbasa i bulion często są już słone. Mocniejszy kwas dasz odrobiną dobrego, odłożonego soku z kapusty.
+
+Liście i ziarna wyjmij. Podawaj na gorąco, według uznania z natką i chlebem.
+
+## Kapusta, kiełbasa i odmiany
+
+Do tego przepisu pasuje kapusta kiszona, nie kapusta w zalewie octowej. Ocet daje inny smak. Produkty różnią się kwasem i solą, więc spróbuj kapusty przed gotowaniem.
+
+Ta wersja jest dla wędzonej kiełbasy już gotowej do spożycia. Surową kiełbasę trzeba ugotować według jej własnej instrukcji. Wędzony boczek jest w wielu domach zwykły, tutaj nie jest głównym składnikiem.
+
+Wersja na żeberkach zaczyna się od własnego wywaru i trwa dłużej. Nie ma tu osobnej strony. Bez mięsa użyj bulionu warzywnego i na przykład podsmażonego wędzonego tofu. Dym smakuje wtedy inaczej. Kwas nadal daje kapusta. Kapuśniak ze świeżej kapusty to inne gotowanie.
+
+Kwaśnica, kojarzona szczególnie z Podhalem, jest pokrewną, mocno kwaśną zupą, często z żeberkami. To nie jest automatycznie ten sam przepis.
+
+## Przechowywanie
+
+Resztę szybko ostudź, trzymaj pod przykryciem w lodówce i zjedz w ciągu dwóch do trzech dni. Przed podaniem dokładnie podgrzej. Gdy zupa zgęstnieje, dolej bulionu. Można ją mrozić porcjami. Po rozmrożeniu ziemniaki bywają miększe.
+
+## Najczęstsze pytania
+
+### Ile gotować kapuśniak?
+
+Sam etap gotowania trwa około 35–45 minut. Liczy się miękkość kapusty i wielkość ziemniaków.
+
+### Czy można bez kiełbasy?
+
+Tak. Użyj bulionu warzywnego i wersji bez mięsa.
+
+### Czy kapustę trzeba ugotować osobno?
+
+Nie. W tym garnku wchodzi wtedy, gdy ziemniaki są już prawie miękkie.
+
+### Czy można ugotować dzień wcześniej?
+
+Tak. Po ostudzeniu trzymaj zupę w lodówce i dokładnie ją podgrzej.
+
+### Dlaczego ziemniaki są twarde?
+
+Jedną z przyczyn może być bardzo kwaśna kapusta dodana za wcześnie. Pomaga wcześniejsze podgotowanie ziemniaków.
+
+### Czy kapuśniak i bigos to to samo?
+
+Nie. Kapuśniak jest zupą. Bigos jest duszonym daniem z kapusty i ma wyraźnie mniej wolnego płynu.
+', 'Kapuśniak – przepis z kiszonej kapusty', 'Kapuśniak z kiszonej kapusty, ziemniaków i wędzonej kiełbasy. Sprawdź proporcje, kolejność gotowania i porady, jak doprawić zupę.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kapusniak';
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 0, 1.5, 'l', 'l', 'Fleisch- oder Gemüsebrühe', 'Bulion mięsny lub warzywny', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 1, 500, 'g', 'g', 'Sauerkraut (Kapusta kiszona)', 'Kapusta kiszona', 'polish', 'Aus dem Polenladen, nicht zu süß-industriell', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 2, 250, 'g', 'g', 'Geräucherte Kiełbasa oder Räucherspeck', 'Kiełbasa wędzona lub wędzonka', 'polish', 'Aus dem Polenladen, siehe auch Kiełbasa-Arten', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 1, 500, 'g', 'g', 'Sauerkraut, milchsauer vergorener Weißkohl', 'Kapusta kiszona', 'polish', 'Probieren. Nur abspülen, wenn es sehr salzig oder sehr sauer ist.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 2, 250, 'g', 'g', 'Geräucherte Kiełbasa, verzehrfertig', 'Wędzona kiełbasa, gotowa do spożycia', 'polish', 'Nach Herstellerangabe verzehrfertig. Rohe Wurst braucht eine eigene Garung.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 3, 400, 'g', 'g', 'Kartoffeln', 'Ziemniaki', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 4, 1, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 5, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 6, 1, 'TL', 'łyżeczka', 'Majoran', 'Majeranek', 'spices', 'Aus dem Polenladen, getrocknet und aromatisch', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 4, 100, 'g', 'g', 'Karotte', 'Marchew', 'produce', 'Etwa eine mittelgroße Karotte.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 5, 1, 'Stück', 'szt.', 'Mittelgroße Zwiebel', 'Średnia cebula', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 6, 1, 'EL', 'łyżka', 'Rapsöl, falls nötig', 'Olej rzepakowy, w razie potrzeby', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 7, 2, 'Stück', 'szt.', 'Lorbeerblätter', 'Liście laurowe', 'spices', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 8, 4, 'Stück', 'szt.', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 9, 1, 'Prise', 'szczypta', 'Pfeffer, Salz', 'Pieprz, sól', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 9, 1, 'TL', 'łyżeczka', 'Getrockneter Majoran', 'Suszony majeranek', 'spices', 'Erst am Ende zerreiben.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 10, 0.25, 'TL', 'łyżeczki', 'Gemahlener schwarzer Pfeffer', 'Mielony czarny pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 11, 1, 'nach Geschmack', 'do smaku', 'Salz', 'Sól', 'spices', 'Erst am Ende. Kraut, Wurst und Brühe sind oft schon salzig.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kapusniak';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kapusniak', 'technique-bulion'), ('recipe-kapusniak', 'technique-kiszenie'), ('recipe-kapusniak', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 

@@ -3,49 +3,191 @@
 begin;
 
 -- recipe:recipe-zeberka
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-zeberka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-zeberka/98688ec5-e446-4597-9628-69251c9d6448.webp', 25, 90, 4, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-majeranek', 'post-polenladen', 'post-dutch-oven']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'de', 'Żeberka pieczone', 'zeberka', 'Żeberka pieczone sind polnische Ofenrippchen aus einer Senf-Majoran-Marinade, die im Backofen langsam gar werden, bis die Ränder knusprig sind und das Fleisch fast von selbst vom Knochen fällt.', '[{"text":"Die Rippchen waschen, trocken tupfen und zwischen den Knochen in Portionen teilen. Mit Salz, Pfeffer, Senf und [Majoran](/de/blog/majeranek) einreiben, optional mit etwas Knoblauch und Öl. Mindestens eine Stunde marinieren, besser über Nacht im Kühlschrank.","tip":"Majoran gehört früh in die Marinade, denn er braucht Zeit, um sein Aroma an das Fleisch abzugeben. Dosierung und Einkauf stehen im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Den Ofen auf 180 Grad Ober- und Unterhitze vorheizen. Die Rippchen in eine Auflaufform oder auf ein Gitter mit Auffangblech legen und etwas Wasser oder Brühe in die Form gießen, damit nichts anbrennt.","tip":"Die Flüssigkeit im Boden der Form verdampft langsam und hält die Luft im Ofen feucht, sodass die Rippchen innen saftig bleiben, während die Oberfläche trotzdem knusprig wird."},{"text":"Etwa 75 bis 90 Minuten backen und die Rippchen zwischendurch wenden. Gegen Ende die Hitze erhöhen oder kurz den Grill nutzen, bis die Kanten knusprig sind, während das Fleisch innen saftig bleibt.","tip":"Żeberka gehören in den Ofen und nicht in den Schmortopf, denn das ist ein anderes Gericht als [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), bei dem Würfelfleisch lange in Flüssigkeit gart."},{"text":"Die Rippchen kurz ruhen lassen und mit Kartoffeln oder Kraut servieren. Wer am selben Tag lieber paniert, bleibt beim [Kotlet schabowy](/de/rezepte/kotlet-schabowy) als eigenem Rezept, und wer Ofenschab ohne Panade mag, findet ihn beim [Schab pieczony](/de/rezepte/schab-pieczony).","tip":"Den Rahmen für den ganzen Tisch liefert das [polnische Sonntagsessen](/de/blog/sonntagsessen-polnisch), hier geht es nur um die Rippchen selbst."}]'::jsonb, 'Żeberka pieczone, ofenwarm, majeranek-würzig, knusprig am Rand. Żeberka pieczone sind schlicht das, was der Name sagt: Schweinerippchen aus dem Ofen, meist in einer Marinade aus Senf und [Majoran](/de/blog/majeranek). Anders als beim geschmorten [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), bei dem Würfelfleisch lange in Flüssigkeit gart, übernimmt hier die trockene Ofenhitze die Arbeit, während Marinade und etwas Flüssigkeit in der Form das Austrocknen verhindern. Der Senf in der Marinade macht dabei mehr als nur würzen, denn seine Säure lockert leicht die äußeren Fleischfasern, sodass sich Aromen besser festsetzen und die Kruste beim Backen gleichmäßiger bräunt. Rippchenmarinaden mit Honig oder Senf sind in vielen europäischen Küchen verbreitet, weil sie günstiges, bindegewebsreiches Fleisch mit langer, geduldiger Hitze in etwas Zartes verwandeln, ganz ohne Grill oder Räucherofen. In polnischen Haushalten stehen Żeberka oft als ruhige Alternative zum [Kotlet schabowy](/de/rezepte/kotlet-schabowy) auf dem Sonntagstisch, weil der Ofen fast von allein arbeitet, während man sich um Beilagen und Gäste kümmert.
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-zeberka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-zeberka/98688ec5-e446-4597-9628-69251c9d6448.webp', 20, 0, 4, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-majeranek', 'post-polenladen', 'post-dutch-oven']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'de', 'Żeberka pieczone – Polnische Rippchen aus dem Ofen', 'zeberka', 'Polnische Schweinerippchen mit Senf, Knoblauch und Majoran. Zuerst abgedeckt im Ofen, danach kurz gebräunt. Die Backzeit ist ein Richtwert.', '[{"text":"Die Rippchen aus der Verpackung nehmen und bei Bedarf mit Einmal-Küchenpapier trocken tupfen. Nicht unter fließendem Wasser abwaschen. Zwischen den Knochen in gleichmäßige Portionen teilen. Eine feste Silberhaut auf der Knochenseite kannst du vorsichtig abziehen.","tip":"Rohes Fleisch bleibt auf dem Brett. Danach Hände, Brett und Messer spülen."},{"text":"3 Knoblauchzehen schälen und fein hacken oder pressen. Mit 3 EL mittelscharfem Senf, 2 EL Rapsöl, 2 TL getrocknetem Majoran, 1½ TL Salz und 1 TL frisch gemahlenem Pfeffer zu einer Marinade verrühren. Die Rippchen rundherum damit einreiben.","tip":"Knoblauch und Öl gehören dazu, sie sind nicht freiwillig. Zum Majoran mehr im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Das Fleisch abdecken und mindestens eine Stunde in den Kühlschrank stellen, besser mehrere Stunden oder über Nacht. Die Marinade ist für den Geschmack. Sie ersetzt das Garen nicht.","tip":"Das rohe Fleisch bleibt durchgehend kalt."},{"text":"Den Ofen auf 170 °C Ober-/Unterhitze vorheizen. Die Rippchen nebeneinander in eine ofenfeste Bratform mit Deckel legen, 150 ml Wasser oder leichte Brühe dazugießen und die Form schließen.","tip":"Ein offenes Gitter ist bei dieser Menge keine gleichwertige Methode."},{"text":"Die geschlossene Form auf die mittlere Schiene stellen und als Orientierung etwa 90 bis 110 Minuten abgedeckt garen. Prüfen, ob das Fleisch weicher wird und sich mit einer Gabel leichter vom Knochen lösen lässt. Ist die Flüssigkeit fast weg, etwas heißes Wasser nachgießen.","tip":"Dicke und Zuschnitt ändern die Dauer. 90 bis 110 Minuten sind noch nicht nachgebacken."},{"text":"Im dicksten Fleisch messen, ohne den Knochen zu berühren. Mindestens 70 °C für zwei Minuten an allen Stellen. Für sehr weiches Fleisch braucht das Bindegewebe in der Regel zusätzlich Zeit. Die Kerntemperatur allein macht die Rippchen nicht butterzart.","tip":"Garprobe und Thermometer gehören zusammen. Eines ersetzt das andere nicht."},{"text":"Wenn die Rippchen weich und durchgegart sind, den Deckel abnehmen. Bei Bedarf auf etwa 200 °C erhöhen und 10 bis 20 Minuten beobachten, bis die Oberfläche gebräunt ist.","tip":"Senf und Gewürze können bei starker Oberhitze verbrennen. Nicht unbeaufsichtigt unter dem Grill lassen."},{"text":"Etwa fünf Minuten ruhen lassen und mit etwas Bratensaft servieren, dazu Kartoffeln, [Kapusta zasmażana](/de/rezepte/kapusta-zasmażana), [Buraczki](/de/rezepte/buraczki) oder eine [Surówka](/de/rezepte/surowka).","tip":"Den Tischrahmen beschreibt das [Sonntagsessen](/de/blog/sonntagsessen-polnisch). [Schab pieczony](/de/rezepte/schab-pieczony) ist ein anderer Braten."}]'::jsonb, '## Was sind Żeberka pieczone?
 
-## Einkaufen und kochen
+Żeberka pieczone sind polnische Schweinerippchen aus dem Backofen. Knoblauch, Majoran, Senf und Gewürze kommen in die Marinade, danach gart das Fleisch langsam.
 
-Nimm Schweinerippchen von der Fleischtheke, möglichst gleichmäßig geschnitten und mit etwas Fett, damit sie beim langen Backen nicht austrocknen. Dazu Senf, getrockneter Majoran, der im Polenladen oft aromatischer ist als abgepackte Ware, Knoblauch, Öl, Salz und Pfeffer. Mehr zu Herkunft und Einkauf von Gewürzen steht im [Polenladen-Einkaufsguide](/de/blog/polenladen-einkaufen). Einen Schmortopf brauchst du hier nicht, eine stabile Auflaufform oder ein Blech mit Gitter reicht völlig aus.
+Typisch ist würziges Fleisch mit einer aromatischen Marinade und einer leicht gebräunten Oberfläche. Damit die Rippchen innen weich werden können, backen wir sie zuerst abgedeckt und bräunen sie erst zum Schluss ohne Deckel.
 
-Tupfe die Rippchen trocken, reibe die Marinade großzügig ein und gib ihnen Zeit im Kühlschrank, damit Senf und Majoran wirklich einziehen können. Backe bei mittlerer Hitze mit etwas Flüssigkeit in der Form, wende die Rippchen zwischendurch und lasse sie erst am Ende bei höherer Hitze knusprig werden. Entscheidend ist die Geduld, nicht die Uhr, denn zu heiß und zu früh macht die Oberfläche trocken, während der Kern noch zäh bleibt.
+Zum [Sonntagsessen](/de/blog/sonntagsessen-polnisch) ist das ein Ofengericht. Die Beilagen können parallel laufen, die Garprobe bleibt am Fleisch.
 
-In Deutschland ist das Gericht oft einfacher als gedacht: Rippchen gibt es im Supermarkt, Majoran im Gewürzregal oder im [Polenladen](/de/blog/polenladen-einkaufen), und der Ofen übernimmt anschließend die Zeit. Viele marinieren am Samstagabend und backen erst am Sonntag, was den Tag spürbar entlastet. Wer lieber im Topf schmort, findet passende Anregungen im [Dutch-Oven-Guide](/de/blog/dutch-oven-kaufberatung), auch wenn dieses Rezept ganz auf den Ofen setzt.
+## Zutaten
 
-## Am Tisch
+Für vier Portionen: 1,2 kg Schweinerippchen, 3 EL mittelscharfer Senf, 2 TL getrockneter Majoran, 3 Knoblauchzehen, 2 EL Rapsöl, 1½ TL Salz, 1 TL frisch gemahlener schwarzer Pfeffer und 150 ml Wasser oder leichte Brühe.
 
-Am besten heiß mit Kartoffeln, Kraut oder einem einfachen Salat servieren. Als ruhiger Fleisch-Mittelpunkt passt das Gericht gut in den Rahmen des [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch), weil der Ofen die meiste Arbeit übernimmt. Wer am selben Tag lieber paniert, bleibt beim [Kotlet schabowy](/de/rezepte/kotlet-schabowy) als eigenem Gericht. Reste am nächsten Tag im Ofen statt in der Mikrowelle aufwärmen, sonst trocknen sie schnell aus.
+Knoblauch und Öl gehören in die Marinade. Sie sind keine freiwillige Zugabe. Was Majoran im Gericht leistet, steht im [Majoran-Lexikon](/de/blog/majeranek). Majoran und frischen Pfeffer findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
 
-Eine zu kurze Marinierzeit, ein zu heißer Ofen ohne jede Flüssigkeit in der Form und zu mageres Fleisch ohne Fettrand machen die Rippchen trocken statt saftig. Verwechsle das Gericht auch nicht mit [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), denn dort zählen Würfelfleisch und lange Schmorzeit im Topf, nicht Knochen und trockene Ofenhitze.
+Benötigt werden eine ofenfeste Bratform mit passendem Deckel und ein Fleischthermometer. Ein offenes Gitter ist bei 1,2 kg keine gleichwertige Methode, weil die Garbedingungen anders sind.
 
-Beliebt sind eine Honig-Senf-Glasur als Hausvariante, etwas Chili für Schärfe oder die Zubereitung auf dem Grill statt im Ofen, was eine ganz andere, rauchigere Textur ergibt. [Rolada śląska](/de/rezepte/rolada-slaska) ist eine geschmorte Roulade und damit ein völlig anderes Sonntagsgericht, kein Ersatz für Rippchen. Der [Kotlet schabowy](/de/rezepte/kotlet-schabowy) bleibt der panierte Nachbar auf demselben Menüplatz.', 'Żeberka pieczone Rezept | Ofenrippchen polnisch | Alemniam', 'Żeberka pieczone: polnische Ofenrippchen mit Majoran und Senf, bilingual mit Einkaufstipps für Deutschland und Sonntagskontext.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'pl', 'Żeberka pieczone', 'zeberka', 'Żeberka pieczone to żeberka wieprzowe w marynacie z musztardą i majerankiem, które powoli dochodzą w piekarniku, aż brzegi robią się chrupiące, a mięso samo odchodzi od kości.', '[{"text":"Żebra umyj, osusz i podziel na porcje między kośćmi. Natrzyj solą, pieprzem, musztardą i [majerankiem](/pl/blog/majeranek-leksykon), opcjonalnie dodaj czosnek i odrobinę oleju. Marynuj co najmniej godzinę, najlepiej całą noc w lodówce.","tip":"Majeranek dodaj do marynaty wcześnie, bo potrzebuje czasu, żeby oddać aromat mięsu. Dawkowanie i zakupy znajdziesz w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Nagrzej piekarnik do 180 stopni, góra i dół. Ułóż żebra w naczyniu żaroodpornym albo na ruszcie z blachą pod spodem i wlej na dno odrobinę wody lub bulionu, żeby nic się nie przypaliło.","tip":"Płyn na dnie naczynia powoli odparowuje i utrzymuje wilgotne powietrze w piekarniku, dzięki czemu żeberka zostają soczyste w środku, a wierzch i tak zdąży się ładnie zrumienić."},{"text":"Piecz od 75 do 90 minut, od czasu do czasu przewracając żebra. Pod koniec podnieś temperaturę albo na chwilę włącz grill, aż brzegi zrobią się chrupiące, a środek zostanie soczysty.","tip":"Żeberka pieczesz w piekarniku, a nie dusisz w garnku, bo to zupełnie inne danie niż [gulasz wieprzowy](/pl/rezepte/gulasz-wieprzowy), gdzie mięso w kostce długo gotuje się w płynie."},{"text":"Odstaw na chwilę, potem podawaj z ziemniakami lub kapustą. Jeśli tego samego dnia panierujesz, zostań przy [kotlecie schabowym](/pl/rezepte/kotlet-schabowy) jako osobnym przepisie, a schab z pieca bez panierki znajdziesz w [schabie pieczonym](/pl/rezepte/schab-pieczony).","tip":"Ramy całego menu opisuje [obiad niedzielny](/pl/blog/obiad-niedzielny), a tutaj chodzi wyłącznie o same żeberka."}]'::jsonb, 'Żeberka pieczone, z pieca, majerankowo-korzenne, chrupiące na brzegach. Żeberka pieczone to dokładnie to, co obiecuje nazwa: żeberka wieprzowe z piekarnika, najczęściej w marynacie z musztardą i [majerankiem](/pl/blog/majeranek-leksykon). W przeciwieństwie do duszonego [gulaszu wieprzowego](/pl/rezepte/gulasz-wieprzowy), gdzie mięso w kostce długo gotuje się w płynie, tutaj pracę wykonuje sucha temperatura piekarnika, a marynata i odrobina płynu w naczyniu chronią mięso przed wysuszeniem. Musztarda w marynacie robi więcej niż tylko przyprawia, bo jej kwasowość delikatnie rozluźnia zewnętrzne włókna mięsa, dzięki czemu aromaty lepiej się wchłaniają, a skórka podczas pieczenia równiej się rumieni. Marynaty miodowo-musztardowe do żeberek są popularne w wielu kuchniach europejskich, bo zamieniają tanie, bogate w tkankę łączną mięso w coś kruchego dzięki długiej, cierpliwej temperaturze, bez grilla czy wędzarni. W polskich domach żeberka bywają spokojną alternatywą dla [kotleta schabowego](/pl/rezepte/kotlet-schabowy) na niedzielnym stole, bo piekarnik pracuje niemal sam, a czas zostaje na dodatki i gości.
+## Zeiten
 
-## Zakupy i gotowanie
+Die aktive Vorbereitung dauert etwa 20 Minuten. Danach liegen die Rippchen mindestens eine Stunde abgedeckt im Kühlschrank, nach Wunsch mehrere Stunden oder über Nacht. Diese Zeit ist für den Geschmack. Sie ersetzt das Garen nicht.
 
-Weź żeberka wieprzowe z lady mięsnej, najlepiej równo pokrojone i z odrobiną tłuszczu, żeby nie wyschły podczas długiego pieczenia. Do tego musztarda, majeranek suszony, który w sklepie polskim bywa aromatyczniejszy niż paczkowany, czosnek, olej, sól i pieprz. Więcej o pochodzeniu i zakupie przypraw znajdziesz w [przewodniku po sklepie polskim](/pl/blog/sklep-polski-zakupy). Garnek do duszenia nie jest tu potrzebny, wystarczy solidne naczynie żaroodporne albo blacha z rusztem.
+Im Ofen gilt vorläufig etwa 100 bis 130 Minuten, abhängig von Dicke und Zuschnitt. Davon sind ungefähr 90 bis 110 Minuten abgedeckt bei 170 °C Ober-/Unterhitze. Zum Bräunen können danach 10 bis 20 Minuten ohne Deckel kommen, bei Bedarf bei etwa 200 °C. Anschließend etwa fünf Minuten ruhen lassen.
 
-Osusz żebra papierowym ręcznikiem, natrzyj je hojnie marynatą i daj im czas w lodówce, żeby musztarda i majeranek naprawdę wniknęły w mięso. Piecz w średniej temperaturze z odrobiną płynu w naczyniu, przewracaj je od czasu do czasu i dopiero na końcu podnieś temperaturę, żeby brzegi zrobiły się chrupiące. Liczy się cierpliwość, nie zegar, bo zbyt gorąco i zbyt wcześnie wysusza powierzchnię, zanim środek zdąży zmięknąć.
+Ofentemperatur, Backdauer und Garergebnis sind für diese Zutaten noch nicht in der Küche geprüft. Die alte Angabe von 115 Minuten hat Vorbereitung, Marinieren und Backen in eine Zahl gelegt. Das tut diese Seite nicht.
 
-W Niemczech danie bywa prostsze, niż się wydaje: żeberka kupisz w markecie, majeranek na półce z przyprawami albo w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a piekarnik sam zajmie się resztą czasu. Wiele osób marynuje w sobotni wieczór, a piecze dopiero w niedzielę, co wyraźnie odciąża dzień. Kto woli dusić w garnku, znajdzie inspirację w [przewodniku po garnku do duszenia](/pl/blog/garnek-do-duszenia), choć ten przepis stawia właśnie na piekarnik.
+## Żeberka pieczone zubereiten
 
-## Przy stole
+Nimm die Rippchen aus der Verpackung und tupfe sie bei Bedarf mit Einmal-Küchenpapier trocken. Rohes Fleisch nicht unter fließendem Wasser abwaschen. So bleibt Spritzwasser nicht der Weg, auf dem Keime in der Küche verteilt werden.
 
-Najlepiej podawać na gorąco z ziemniakami, kapustą lub prostą surówką. Jako spokojny, mięsny środek stołu pasuje do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), bo piekarnik wykonuje większość pracy sam. Kto tego samego dnia woli panierować, zostaje przy [kotlecie schabowym](/pl/rezepte/kotlet-schabowy) jako osobnym daniu. Resztki odgrzewaj następnego dnia w piekarniku, a nie w mikrofalówce, bo inaczej szybko wysychają.
+Teile die Rippchen zwischen den Knochen in gleichmäßige Portionen. Sitzt auf der Knochenseite eine feste Silberhaut, kannst du sie vorsichtig abziehen.
 
-Zbyt krótkie marynowanie, zbyt gorący piekarnik bez odrobiny płynu w naczyniu i zbyt chude mięso bez tłuszczu sprawiają, że żeberka wychodzą suche zamiast soczyste. Nie myl ich też z [gulaszem wieprzowym](/pl/rezepte/gulasz-wieprzowy), bo tam liczy się mięso w kostce i długie duszenie w garnku, a nie kość i sucha temperatura piekarnika.
+Schäle den Knoblauch und hacke oder presse ihn. Verrühre Senf, Rapsöl, Majoran, Salz, Pfeffer und Knoblauch zu einer gleichmäßigen Marinade und reibe die Rippchen rundherum damit ein.
 
-Popularna jest glazura miodowo-musztardowa jako wariant domowy, odrobina chili dla ostrości albo pieczenie na grillu zamiast w piekarniku, co daje zupełnie inną, bardziej dymną teksturę. [Rolada śląska](/pl/rezepte/rolada-slaska) to duszona rolada i zupełnie inne danie niedzielne, a nie zamiennik żeberek. [Kotlet schabowy](/pl/rezepte/kotlet-schabowy) zostaje panierowanym sąsiadem na tym samym miejscu w menu.', 'Żeberka pieczone przepis | Alemniam', 'Żeberka pieczone z majerankiem i musztardą. Dwujęzycznie z zakupami w Niemczech i kontekstem niedzieli.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Lege das Fleisch in ein geeignetes Gefäß, decke es ab und stelle es mindestens eine Stunde in den Kühlschrank. Mehrere Stunden oder eine Nacht sind für den Geschmack besser. Das rohe Fleisch bleibt dabei durchgehend kalt.
+
+Heize den Backofen auf 170 °C Ober-/Unterhitze vor. Lege die Rippchen möglichst nebeneinander in die Bratform, gieße 150 ml Wasser oder leichte Brühe dazu und schließe den Deckel.
+
+Stelle die geschlossene Form auf die mittlere Schiene. Als Orientierung etwa 90 bis 110 Minuten abgedeckt garen. Prüfe danach, ob das Fleisch weicher wird und sich mit einer Gabel leichter vom Knochen lösen lässt. Die Dauer hängt von Dicke, Zuschnitt und Ofen ab. Ist die Flüssigkeit fast weg, gieße etwas heißes Wasser nach.
+
+Miss mit dem Fleischthermometer im dicksten Fleisch, ohne den Knochen zu berühren. Für die Lebensmittelsicherheit sollen mindestens 70 °C für zwei Minuten an allen Stellen erreicht sein. Für eine sehr weiche Konsistenz braucht das Bindegewebe in der Regel zusätzlich Zeit. Eine sichere Kerntemperatur allein macht die Rippchen deshalb noch nicht butterzart.
+
+Sind die Rippchen weich und durchgegart, nimm den Deckel ab. Bei Bedarf erhöhe die Temperatur auf etwa 200 °C und beobachte das Fleisch weitere 10 bis 20 Minuten, bis die Oberfläche gebräunt ist. Senf und Gewürze können bei starker Oberhitze verbrennen. Nicht unbeaufsichtigt unter dem Grill lassen.
+
+Nimm die Rippchen heraus und lass sie etwa fünf Minuten ruhen. Serviere sie mit etwas Bratensaft.
+
+## Welche Rippchen?
+
+Fleischige Schweinerippchen mit möglichst gleicher Dicke eignen sich am besten. Sehr dünne Stücke brauchen weniger Zeit als dickere Stücke mit mehr Bindegewebe. Die Backzeit bleibt deshalb eine Orientierung.
+
+## Tipps für weiches Fleisch
+
+Die abgedeckte Form hält Flüssigkeit im Garraum. Die Oberfläche trocknet so weniger schnell aus, bevor das Innere weich ist.
+
+Eine kräftig gebräunte Kruste zeigt nicht, dass das Bindegewebe schon weich ist. Bräune erst, wenn die Garprobe und die Temperatur stimmen.
+
+Majoran gibt das herzhafte Aroma. Knoblauch und Senf ergänzen die Würzung. Senf verbessert vor allem Geschmack und Oberfläche. Eine kurze Senfmarinade macht bindegewebsreiche Rippchen nicht automatisch weich. Entscheidend ist die Garführung.
+
+## Was passt dazu?
+
+Salzkartoffeln oder Kartoffelpüree, [Kapusta zasmażana](/de/rezepte/kapusta-zasmażana), warme [Buraczki](/de/rezepte/buraczki), eine [Surówka](/de/rezepte/surowka) oder frisches Bauernbrot.
+
+## Aufbewahren
+
+Gegarte Reste zügig abkühlen, abgedeckt in den Kühlschrank stellen und innerhalb von zwei bis drei Tagen verbrauchen. Beim Aufwärmen gründlich durcherhitzen. Etwas Brühe in einer abgedeckten Form begrenzt das Austrocknen.
+
+## Häufige Fragen
+
+### Wie lange brauchen Schweinerippchen im Ofen?
+
+Das hängt von Dicke, Zuschnitt, Temperatur und gewünschter Zartheit ab. Für diese abgedeckte Variante sind ungefähr 100 bis 130 Minuten eine vorläufige Orientierung. Beim Backen musst du Garprobe und Temperatur prüfen.
+
+### Warum bleiben Rippchen trotz langer Zeit zäh?
+
+Das Bindegewebe ist dann noch nicht weich genug. Auch Temperatur und Zuschnitt spielen mit. Eine braune Oberfläche ersetzt diese Prüfung nicht.
+
+### Muss man Rippchen vor dem Backen kochen?
+
+Nein. Sie können direkt im Ofen garen. Vorkochen ist eine andere Methode und verändert Geschmack und Textur.
+
+### Kann man Rippchen über Nacht marinieren?
+
+Ja. Das rohe Fleisch bleibt dabei abgedeckt und durchgehend im Kühlschrank.
+
+### Kann ich Honig zur Marinade geben?
+
+Honig ist eine verbreitete Abwandlung. Er verändert Geschmack und Bräunung. Bei zu starker Hitze wird eine honighaltige Oberfläche schnell dunkel. Diese Grundfassung bleibt ohne Honig.
+
+### Worin unterscheiden sich Żeberka pieczone und Schab pieczony?
+
+Żeberka sind Schweinerippchen mit Knochen und Bindegewebe. [Schab pieczony](/de/rezepte/schab-pieczony) ist ein Braten aus dem Schweinerücken. Beide brauchen eine eigene Garführung.
+', 'Żeberka pieczone – Polnische Rippchen aus dem Ofen', 'Żeberka pieczone: Polnische Schweinerippchen mit Senf, Knoblauch und Majoran. Mit Marinade, Ofentemperatur und Tipps für zartes Fleisch.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'pl', 'Żeberka pieczone – soczyste żeberka z piekarnika', 'zeberka', 'Żeberka wieprzowe z musztardą, czosnkiem i majerankiem. Najpierw pod przykryciem, na końcu krótko zrumienione. Czas pieczenia jest orientacyjny.', '[{"text":"Wyjmij żeberka z opakowania i w razie potrzeby osusz papierowym ręcznikiem. Nie myj surowego mięsa pod bieżącą wodą. Podziel je na porcje pomiędzy kośćmi. Twardą błonę od strony kości możesz ostrożnie zdjąć.","tip":"Zostaw surowe mięso na desce. Potem umyj ręce, deskę i nóż."},{"text":"3 ząbki czosnku obierz i przeciśnij albo drobno posiekaj. Wymieszaj z 3 łyżkami musztardy, 2 łyżkami oleju rzepakowego, 2 łyżeczkami suszonego majeranku, 1½ łyżeczki soli i 1 łyżeczką świeżo mielonego pieprzu. Natrzyj mięso z każdej strony.","tip":"Czosnek i olej należą do marynaty. O majeranku więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Przykryj mięso i wstaw je do lodówki na minimum godzinę, lepiej na kilka godzin albo na całą noc. Marynata nadaje smak. Nie zastępuje pieczenia.","tip":"Surowe mięso zostaje przez cały czas w chłodzie."},{"text":"Rozgrzej piekarnik do 170 °C, grzanie góra–dół. Ułóż żeberka obok siebie w naczyniu żaroodpornym z pokrywką, wlej 150 ml wody lub lekkiego bulionu i zamknij naczynie.","tip":"Otwarty ruszt nie jest przy tej ilości równoważną metodą."},{"text":"Wstaw zamknięte naczynie na środkowy poziom i piecz orientacyjnie 90 do 110 minut pod przykryciem. Sprawdź, czy mięso mięknie i czy widelec łatwiej oddziela je od kości. Gdy płynu prawie nie ma, dolej gorącej wody.","tip":"Grubość i krojenie zmieniają czas. 90 do 110 minut nie jest jeszcze sprawdzone wypiekiem."},{"text":"Zmierz temperaturę w najgrubszej części mięsa, omijając kość. Co najmniej 70 °C przez dwie minuty w całej objętości. Bardzo miękka konsystencja potrzebuje dodatkowo czasu na tkankę łączną. Sama temperatura nie wystarcza.","tip":"Widelec i termometr sprawdzają dwie różne rzeczy."},{"text":"Gdy żeberka są miękkie i upieczone, zdejmij pokrywkę. W razie potrzeby zwiększ temperaturę do około 200 °C i obserwuj powierzchnię przez 10 do 20 minut.","tip":"Musztarda i przyprawy mogą się przypalić. Nie zostawiaj mięsa bez opieki pod grillem."},{"text":"Odstaw na około pięć minut. Podawaj z sosem z naczynia, ziemniakami, [kapustą zasmażaną](/pl/rezepte/kapusta-zasmażana), [buraczkami](/pl/rezepte/buraczki) albo [surówką](/pl/rezepte/surowka).","tip":"Ramy stołu opisuje [obiad niedzielny](/pl/blog/obiad-niedzielny). [Schab pieczony](/pl/rezepte/schab-pieczony) to inna pieczeń."}]'::jsonb, '## Żeberka pieczone
+
+Żeberka pieczone to danie z wieprzowiny, które da się przygotować w piekarniku bez długiej listy składników. W tej wersji marynata składa się z musztardy, czosnku, majeranku i przypraw.
+
+Najpierw żeberka pieką się pod przykryciem, żeby mięso mogło stopniowo mięknąć. Pokrywkę zdejmujesz dopiero na końcu i rumienisz powierzchnię. Do [obiadu niedzielnego](/pl/blog/obiad-niedzielny) to danie z piekarnika. Dodatki mogą iść obok, a próbę gotowości i tak robisz na mięsie.
+
+## Składniki
+
+Na 4 porcje: 1,2 kg żeberek wieprzowych, 3 łyżki musztardy, 2 łyżeczki suszonego majeranku, 3 ząbki czosnku, 2 łyżki oleju rzepakowego, 1½ łyżeczki soli, 1 łyżeczka świeżo mielonego czarnego pieprzu i 150 ml wody lub lekkiego bulionu.
+
+Czosnek i olej wchodzą do marynaty. To nie jest dowolny dodatek. O majeranku pisze [leksykon majeranku](/pl/blog/majeranek-leksykon). Majeranek i pieprz często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Potrzebne są naczynie żaroodporne z pokrywką i termometr do mięsa. Ruszt bez przykrycia nie jest tu równoważną metodą, bo przy 1,2 kg warunki pieczenia są inne.
+
+## Czas
+
+Aktywne przygotowanie trwa około 20 minut. Potem żeberka stoją w lodówce minimum godzinę, lepiej kilka godzin albo całą noc, zawsze pod przykryciem. Ten czas buduje smak. Nie zastępuje pieczenia.
+
+W piekarniku licz orientacyjnie około 100 do 130 minut, zależnie od grubości i krojenia. Z tego około 90 do 110 minut przypada na pieczenie pod przykryciem w 170 °C, grzanie góra–dół. Rumienienie bez pokrywki może zająć kolejne 10 do 20 minut, w razie potrzeby przy około 200 °C. Na końcu około pięciu minut odpoczynku.
+
+Temperatura, czas i efekt nie są jeszcze sprawdzone wypiekiem próbnym przy tych składnikach. Dawne 115 minut składało przygotowanie, marynowanie i pieczenie w jedną liczbę. Tu są osobno.
+
+## Jak zrobić żeberka
+
+Wyjmij żeberka z opakowania i w razie potrzeby osusz je papierowym ręcznikiem. Nie myj surowego mięsa pod bieżącą wodą. Rozpryski mogą przenosić drobnoustroje na inne powierzchnie.
+
+Podziel żeberka na porcje pomiędzy kośćmi. Jeśli od strony kości jest twarda błona, możesz ją ostrożnie zdjąć.
+
+Obierz czosnek i przeciśnij go przez praskę albo drobno posiekaj. W miseczce wymieszaj musztardę, olej, majeranek, sól, pieprz i czosnek. Natrzyj mięso dokładnie z każdej strony.
+
+Przełóż żeberka do pojemnika, przykryj i wstaw do lodówki na minimum godzinę. Kilka godzin albo cała noc dają więcej smaku. Przez cały ten czas surowe mięso jest w lodówce.
+
+Rozgrzej piekarnik do 170 °C, grzanie góra–dół. Ułóż żeberka w naczyniu, najlepiej obok siebie. Wlej 150 ml wody lub bulionu i przykryj naczynie pokrywką.
+
+Wstaw naczynie na środkowy poziom. Piecz orientacyjnie 90 do 110 minut pod przykryciem. Potem sprawdź, czy mięso mięknie i czy widelec łatwiej oddziela je od kości. Jeśli żeberka są nadal twarde, piecz dalej pod przykryciem. Czas zależy od grubości, krojenia i piekarnika. Gdy płynu prawie nie ma, dolej odrobinę gorącej wody.
+
+Termometrem zmierz temperaturę w najgrubszej części mięsa, omijając kość. Ze względów bezpieczeństwa mięso powinno osiągnąć w całej objętości co najmniej 70 °C przez dwie minuty. Bardzo miękka konsystencja potrzebuje dodatkowo czasu, żeby zmiękła tkanka łączna. Sama bezpieczna temperatura nie robi z żeberek mięsa, które samo odchodzi od kości.
+
+Gdy mięso jest miękkie i upieczone, zdejmij pokrywkę. W razie potrzeby zwiększ temperaturę do około 200 °C i dopiekaj 10 do 20 minut, patrząc na powierzchnię. Musztarda i przyprawy mogą się przypalić. Nie zostawiaj żeberek bez opieki pod grillem.
+
+Wyjmij je z piekarnika i odstaw na około pięć minut.
+
+## Jakie żeberka wybrać?
+
+Najlepiej mięsiste żeberka o możliwie równej grubości. Cienkie kawałki mogą być gotowe szybciej niż grube, z większą ilością tkanki łącznej.
+
+## Jak uzyskać miękkie mięso?
+
+Przykrycie ogranicza utratę wilgoci i pomaga mięsu mięknąć stopniowo. Mocno zrumieniona powierzchnia nie oznacza, że mięso przy kości jest już miękkie. Rumień dopiero wtedy, gdy próba i temperatura się zgadzają.
+
+Czas z przepisu dopasuj do konkretnego kawałka. Musztarda, czosnek i majeranek dają smak. O miękkości decyduje przede wszystkim obróbka cieplna, nie krótka marynata.
+
+## Z czym podawać?
+
+Pasują ziemniaki gotowane albo purée, [kapusta zasmażana](/pl/rezepte/kapusta-zasmażana), ciepłe [buraczki](/pl/rezepte/buraczki) i [surówka](/pl/rezepte/surowka).
+
+## Przechowywanie
+
+Resztki szybko ostudź i włóż do lodówki w zamkniętym pojemniku. Zjedz je w ciągu dwóch do trzech dni. Przed ponownym podaniem dokładnie podgrzej. Odrobina bulionu w przykrytym naczyniu ogranicza wysychanie.
+
+## Najczęstsze pytania
+
+### Ile piec żeberka w piekarniku?
+
+Czas zależy od grubości, rodzaju żeberek i temperatury. W tej wersji orientacyjnie 100 do 130 minut. Gotowość oceniasz po temperaturze i po miękkości, nie po samym zegarze.
+
+### Czy żeberka trzeba wcześniej obgotować?
+
+Nie. Można przygotować je w całości w piekarniku. Wstępne gotowanie jest osobną metodą i zmienia smak oraz teksturę.
+
+### Czy można marynować żeberka przez noc?
+
+Tak, pod przykryciem i cały czas w lodówce.
+
+### Czy do marynaty można dodać miód?
+
+Miód jest popularnym dodatkiem, ale przyspiesza brązowienie i łatwiej się przypala. Ta wersja zostaje bez miodu.
+
+### Czy 70 °C oznacza, że żeberka będą miękkie?
+
+Nie. Ta temperatura przez dwie minuty w całym mięsie ma znaczenie dla bezpieczeństwa. Miękkość zależy też od czasu, którego potrzebuje tkanka łączna.
+
+### Czym różnią się żeberka pieczone od schabu pieczonego?
+
+Żeberka mają kości i więcej tkanki łącznej. [Schab pieczony](/pl/rezepte/schab-pieczony) to chudszy kawałek i wymaga innego pieczenia.
+', 'Żeberka pieczone – przepis na miękkie żeberka', 'Żeberka pieczone z musztardą, majerankiem i czosnkiem. Poznaj sposób marynowania, temperaturę pieczenia i wskazówki, jak uzyskać miękkie mięso.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-zeberka';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 0, 1200, 'g', 'g', 'Schweinerippchen', 'Żeberka wieprzowe', 'other', 'Von der Fleischtheke, gleichmäßige Stücke, nicht zu mager', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 0, 1200, 'g', 'g', 'Schweinerippchen', 'Żeberka wieprzowe', 'other', 'Fleischig, möglichst gleich dick. Nicht abwaschen.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 1, 3, 'EL', 'łyżki', 'Senf (mittelscharf)', 'Musztarda (średnio ostra)', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 2, 2, 'TL', 'łyżeczki', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer als im Supermarkt', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 3, 3, 'Zehen', 'ząbki', 'Knoblauch', 'Czosnek', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 4, 2, 'EL', 'łyżki', 'Öl', 'Olej', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 4, 2, 'EL', 'łyżki', 'Rapsöl', 'Olej rzepakowy', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 5, 1.5, 'TL', 'łyżeczki', 'Salz', 'Sól', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 6, 1, 'TL', 'łyżeczka', 'Pfeffer', 'Pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 6, 1, 'TL', 'łyżeczka', 'Frisch gemahlener schwarzer Pfeffer', 'Świeżo mielony czarny pieprz', 'spices', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 7, 150, 'ml', 'ml', 'Wasser oder leichte Brühe (für die Form)', 'Woda lub lekki bulion (do naczynia)', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-zeberka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-zeberka', 'occasion-niedziela'), ('recipe-zeberka', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;

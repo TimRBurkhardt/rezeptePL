@@ -16,7 +16,7 @@ export const seedRecipesWave13B: Recipe[] = [
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kutia/0088aa6b-0eb5-4e7f-af68-56c011688e28.webp",
     prepMinutes: 25,
-    cookMinutes: 90,
+    cookMinutes: 0,
     servings: 8,
     regionIds: [],
     occasionIds: ["occasion-wigilia"],
@@ -34,104 +34,116 @@ export const seedRecipesWave13B: Recipe[] = [
     videoUrl: null,
     translations: {
       de: {
-        title: "Kutia",
+        title: "Kutia Rezept – Polnisches Weihnachtsdessert mit Weizen und Mohn",
         slug: "kutia",
         excerpt:
-          "Die klassische Wigilia-Kutia aus ganzen Weizenkörnern, Mohn, Honig und Nüssen ist ein süßes Getreide-Dessert für den Heiligabendtisch, ganz anders als die Mohnnudeln Makaron z makiem oder die Hefe-Mohnrolle Makowiec.",
+          "Weihnachtsdessert aus 300 g Weizen, gemahlenem Mohn, Honig, Walnüssen und Rosinen. Weizen 8–12 Stunden einweichen.",
         steps: [
           {
-            text: "Die geschälten Weizenkörner waschen und in reichlich Wasser weich kochen, bis sie bissfest weich sind, das dauert oft 60 bis 90 Minuten. Wenn du Zeit hast, weiche sie am Vortag ein, das verkürzt die Kochzeit deutlich. Danach abgießen und abkühlen lassen.",
-            tip: "In der Schüssel liegen später ganze Körner, keine Nudeln wie bei [Makaron z makiem](/de/rezepte/makaron-z-makiem). Den Rahmen für den ganzen Heiligabend liefert der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).",
+            text: "300 g enthülzte Weizenkörner abspülen, mit reichlich kaltem Wasser bedecken und abgedeckt 8–12 Stunden im Kühlschrank einweichen. Das Einweichwasser abgießen. Wenn die Packung etwas anderes sagt, gilt die Packung.",
+            tip: "Im [Polenladen](/de/blog/polenladen-einkaufen) steht oft pszenica na kutię auf der Packung.",
           },
           {
-            text: "Blauen Mohn mit heißem Wasser oder Milch aufquellen lassen, abtropfen und möglichst fein mahlen oder zerreiben. Mit Honig oder Zucker, gehackten Walnüssen oder Mandeln, Rosinen und optional etwas Vanille oder Zitronenschale zu einer bindenden Masse verrühren, die nicht trocken bröckelt.",
-            tip: "Gute Mohnqualität für den Festtagseinkauf findest du oft im [Polenladen](/de/blog/polenladen-einkaufen). Das Mahlgefühl ähnelt der [Makowiec-Technik](/de/blog/makowiec-technik), auch wenn hier Getreide und Mohn im Mittelpunkt stehen und keine Hefe-Rolle.",
+            text: "Den Weizen mit reichlich frischem Wasser und 1 Prise Salz aufkochen. Sanft köcheln, bis die Körner vollständig weich und angenehm zu kauen sind. Je nach Produkt etwa 35–90 Minuten oder länger. Bei Bedarf heißes Wasser nachgießen, dann abgießen und abkühlen lassen.",
           },
           {
-            text: "Den Weizen mit der Mohn-Nuss-Masse vermengen und bei Bedarf etwas Milch oder Honig für Glanz und Bindung unterrühren. Am Ende sollte Kutia süß, mohnig und nussig schmecken, aber weder bitter noch sandig-trocken.",
-            tip: "Ein Getränk gehört hier nicht hinein, dafür bleibt der [Kompot z suszu](/de/rezepte/kompot-z-suszu) zuständig. Fehlt eine Zutat, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter.",
+            text: "150 g trockenen, bereits gemahlenen Mohn mit 200 ml Wasser langsam erhitzen, kurz aufkochen und wenige Minuten ziehen lassen. Abtropfen, bis der Mohn feucht, aber nicht wässrig ist.",
+            tip: "Ganzen Mohn nicht in diesem Schritt noch einmal mahlen. Er braucht eine eigene Vorbereitung. Mehr zum Einkauf im Beitrag [Mohn](/de/blog/mohn-deutschland).",
           },
           {
-            text: "Kutia kühl stellen, sie schmeckt oft nach ein paar Stunden Ziehzeit noch runder. In Schalen oder einer großen Schüssel servieren, optional mit ein paar zusätzlichen Nüssen oder etwas Honig obenauf. Reste abgedeckt im Kühlschrank aufbewahren.",
-            tip: "Wer die Süße lieber über mehrere Tage verteilt genießt, kann kleine Portionen einfrieren und vor dem Servieren nur kurz auftauen lassen.",
+            text: "60 g Rosinen bei Bedarf kurz in warmem Wasser einweichen und abgießen. 100 g Walnüsse grob hacken und ein paar Stücke zum Bestreuen zurücklegen.",
+          },
+          {
+            text: "Den Mohn mit 4 EL Honig, den Nüssen, den Rosinen und nach Wunsch 1 TL Zitronenschale oder etwas Vanille verrühren.",
+          },
+          {
+            text: "Die abgekühlten Weizenkörner unterheben. Wirkt die Masse zu trocken, löffelweise abgekochtes, abgekühltes Wasser dazugeben. Erst dann bei Bedarf mehr Honig nehmen.",
+          },
+          {
+            text: "Abdecken und nach Wunsch etwa 2 Stunden kalt stellen.",
+            tip: "Zum Abend mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).",
+          },
+          {
+            text: "In einer Schüssel oder in kleinen Schalen servieren und mit den zurückgelegten Nüssen bestreuen. Abgedeckt im Kühlschrank innerhalb von zwei bis drei Tagen essen.",
           },
         ],
-        seoTitle: "Kutia Rezept | Weizen Mohn Wigilia | Alemniam",
+        seoTitle: "Kutia Rezept – Polnisches Dessert mit Mohn",
         seoDescription:
-          "Kutia: Weizenkörner mit Mohn, Honig und Nüssen für die Wigilia, klar getrennt von Makaron z makiem und Makowiec. Bilingual mit Diaspora-Tipps.",
+          "Kutia Rezept für Weihnachten: Polnisches Dessert mit Weizen, Mohn, Honig, Walnüssen und Rosinen. Mit Einweichzeit, Kochanleitung und praktischen Tipps.",
       },
       pl: {
-        title: "Kutia",
+        title: "Kutia wigilijna – tradycyjny przepis z pszenicą i makiem",
         slug: "kutia",
         excerpt:
-          "Klasyczna wigilijna kutia z ziaren pszenicy, maku, miodu i orzechów to słodki deser zbożowy na wieczerzę wigilijną, zupełnie inny niż makaron z makiem czy makowiec.",
+          "Deser wigilijny z 300 g pszenicy, mielonego maku, miodu, orzechów i rodzynek. Pszenicę mocz 8–12 godzin.",
         steps: [
           {
-            text: "Opłucz obrane ziarna pszenicy i gotuj je w dużej ilości wody do miękkości z lekkim gryzieniem, co zwykle zajmuje 60 do 90 minut. Jeśli masz czas, namocz ziarna dzień wcześniej, to wyraźnie skróci gotowanie. Potem odcedź i ostudź.",
-            tip: "W misce mają się znaleźć całe ziarna, a nie makaron jak w [makaronie z makiem](/pl/rezepte/makaron-z-makiem). Ramę całej wieczerzy daje [menu wigilijne](/pl/blog/menu-wigilijne).",
+            text: "300 g łuskanej pszenicy opłucz, zalej sporą ilością zimnej wody i odstaw pod przykryciem na 8–12 godzin do lodówki. Wodę odlej. Jeśli opakowanie podaje inny sposób, trzymaj się opakowania.",
+            tip: "W [sklepie polskim](/pl/blog/sklep-polski-zakupy) często stoi na paczce pszenica na kutię.",
           },
           {
-            text: "Mak niebieski zalej gorącą wodą lub mlekiem, odsącz i jak najdrobniej zmiel lub rozetrzyj. Wymieszaj z miodem lub cukrem, posiekanymi orzechami włoskimi lub migdałami, rodzynkami oraz opcjonalnie odrobiną wanilii lub skórki cytryny, aż powstanie wiążąca, niesucha masa.",
-            tip: "Dobry mak na święta często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Wyczucie mielenia przypomina [technikę makowca](/pl/blog/makowiec-technika), choć tu w centrum jest zboże i mak, a nie drożdżowa rolada.",
+            text: "Zalej pszenicę świeżą wodą, dodaj 1 szczyptę soli i zagotuj. Gotuj, aż ziarna będą całkowicie miękkie. Zwykle około 35–90 minut albo dłużej. W razie potrzeby dolewaj gorącą wodę, potem odcedź i ostudź.",
           },
           {
-            text: "Wymieszaj pszenicę z masą makowo-orzechową, w razie potrzeby dodaj odrobinę mleka lub miodu dla połysku i lepszego wiązania. Na koniec kutia powinna być słodka, makowa i orzechowa, bez goryczy i bez piaszczystej suchości.",
-            tip: "Napój do tego dania to osobna sprawa, o niego dba [kompot z suszu](/pl/rezepte/kompot-z-suszu). Gdy brakuje składnika, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow).",
+            text: "150 g suchego, mielonego maku zalej 200 ml wody. Krótko zagotuj i potrzymaj kilka minut na małym ogniu. Odsącz, aż mak będzie wilgotny, ale nie wodnisty.",
+            tip: "Całego maku nie mielisz w tym kroku. On wymaga osobnego przygotowania. Zakup opisuje artykuł [mak](/pl/blog/mak-w-niemczech).",
           },
           {
-            text: "Schłodź kutię, po kilku godzinach w lodówce często smakuje jeszcze lepiej. Podawaj w miseczkach albo w jednej wspólnej misie, opcjonalnie z dodatkowymi orzechami lub odrobiną miodu na wierzchu. Resztki trzymaj przykryte w lodówce.",
-            tip: "Jeśli wolisz rozłożyć słodycz na kilka dni, możesz zamrozić małe porcje i przed podaniem tylko krótko je rozmrozić.",
+            text: "60 g rodzynek w razie potrzeby krótko namocz i odcedź. 100 g orzechów włoskich grubo posiekaj i część odłóż do posypania.",
+          },
+          {
+            text: "Mak wymieszaj z 4 łyżkami miodu, orzechami, rodzynkami i opcjonalnie 1 łyżeczką skórki cytryny albo odrobiną wanilii.",
+          },
+          {
+            text: "Wsyp ostudzoną pszenicę. Jeśli masa jest zbyt sucha, dodawaj po łyżce przegotowanej, ostudzonej wody. Dopiero potem, w razie potrzeby, dołóż miodu.",
+          },
+          {
+            text: "Przykryj i według uznania schładzaj około 2 godzin.",
+            tip: "Plan wieczoru opisuje [menu wigilijne](/pl/blog/menu-wigilijne).",
+          },
+          {
+            text: "Podawaj w misie albo w salaterkach i posyp odłożonymi orzechami. Przykrytą kutię zjedz w ciągu dwóch do trzech dni.",
           },
         ],
-        seoTitle: "Kutia przepis | Pszenica mak Wigilia | Alemniam",
+        seoTitle: "Kutia wigilijna – tradycyjny przepis",
         seoDescription:
-          "Kutia: pszenica z makiem, miodem i orzechami na Wigilię, jasno osobno od makaronu z makiem i makowca. Dwujęzycznie, z poradami dla diaspory.",
+          "Kutia wigilijna z pszenicą, makiem, miodem, orzechami i rodzynkami. Sprawdź, jak ugotować pszenicę, przygotować mak i uzyskać odpowiednią konsystencję.",
       },
     },
     ingredients: [
       {
         id: "kut-1",
         name: {
-          de: "Weizenkörner (geschält / Weizenbeeren)",
-          pl: "Pszenica (obrana / ziarna)",
+          de: "Enthülzte Weizenkörner für Kutia",
+          pl: "Łuskana pszenica na kutię",
         },
         amount: 300,
         unit: { de: "g", pl: "g" },
         group: "polish",
-        storeHintDe: "Im Polenladen als geschälte Weizenbeeren oder pszenica erhältlich",
-        substitute: {
-          de: "Perlgerste funktioniert als Ersatz, ist dann aber ehrlich keine klassische Weizen-Kutia mehr",
-          pl: "Pęczak nadaje się jako zamiennik, ale wtedy uczciwie nie jest to już klasyczna kutia z pszenicy",
-        },
+        storeHintDe: "Oft als pszenica na kutię. Die Packung hat Vorrang.",
       },
       {
         id: "kut-2",
         name: {
-          de: "Blauer Mohn, gemahlen",
-          pl: "Mak niebieski, mielony",
+          de: "Trockener gemahlener blauer Mohn, ohne Zucker",
+          pl: "Suchy mielony mak niebieski, bez cukru",
         },
         amount: 150,
         unit: { de: "g", pl: "g" },
         group: "polish",
-        storeHintDe: "Im Polenladen ist frisch gemahlener Mohn oft die bessere Wahl",
-        substitute: {
-          de: "Ganze Mohnsamen selbst mahlen und das im Rezept ehrlich vermerken",
-          pl: "Całe ziarna maku zmielić samodzielnie i uczciwie to zaznaczyć",
-        },
+        storeHintDe: "Bereits gemahlen. Nicht noch einmal mahlen. Keine süße Fertigfüllung.",
       },
       {
         id: "kut-3",
-        name: { de: "Honig", pl: "Miód" },
+        name: { de: "Flüssiger Honig", pl: "Płynny miód" },
         amount: 4,
         unit: { de: "EL", pl: "łyżki" },
         group: "pantry",
+        storeHintDe: "Etwa 80 g. Erst die Masse kosten.",
       },
       {
         id: "kut-4",
-        name: {
-          de: "Walnüsse oder Mandeln, gehackt",
-          pl: "Orzechy włoskie lub migdały, posiekane",
-        },
+        name: { de: "Walnusskerne", pl: "Orzechy włoskie" },
         amount: 100,
         unit: { de: "g", pl: "g" },
         group: "pantry",
@@ -145,34 +157,43 @@ export const seedRecipesWave13B: Recipe[] = [
       },
       {
         id: "kut-6",
-        name: {
-          de: "Milch oder Wasser (zum Aufquellen / Binden)",
-          pl: "Mleko lub woda (do namoczenia / wiązania)",
-        },
+        name: { de: "Wasser für den Mohn", pl: "Woda do maku" },
         amount: 200,
         unit: { de: "ml", pl: "ml" },
-        group: "dairy",
+        group: "pantry",
       },
       {
         id: "kut-7",
         name: {
-          de: "Vanille oder Zitronenschale (optional)",
-          pl: "Wanilia lub skórka cytryny (opcjonalnie)",
+          de: "Wasser zum Einweichen und Kochen des Weizens",
+          pl: "Woda do moczenia i gotowania pszenicy",
         },
         amount: 1,
-        unit: { de: "TL", pl: "łyżeczka" },
-        group: "spices",
+        unit: { de: "reichlich", pl: "obficie" },
+        group: "pantry",
+        storeHintDe: "Nicht die 200 ml für den Mohn. Die Körner müssen bedeckt sein.",
       },
       {
         id: "kut-8",
-        name: { de: "Prise Salz (Kochwasser)", pl: "Szczypta soli (woda)" },
+        name: { de: "Salz für das Kochwasser", pl: "Sól do wody" },
         amount: 1,
         unit: { de: "Prise", pl: "szczypta" },
         group: "spices",
       },
+      {
+        id: "kut-9",
+        name: {
+          de: "Zitronenschale oder Vanille, optional",
+          pl: "Skórka cytryny lub wanilia, opcjonalnie",
+        },
+        amount: 1,
+        unit: { de: "TL", pl: "łyżeczka" },
+        group: "spices",
+        storeHintDe: "Schale nur, wenn sie zum Verzehr geeignet ist.",
+      },
     ],
     createdAt: "2026-07-21T11:00:00.000Z",
-    updatedAt: "2026-07-21T11:00:00.000Z",
+    updatedAt: "2026-10-16T13:00:00.000Z",
   },
   {
     id: "recipe-napoleonka",

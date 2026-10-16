@@ -4,6 +4,11 @@
  * Shape matches ArticleFacts in recipe-articles.ts.
  */
 
+import {
+  ALM018_ARTICLE_DE,
+  ALM018_ARTICLE_PL,
+} from "./recipe-copy/alm-018-kapusniak";
+
 type ArticleFacts = {
  dishDe: string;
  dishPl: string;
@@ -23,6 +28,8 @@ type ArticleFacts = {
  mistakesPl: string;
  variantsDe: string;
  variantsPl: string;
+ fullArticleDe?: string;
+ fullArticlePl?: string;
 };
 
 export const W8_FACTS_B: Record<string, ArticleFacts> = {
@@ -63,35 +70,23 @@ export const W8_FACTS_B: Record<string, ArticleFacts> = {
  "recipe-kapusniak": {
  dishDe: "Kapuśniak",
  dishPl: "Kapuśniak",
- vibeDe: "säuerlich-rauchig, sättigend, winterfest",
- vibePl: "kwaśno-wędzony, sycący, zimowy",
- originDe:
- "Kapuśniak ist seit mindestens dem 15. oder 16. Jahrhundert in mehreren regionalen Varianten in Polen belegt, aus einer Zeit, in der Kohl über den Königshof von Władysław Jagiełło aus Italien nach Polen kam, sich aber erst unter der Wasa-Dynastie im ganzen Land durchsetzte. Fermentierter Kohl in Holzfässern war neben eingelegtem Hering damals das Rückgrat der Vorratshaltung, weil die Milchsäuregärung Vitamin C über Monate erhielt, wenn frisches Gemüse längst verbraucht war. Aus dieser Notwendigkeit wurde ein Alltagsgericht, das gleichzeitig festtagstauglich war: einfache Brühe für den Wochentag, kräftige Rippchen und viel Speck für Hochzeiten und Taufen. Charmant ist auch die sprachliche Nebenbedeutung, denn Kapuśniaczek bezeichnet im Polnischen bis heute den feinen Herbstregen, der einst genau zur Erntezeit des Kohls fiel. Regional trägt die Suppe eigene Namen: in den Bergen des Podhale heißt sie Kwaśnica und verzichtet auf Wurzelgemüse, in Pommern unterscheidet man Szarpak mit kiszonem Kraut von Parzybroda mit frischem Kohl. Bewusst getrennt bleibt sie von [Bigos](/de/rezepte/bigos), der als Schmorgericht ganz ohne Suppencharakter auskommt. Die Säure kommt hier von Kapusta kiszona, nicht von Zakwas wie bei [Żurek](/de/rezepte/zurek) und nicht von Roter Bete wie bei [Barszcz](/de/rezepte/barszcz-czerwony).",
- originPl:
- "Kapuśniak jest udokumentowany w kilku regionalnych odmianach co najmniej od XV lub XVI wieku, z czasów gdy kapusta trafiła do Polski za sprawą dworu Władysława Jagiełły z Italii, ale upowszechniła się w całym kraju dopiero za czasów Wazów. Kiszona kapusta w drewnianych beczkach była wtedy, obok śledzi w occie, podstawą przechowywania żywności, bo fermentacja mlekowa zachowywała witaminę C przez wiele miesięcy, gdy świeże warzywa dawno się skończyły. Z tej konieczności powstało danie zarazem codzienne i świąteczne: skromny wywar na co dzień, mocne żeberka i dużo boczku na wesela i chrzciny. Ciekawa jest też językowa uboczna historia, bo kapuśniaczek do dziś oznacza w polszczyźnie drobny jesienny deszcz, który padał właśnie w porze zbioru kapusty. Regionalnie zupa nosi własne nazwy: w górach Podhala to kwaśnica bez warzyw korzeniowych, na Pomorzu rozróżnia się szarpak z kapusty kiszonej od parzybrody z kapusty świeżej. Świadomie oddzielona zostaje od [bigosu](/pl/rezepte/bigos), który jako danie duszone obywa się bez charakteru zupy. Kwas pochodzi tu z kapusty kiszonej, nie z zakwasu jak w [żurku](/pl/rezepte/zurek) i nie z buraków jak w [barszczu](/pl/rezepte/barszcz-czerwony).",
- shopDe:
- "Gute Kapusta kiszona und geräucherte Wurst findest du im [Polenladen](/de/blog/polenladen-einkaufen), Qualität und passende Wurstsorte erklärt [Kiełbasa-Arten](/de/blog/kielbasa-arten). Majoran sollte frisch genug riechen, dazu mehr im Lexikon zu [Majeranek](/de/blog/majeranek). Wer selbst säuert, findet Details im [Kiszenie-Guide](/de/blog/kiszenie-guide). Kartoffeln und Zwiebel bekommst du im normalen Supermarkt, wichtig ist eine Brühe mit Körper und nicht nur Wasser mit Würfel.",
- shopPl:
- "Dobrą kapustę kiszoną i wędzoną kiełbasę kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), jakość i rodzaj opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Majeranek powinien pachnieć świeżo, więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon). Kto kisi sam, znajdzie szczegóły w [kiszeniu w domu](/pl/blog/kiszenie-w-domu). Ziemniaki i cebulę kupisz w zwykłym supermarkecie, ważny jest wywar z ciałem, a nie sama woda z kostką.",
- techniqueDe:
- "Die Rauchware zuerst anbraten, damit sie Tiefe entwickelt, danach Brühe und Kartoffeln dazugeben. Das Kraut nicht zu lange nachkochen, wenn es bereits sehr weich ist, sonst zerfällt es komplett. Kraut vorher ausdrücken, damit die Suppe nicht wässrig-salzig kippt, und die Lake nur vorsichtig nachjustieren. Majoran erst gegen Ende dazugeben. Die Suppe sanft köcheln lassen, denn die Bigos-Logik mit stundenlangem Einkochen gehört hier nicht hin.",
- techniquePl:
- "Najpierw podsmaż wędzonkę, żeby dała głębię smaku, potem dodaj wywar i ziemniaki. Kapusty nie gotuj zbyt długo, jeśli jest już bardzo miękka, bo się rozpadnie. Kapustę wcześniej odciśnij, żeby zupa nie zrobiła się wodnisto-słona, a zalewę koryguj ostrożnie. Majeranek dodaj dopiero pod koniec. Gotuj łagodnie, bo logika bigosu z wielogodzinnym gęstnieniem tutaj nie pasuje.",
- serveDe:
- "Als Hauptsuppe mit kräftigem Brot, optional mit Schmand. Nach Kapuśniak passt eher ein leichter Nachtisch oder gar nichts Schweres mehr. Für Gurkensäure greift man zu [Ogórkowa](/de/rezepte/ogorkowa), für den Zakwas-Festtag zu [Żurek](/de/rezepte/zurek), und wer lieber schmoren statt löffeln möchte, kocht Bigos.",
- servePl:
- "Jako zupa główna z mocnym chlebem, opcjonalnie ze śmietaną. Po kapuśniaku pasuje raczej lekki deser albo nic ciężkiego. Kwas ogórkowy daje [ogórkowa](/pl/rezepte/ogorkowa), świąteczny zakwas [żurek](/pl/rezepte/zurek), a kto chce dusić zamiast jeść łyżką, gotuje bigos.",
- diasporaDe:
- "Kapuśniak ist freezer-freundlich, weil im Topf keine Milchprodukte stecken, also portionieren, beschriften, auftauen und frisch abschmecken. In Deutschland ist es oft das Gericht, das Nachbarn ohne weitere Erklärung einfach als Sauerkrautsuppe verstehen, ohne dass man den Unterschied zu Bigos ausführen muss. So wird aus dem Vorrat im Kiszenie-Glas ganz nebenbei ein Essen für die ganze Woche.",
- diasporaPl:
- "Kapuśniak lubi zamrażarkę, bo w garnku nie ma nabiału, więc wystarczy porcjować, opisywać, rozmrażać i doprawiać świeżo. W Niemczech to często danie, które sąsiedzi rozumieją po prostu jako zupę z kapusty, bez tłumaczenia różnicy wobec bigosu. Tak zapas z kiszenia zamienia się bez wysiłku w obiad na cały tydzień.",
- mistakesDe:
- "Zu nasses, nicht ausgedrücktes Kraut und danach zu starkes Überwürzen sind ein häufiges Muster. Kapuśniak wie Bigos stundenlang einzukochen, bis eine Art Paste entsteht, passt nicht zum Charakter der Suppe. Zu wenig Raucharoma zu Beginn führt oft dazu, dass später zu stark nachgewürzt wird. Zu starkes Kochen macht außerdem die Kartoffeln matschig und die Suppe insgesamt trüb und aggressiv sauer.",
- mistakesPl:
- "Za mokra, nieodciśnięta kapusta i późniejsza przesada z przyprawami to częsty błąd. Gotowanie kapuśniaku jak bigosu, aż zamieni się w pastę, nie pasuje do charakteru tej zupy. Za mało dymu na początku często prowadzi do przesadnego doprawiania później. Zbyt gwałtowne gotowanie rozgotowuje ziemniaki i robi zupę mętną oraz nieprzyjemnie ostro kwaśną.",
- variantsDe:
- "Mit Räucherrippchen wird die Suppe deftiger, vegetarisch gelingt sie mit geräuchertem Tofu, wenn man den fehlenden Rauchgeschmack ehrlich benennt, oder mit mehr Kartoffel als sättigender Winterteller. Die Bergversion Kwaśnica verzichtet komplett auf Wurzelgemüse, während Szarpak und Parzybroda in Pommern zwischen kiszonem und frischem Kohl unterscheiden. Übersicht und Einordnung liefert [Polnische Suppen](/de/blog/polnische-suppen), den Kraut-Kontext der [Kiszenie-Guide](/de/blog/kiszenie-guide) und die Wurstwahl [Kiełbasa-Arten](/de/blog/kielbasa-arten). Mit Bigos-Varianten sollte man das Gericht trotzdem nicht verwechseln.",
- variantsPl:
- "Z żeberkami wędzonymi zupa robi się bardziej sycąca, wegetariańsko można ją zrobić z wędzonym tofu, jeśli uczciwie zaznaczy się brak prawdziwego dymu, albo z większą ilością ziemniaka jako zimowy talerz. Górska kwaśnica całkiem rezygnuje z warzyw korzeniowych, a pomorski szarpak i parzybroda różnią się kapustą kiszoną i świeżą. Przegląd i uporządkowanie daje [polskie zupy](/pl/blog/polskie-zupy), kontekst kapusty [kiszenie w domu](/pl/blog/kiszenie-w-domu), a wybór kiełbasy [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Mimo to nie warto mylić tego dania z wariantami bigosu.",
+ vibeDe: "Sauerkrautsuppe mit geräucherter Wurst",
+ vibePl: "zupa z kiszonej kapusty i wędzonej kiełbasy",
+ originDe: "Polnische Sauerkrautsuppe mit Kartoffeln und Brühe.",
+ originPl: "Polska zupa z kiszonej kapusty, ziemniaków i wywaru.",
+ shopDe: "Sauerkraut und verzehrfertige geräucherte Kiełbasa.",
+ shopPl: "Kapusta kiszona i wędzona kiełbasa gotowa do spożycia.",
+ techniqueDe: "Kartoffeln fast weich kochen, dann das Kraut. Majoran erst am Ende.",
+ techniquePl: "Ziemniaki podgotuj, potem dodaj kapustę. Majeranek dopiero na końcu.",
+ serveDe: "Heiß, mit Brot.",
+ servePl: "Na gorąco, z chlebem.",
+ diasporaDe: "Lässt sich am Vortag kochen.",
+ diasporaPl: "Można ugotować dzień wcześniej.",
+ mistakesDe: "Kraut nicht automatisch ausspülen. Salz erst am Ende.",
+ mistakesPl: "Nie płucz kapusty automatycznie. Sól dopiero na końcu.",
+ variantsDe: "Rippchen und eine fleischfreie Fassung sind keine eigenen Seiten.",
+ variantsPl: "Żeberka i wersja bez mięsa nie mają tu osobnych stron.",
+ fullArticleDe: ALM018_ARTICLE_DE,
+ fullArticlePl: ALM018_ARTICLE_PL,
  },
 };

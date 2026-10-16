@@ -15,6 +15,11 @@
  * - Polnische Suppen / Wigilia bleiben Broad-/Anlass-Guides
  */
 
+import {
+  ALM014_ARTICLE_DE,
+  ALM014_ARTICLE_PL,
+} from "./recipe-copy/alm-014-kisiel";
+
 export type ArticleFacts = {
   dishDe: string;
   dishPl: string;
@@ -34,6 +39,8 @@ export type ArticleFacts = {
   mistakesPl: string;
   variantsDe: string;
   variantsPl: string;
+  fullArticleDe?: string;
+  fullArticlePl?: string;
 };
 
 export const W15_FACTS_D: Record<string, ArticleFacts> = {
@@ -73,37 +80,25 @@ export const W15_FACTS_D: Record<string, ArticleFacts> = {
   },
 
   "recipe-kisiel": {
-    dishDe: "Kisiel owocowy",
-    dishPl: "Kisiel owocowy",
-    vibeDe: "fruchtig-glänzend und halbtransparent, löffelbar, ein Dessert und leichter Abschluss",
-    vibePl: "owocowo-błyszczący i półprzezroczysty, do łyżki, deser i lekki finał",
-    originDe:
-      "Das Wort Kisiel gehört zur selben slawischen Wortfamilie wie kisnąć, vergären, und kwas, sauer, und beschrieb ursprünglich etwas völlig anderes als das heutige süße Dessert: eine dicke, sauer geschmeckte Brei-Suppe aus vergorenem Hafer- oder Roggenmehl, die vor allem in der Fastenzeit gegessen wurde und dem altpolnischen Żur eng verwandt war. Adam Mickiewicz erklärt diesen älteren Kisiel in Pan Tadeusz noch als litauische Speise aus Hafer-Sauerteig, und in den östlichen Grenzgebieten hielt sich diese Bedeutung noch lange. Erst am Ende des 19. und zu Beginn des 20. Jahrhunderts, als sich der Kartoffelanbau in Russland und Polen verbreitete, verschob sich der Name zum heutigen, mit Speisestärke gebundenen Fruchtkisiel, weil sich Konsistenz und leichte Säure ähnelten, ohne dass noch fermentiert werden musste. Kisiel owocowy ist hier als Himbeer-Linie zu verstehen, Beeren auskochen, absieben, mit Stärke binden, bis der Topf dicklich-glänzend und halbtransparent ist, kein Trockenobstkompot mit ganzen Fruchtstücken wie [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Weizen-Mohn-Dessert wie [Kutia](/de/rezepte/kutia). An Wigilia verankert ihn der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).",
-    originPl:
-      "Słowo kisiel należy do tej samej słowiańskiej rodziny co kisnąć i kwas, i pierwotnie opisywało coś zupełnie innego niż dzisiejszy słodki deser: gęstą, kwaśną papkę-zupę z zakwaszonej mąki owsianej lub żytniej, jedzoną głównie w czasie postu i bliską staropolskiemu żurowi. Adam Mickiewicz w Panu Tadeuszu opisuje ten starszy kisiel jako potrawę litewską z rozczynu owsianego, a na Kresach Wschodnich to znaczenie zachowało się jeszcze długo. Dopiero na przełomie XIX i XX wieku, wraz z rozpowszechnieniem uprawy ziemniaka w Rosji i Polsce, nazwa przesunęła się na dzisiejszy kisiel owocowy zagęszczany skrobią ziemniaczaną, bo konsystencja i lekka kwaskowość były podobne, a fermentacja stała się niepotrzebna. Kisiel owocowy w tym przepisie to linia malinowa, owoce wygotować, przecedzić, spiąć skrobią, aż masa będzie gęsta, błyszcząca i półprzezroczysta, to nie kompot z suszu z całymi owocami jak [kompot z suszu](/pl/rezepte/kompot-z-suszu) i nie deser pszenno-makowy jak [kutia](/pl/rezepte/kutia). Na Wigilii porządkuje go [menu wigilijne](/pl/blog/menu-wigilijne).",
-    shopDe:
-      "Himbeeren, frisch oder tiefgekühlt, gibt es im Supermarkt das ganze Jahr. Speisestärke, klassisch Kartoffelstärke, findest du im Backregal oder [Polenladen](/de/blog/polenladen-einkaufen), dazu Zucker, Zitrone und Wasser. Fehlt Himbeere, funktioniert Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt laut [Ersatzprodukte DE](/de/blog/ersatzprodukte-de). Ein Susz-Mix und Weizenkörner gehören hier nicht hin, sonst wird daraus [Kompot z suszu](/de/rezepte/kompot-z-suszu) oder [Kutia](/de/rezepte/kutia), der Anlass-Rahmen bleibt [Wigilia](/de/blog/wigilia-speiseplan).",
-    shopPl:
-      "Maliny, świeże lub mrożone, znajdziesz w markecie przez cały rok. Skrobia, klasycznie ziemniaczana, jest w dziale mąk lub [sklepie polskim](/pl/blog/sklep-polski-zakupy), do tego cukier, cytryna i woda. Brak malin zastąpi porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa według [zamienników](/pl/blog/zamienniki-skladnikow). Mieszanka suszu i pszenica nie mają tu miejsca, inaczej dryfuje w stronę [kompotu z suszu](/pl/rezepte/kompot-z-suszu) lub [kutii](/pl/rezepte/kutia), rama okazji zostaje w [menu wigilijnym](/pl/blog/menu-wigilijne).",
-    techniqueDe:
-      "Die Frucht zuerst auskochen und absieben, dann die Stärke kalt anrühren und unter Rühren einlaufen lassen, um Klumpen zu vermeiden. Nur kurz dick werden lassen, nicht minutenlang blubbern, sonst wird der Kisiel gummiartig statt seidig. Beim Abschmecken hält Fruchtsäure den Zucker im Gleichgewicht. Direkt abfüllen und eine Haut mit Folie auf der Oberfläche vermeiden, das ist Bindung durch Stärke, kein langes Ziehen von Trockenobst wie bei [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Quell- und Mahlschritt wie bei [Kutia](/de/rezepte/kutia).",
-    techniquePl:
-      "Owoce najpierw ugotuj i przecedź, potem skrobię rozetrzyj na zimno i wlej mieszając, żeby uniknąć grudek. Zagęszczaj tylko krótko, nie burz minutami, inaczej kisiel zrobi się gumowaty, a nie aksamitny. Przy doprawianiu kwas owoców balansuje cukier. Przelej od razu i unikaj kożucha, kładąc folię na powierzchni, to wiązanie skrobią, nie długie gotowanie suszu jak w [kompocie z suszu](/pl/rezepte/kompot-z-suszu) i nie moczenie oraz mielenie jak w [kutii](/pl/rezepte/kutia).",
-    serveDe:
-      "Warm, lauwarm oder kalt in Glas oder Schale servieren, löffelbar, halbtransparent, mit klarer Beerenfarbe. Optional frische Beeren oder Śmietana dazugeben. Als leichter Abschluss passt er neben den [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan), ohne den Menü-Artikel zu ersetzen. Wer ein dunkles Trockenobst-Getränk möchte, findet es bei [Kompot z suszu](/de/rezepte/kompot-z-suszu), wer Getreide mit Mohn sucht, bei [Kutia](/de/rezepte/kutia).",
-    servePl:
-      "Podawaj ciepły, letni lub zimny, w szklance lub miseczce, do łyżki, półprzezroczysty, z jasnym kolorem owoców. Opcjonalnie dodaj świeże owoce lub śmietanę. Jako lekki finał pasuje obok [menu wigilijnego](/pl/blog/menu-wigilijne), bez zastępowania artykułu o okazji. Napój z suszu znajdziesz w [kompocie z suszu](/pl/rezepte/kompot-z-suszu), zboże z makiem w [kutii](/pl/rezepte/kutia).",
-    diasporaDe:
-      "Kisiel ist schnell und kinderfreundlich: Tiefkühlbeeren, Stärke aus dem Vorrat, zehn Minuten am Herd. Am Vortag kochen und kaltstellen entlastet den Festtag, der Fokus bleibt dieses Rezept, der Menü-Artikel [Wigilia](/de/blog/wigilia-speiseplan) ordnet den Rahmen. Stärke-Typen und fehlende Beeren klärt ehrlich der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de), Zutaten findest du im [Polenladen](/de/blog/polenladen-einkaufen).",
-    diasporaPl:
-      "Kisiel jest szybki i przyjazny dzieciom: mrożone owoce, skrobia ze spiżarni, dziesięć minut przy kuchence. Ugotowanie dzień wcześniej i schłodzenie odciąża święto, tu zostaje ten przepis, ramę daje [menu wigilijne](/pl/blog/menu-wigilijne). Typy skrobi i brak owoców uczciwie wyjaśniają [zamienniki składników](/pl/blog/zamienniki-skladnikow), składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
-    mistakesDe:
-      "Wer Kisiel mit [Kompot z suszu](/de/rezepte/kompot-z-suszu) verwechselt, erwartet ein Trockenobst-Getränk mit ganzen Fruchtstücken statt einer Fruchtcreme, wer ihn mit [Kutia](/de/rezepte/kutia) gleichsetzt, vermisst Weizen und Mohn völlig. Klumpig eingerührte Stärke und zu langes Kochen ruinieren die seidige Textur, die den Kisiel eigentlich ausmacht.",
-    mistakesPl:
-      "Kto myli kisiel z [kompotem z suszu](/pl/rezepte/kompot-z-suszu), oczekuje napoju z całymi owocami zamiast owocowej masy, kto zrównuje go z [kutią](/pl/rezepte/kutia), zupełnie pomija pszenicę i mak. Skrobia wsypana w grudkach i za długie gotowanie niszczą aksamitną teksturę, która stanowi sedno tego deseru.",
-    variantsDe:
-      "Johannisbeere macht den Kisiel säuerlicher, Erdbeere milder, gemischte Beeren ergeben eine bunte Variante. Dünner gelingt er als Trink-Kisiel, dicker fast wie ein Pudding. Passende Nachbarn sind [Kompot z suszu](/de/rezepte/kompot-z-suszu) und [Kutia](/de/rezepte/kutia), Orientierung geben [Wigilia](/de/blog/wigilia-speiseplan), der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte DE](/de/blog/ersatzprodukte-de).",
-    variantsPl:
-      "Porzeczka daje wersję bardziej kwaskową, truskawka łagodniejszą, mieszanka jagód wariant kolorowy. Rzadszy wychodzi jak napój, gęstszy przypomina budyń. Pasujący sąsiedzi to [kompot z suszu](/pl/rezepte/kompot-z-suszu) i [kutia](/pl/rezepte/kutia), orientację dają [menu wigilijne](/pl/blog/menu-wigilijne), [sklep polski](/pl/blog/sklep-polski-zakupy) i [zamienniki składników](/pl/blog/zamienniki-skladnikow).",
+    dishDe: "Kisiel malinowy",
+    dishPl: "Kisiel malinowy",
+    vibeDe: "löffelbarer Himbeer-Kisiel mit Kartoffelstärke",
+    vibePl: "kisiel malinowy do łyżki, na skrobi ziemniaczanej",
+    originDe: "Klassischer Fruchtkisiel aus Himbeeren, Wasser und Kartoffelstärke.",
+    originPl: "Klasyczny kisiel owocowy z malin, wody i skrobi ziemniaczanej.",
+    shopDe: "Himbeeren und Kartoffelstärke.",
+    shopPl: "Maliny i skrobia ziemniaczana.",
+    techniqueDe: "Stärke in kaltem Wasser anrühren und kurz aufkochen.",
+    techniquePl: "Skrobię rozprowadź w zimnej wodzie i krótko zagotuj.",
+    serveDe: "Warm oder gekühlt.",
+    servePl: "Na ciepło albo po schłodzeniu.",
+    diasporaDe: "Ohne Fertigpulver.",
+    diasporaPl: "Bez gotowego proszku.",
+    mistakesDe: "Trockene Stärke nicht in den heißen Sud geben.",
+    mistakesPl: "Suchej skrobi nie wsypuj do gorącego wywaru.",
+    variantsDe: "Die Mengen gelten für Himbeeren.",
+    variantsPl: "Podane ilości są dla malin.",
+    fullArticleDe: ALM014_ARTICLE_DE,
+    fullArticlePl: ALM014_ARTICLE_PL,
   },
 };

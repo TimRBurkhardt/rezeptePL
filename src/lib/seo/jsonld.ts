@@ -6,6 +6,7 @@ import type {
   RecipeRatingSummary,
 } from "@/types/content";
 import { stripInlineMarkdown } from "@/lib/format/inline-markdown";
+import { recipeHasUnvalidatedWait, recipeOmitsFixedCookTime } from "@/lib/recipe/waiting-note";
 import { recipeSeoDescription } from "@/lib/seo/recipe-metadata";
 import { absoluteUrl, siteUrl } from "@/lib/utils";
 
@@ -121,7 +122,8 @@ function recipeKeywordLabel(
       .filter((id) => KEYWORD_ONLY_CATEGORY_IDS.has(id))
       .map((id) => clusterTitle(clusters, id, locale)),
     recipe.prepMinutes + recipe.cookMinutes <= 45 &&
-    !recipe.categoryIds.includes("category-schnell")
+    !recipe.categoryIds.includes("category-schnell") &&
+    !recipeHasUnvalidatedWait(recipe.id)
       ? locale === "pl"
         ? "szybkie"
         : "schnell"
@@ -180,8 +182,15 @@ export function recipeJsonLd(
     datePublished: recipe.createdAt,
     dateModified: recipe.updatedAt,
     prepTime: `PT${recipe.prepMinutes}M`,
-    cookTime: `PT${recipe.cookMinutes}M`,
-    totalTime: `PT${recipe.prepMinutes + recipe.cookMinutes}M`,
+    // A poach or bake range is not one cookTime. PT0M would also be wrong.
+    ...(recipeOmitsFixedCookTime(recipe.id)
+      ? {}
+      : { cookTime: `PT${recipe.cookMinutes}M` }),
+    // A traditional wait that is not a validated completion time must not
+    // be published as a single totalTime. Active prep stays in prepTime.
+    ...(recipeHasUnvalidatedWait(recipe.id)
+      ? {}
+      : { totalTime: `PT${recipe.prepMinutes + recipe.cookMinutes}M` }),
     recipeYield: recipeYieldLabel(recipe.servings, locale),
     recipeCategory,
     recipeCuisine,
@@ -233,7 +242,9 @@ export function breadcrumbJsonLd(
 export function parseFaqFromMarkdown(body: string): { question: string; answer: string }[] {
   const lines = body.split(/\r?\n/);
   const faqStart = lines.findIndex((line) =>
-    /^##\s+(FAQ\b|Częste pytania\b|Pytania\b)/i.test(line.trim()),
+    /^##\s+(FAQ\b|Häufige Fragen\b|Częste pytania\b|Najczęstsze pytania\b|Pytania\b)/i.test(
+      line.trim(),
+    ),
   );
   if (faqStart < 0) return [];
 

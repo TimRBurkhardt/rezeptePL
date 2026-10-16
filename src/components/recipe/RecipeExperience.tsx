@@ -19,6 +19,7 @@ import {
   type BreadcrumbItem,
 } from "@/components/layout/Breadcrumbs";
 import { SetLocaleAlternates } from "@/components/i18n/LocaleAlternates";
+import { formatContentDate } from "@/lib/format/content-date";
 import {
   renderInlineMarkdown,
   stripInlineMarkdown,
@@ -30,6 +31,7 @@ import {
   sectionLabelKey,
 } from "@/lib/utils";
 import { familyVariantPath, recipePath } from "@/lib/data/recipe-paths";
+import { recipePageWaitingNote } from "@/lib/recipe/waiting-note";
 import { ModeSwitch } from "./ModeSwitch";
 import { RecipeArticle } from "./RecipeArticle";
 import { RecipeGearGuides } from "./RecipeGearGuides";
@@ -114,6 +116,8 @@ export function RecipeExperience({
   const [focusCook, setFocusCook] = useState(false);
 
   const translation = recipe.translations[locale];
+  const waitingNote = recipePageWaitingNote(recipe.id, locale);
+  const updatedLabel = formatContentDate(recipe.updatedAt, locale);
   const step = translation.steps[activeStep];
 
   const stepCount = translation.steps.length;
@@ -300,6 +304,13 @@ export function RecipeExperience({
           <h1 className="font-display text-[clamp(1.85rem,6vw,2.85rem)] font-semibold leading-[1.05]">
             {translation.title}
           </h1>
+          {updatedLabel ? (
+            <p className="mt-2 text-xs leading-snug text-muted">
+              <time dateTime={recipe.updatedAt}>
+                {t("updatedOn", { date: updatedLabel })}
+              </time>
+            </p>
+          ) : null}
           {!focusCook ? (
             <p className="mt-2 max-w-[65ch] text-base text-muted">
               {translation.excerpt}
@@ -328,7 +339,13 @@ export function RecipeExperience({
         </label>
         <span className="rounded-full bg-accent-soft px-3 py-2 text-accent">
           {recipe.prepMinutes + recipe.cookMinutes} {t("minutes")}
+          {waitingNote ? ` ${t("prep")}` : ""}
         </span>
+        {waitingNote ? (
+          <span className="max-w-full rounded-full border border-border bg-surface px-3 py-2 text-foreground">
+            {waitingNote}
+          </span>
+        ) : null}
         <RecipeRating
           recipeId={recipe.id}
           locale={locale}

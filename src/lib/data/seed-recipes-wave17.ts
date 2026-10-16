@@ -116,62 +116,85 @@ export const seedRecipesWave17: Recipe[] = [
     videoUrl: null,
     translations: {
       de: {
-        title: "Ogórki małosolne klassisch",
+        title: "Ogórki małosolne – polnische Salzgurken selber machen",
         slug: "klassisch",
         excerpt:
-          "Die milde Hausversion reift nur ein bis drei Tage bei Zimmertemperatur und bleibt dadurch spürbar milder als die lange gegorenen Kiszone und komplett anders als Essiggurken.",
+          "Vorbereitung etwa 20 Minuten. Die Fermentation dauert traditionell etwa 1–3 Tage und hängt von der Temperatur ab. Diese Zeit belegt keine abgeschlossene sichere Säuerung.",
         steps: [
           {
-            text: "Frische, feste Gurken waschen, Enden anschneiden. In ein großes Glas oder eine Schüssel mit Knoblauch, Dill und Senfkörnern schichten.",
-            tip: "Das ist ein Kurzferment und kein Ersatz für die lang gegorenen [Ogórki kiszone](/de/rezepte/ogorki-kiszone), oben in der Variantenauswahl findest du außerdem die Linien [scharf](/de/rezepte/ogorki-malosolne/scharf), mit [Honig](/de/rezepte/ogorki-malosolne/honig) oder mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt), mehr zur Technik erklärt der [Kiszenie-Guide](/de/blog/kiszenie-guide).",
+            text: "Die Einlegegurken unter fließendem Wasser gründlich abspülen. Beschädigte oder bereits weiche Gurken aussortieren. Die Knoblauchzehen schälen und die Dilldolden vorsichtig waschen.",
+            tip: "Nimm frische, kleine Einlegegurken. Die länger fermentierte Schwester sind die [Ogórki kiszone](/de/rezepte/ogorki-kiszone), die essiggesäuerten Gurken stehen bei den [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe).",
           },
           {
-            text: "Für die Lake 1 Liter kaltes Wasser mit 20 g unjodiertem Salz verrühren, das entspricht etwa 2 Prozent und passt genau zum kurzen Ziehen. Die Gurken vollständig damit bedecken und bei Zimmertemperatur 24 bis 72 Stunden stehen lassen, im Sommer wegen der Wärme lieber schon früher probieren.",
-            tip: "Sobald sie nach Gurke und einer leichten Säure schmecken, gehören sie in den Kühlschrank, denn länger auf der Arbeitsfläche werden sie langsam zu waschechten Kiszone.",
+            text: "Gurken, Knoblauch, Dill und Senfkörner in ein sauberes Fermentationsgefäß schichten. Nach Wunsch ein kleines Stück Meerrettich dazugeben. Nicht zu dicht packen, damit die Salzlake auch die Zwischenräume erreicht.",
+            tip: "Meerrettich ist eine traditionelle Würzzutat und nicht für jede Variante nötig. Weitere Würzungen findest du bei [scharf](/de/rezepte/ogorki-malosolne/scharf), mit [Honig](/de/rezepte/ogorki-malosolne/honig) und mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt).",
           },
           {
-            text: "Gekühlt am besten innerhalb von zwei bis vier Tagen aufessen, zu Brot, Wurst oder direkt vom Grill. Eine leicht trübe Lake ist bei diesem kurzen Ferment normal, nur bei Schimmel oder fauligem Geruch gehört das ganze Glas in den Müll.",
-            tip: "Der essiggesäuerte Nachbar mit ganz eigenem Charakter sind die [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe), frische Gurken und unjodiertes Salz gibt es oft besonders günstig im [Polenladen](/de/blog/polenladen-einkaufen).",
+            text: "Das Salz vollständig im Wasser auflösen. Wie viel Lake du brauchst, hängt von der Form des Gefäßes und der Größe der Gurken ab. Wenn mehr Lake nötig ist, ergänze Wasser und Salz im gleichen Verhältnis. Die 20 g Salz je Liter sind die bisherige Rezeptmenge. Die endgültige Salzkonzentration muss vor einer Freigabe als sicheres Verfahren noch festgelegt werden.",
+            tip: "Dieses Rezept verwendet unjodiertes Salz. Im [Polenladen](/de/blog/polenladen-einkaufen) liegt es oft griffbereit. Mehr zur Technik steht im [Kiszenie-Guide](/de/blog/kiszenie-guide).",
+          },
+          {
+            text: "Die Gurken mit der Lake übergießen und mit einem geeigneten Gewicht beschweren. Alle Gurken müssen während der Fermentation vollständig untergetaucht bleiben. Ein geeigneter Gärverschluss sollte entstehendes Kohlendioxid entweichen lassen, ohne dass das Gefäß offen stehen muss. Stelle das Gefäß nicht in die direkte Sonne und meide hohe Temperaturen, weil die Gärung dann schneller abläuft und schwerer zu beobachten ist.",
+            tip: "Welche Gläser sich eignen, beschreibt die [Kaufberatung für Fermentiergläser](/de/blog/fermentier-glaeser-kaufberatung).",
+          },
+          {
+            text: "Traditionell werden Ogórki małosolne schon nach wenigen Tagen gegessen. Wie schnell die Säuerung abläuft, hängt unter anderem von Temperatur, Salzkonzentration und dem Zustand der Zutaten ab. Die traditionelle Reifezeit von etwa 1–3 Tagen ist keine Lebensmittelsicherheitsprüfung. Bevor dieses Rezept als konkrete, sichere Fermentationsanleitung gilt, müssen Temperaturführung, Salzverhältnis, Reifezeit und geeignete Kontrollkriterien anhand eines validierten Verfahrens festgelegt werden.",
+          },
+          {
+            text: "Nach einer fachlich bestätigten ausreichenden Säuerung die Gurken gekühlt aufbewahren. Bei sichtbarem Schimmel, schleimiger Konsistenz oder auffälligem Verderb das gesamte Produkt entsorgen. Ein unauffälliger Geruch ist kein alleiniger Sicherheitsnachweis.",
+            tip: "Kalt passen sie zu Bauernbrot, Kartoffeln, belegten Broten und Grillgerichten. Dieses Kurzferment ist kein geprüftes Verfahren für die Lagerung bei Raumtemperatur oder für Wintervorräte.",
           },
         ],
-        seoTitle: "Ogórki małosolne klassisch | Leicht gesalzene Gurken | Alemniam",
+        seoTitle: "Ogórki małosolne – Polnische Salzgurken selber machen",
         seoDescription:
-          "Ogórki małosolne klassisch in 1–3 Tagen. Bilingual, jung und mild, klar getrennt von Kiszone und Essig.",
+          "Ogórki małosolne selber machen: Entdecke klassische polnische Salzgurken mit Dill und Knoblauch. Mit Salzmenge, Fermentationszeit und Tipps.",
       },
       pl: {
-        title: "Ogórki małosolne klasyczne",
+        title: "Ogórki małosolne – tradycyjny domowy przepis",
         slug: "klasyczne",
         excerpt:
-          "Ta łagodna domowa wersja dojrzewa zaledwie jeden do trzech dni w temperaturze pokojowej, dzięki czemu jest wyraźnie delikatniejsza niż długo kiszone ogórki i zupełnie inna niż octowe.",
+          "Przygotowanie zajmuje około 20 minut. Kiszenie trwa tradycyjnie około 1–3 dni i zależy od temperatury. Sam czas nie potwierdza zakończonego, bezpiecznego ukwaszenia.",
         steps: [
           {
-            text: "Umyj twarde ogórki, przytnij końce. Ułóż w słoju z czosnkiem, koperkiem i gorczycą.",
-            tip: "To krótki kis, a nie zamiennik długo kiszonych [ogórków kiszonych](/pl/rezepte/ogorki-kiszone), u góry w wyborze wariantów znajdziesz też wersję [ostrą](/pl/rezepte/ogorki-malosolne/ostre), z [miodem](/pl/rezepte/ogorki-malosolne/miod) albo z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu), więcej o technice pisze [poradnik o kiszeniu](/pl/blog/kiszenie-w-domu).",
+            text: "Dokładnie opłucz ogórki pod bieżącą wodą. Odrzuć sztuki uszkodzone lub miękkie. Obierz czosnek i opłucz koper.",
+            tip: "Sięgnij po świeże, jędrne ogórki gruntowe. Dłużej fermentowane są [ogórki kiszone](/pl/rezepte/ogorki-kiszone), a wersja z octem to [ogórki konserwowe](/pl/rezepte/ogorki-konserwowe).",
           },
           {
-            text: "Na zalewę wymieszaj 1 litr wody z 20 g soli niejodowanej, co daje około 2 procent i w sam raz na krótkie kiszenie. Przykryj ogórki całkowicie i zostaw w temperaturze pokojowej na 24 do 72 godzin, latem ze względu na ciepło próbuj już wcześniej.",
-            tip: "Gdy smakują ogórkiem z lekką kwaskowatością, przenieś je do lodówki, bo zostawione dłużej powoli zmieniają się w prawdziwe kiszone.",
+            text: "Przełóż ogórki do czystego naczynia przeznaczonego do fermentacji. Dodaj czosnek, koper i gorczycę. Jeśli lubisz bardziej wyrazisty smak, możesz również dodać chrzan. Nie układaj składników zbyt ciasno, żeby zalewa dotarła także w wolne miejsca.",
+            tip: "Chrzan jest tradycyjnym dodatkiem, ale nie jest obowiązkowy. Inne smaki znajdziesz w [wersji pikantnej](/pl/rezepte/ogorki-malosolne/ostre), z [miodem](/pl/rezepte/ogorki-malosolne/miod) i z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu).",
           },
           {
-            text: "Z lodówki zjedz je najlepiej w ciągu dwóch do czterech dni, do chleba, kiełbasy albo prosto z grilla. Lekko mętna zalewa jest przy tak krótkim kiszeniu normalna, tylko pleśń albo nieprzyjemny zapach oznaczają, że trzeba wyrzucić cały słoik.",
-            tip: "Wersja octowa to zupełnie inne danie, [ogórki konserwowe](/pl/rezepte/ogorki-konserwowe), a świeże ogórki i sól niejodowaną najtaniej znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).",
+            text: "Rozpuść sól w wodzie. Ilość zalewy dopasuj do wielkości naczynia i ogórków, zachowując te same proporcje. 20 g soli na litr to proporcja z dotychczasowego przepisu. Docelowa ilość soli musi zostać potwierdzona na podstawie sprawdzonej metody fermentacji.",
+            tip: "W tym przepisie używamy soli niejodowanej. Często kupisz ją w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Więcej o technice pisze [poradnik o kiszeniu](/pl/blog/kiszenie-w-domu).",
+          },
+          {
+            text: "Zalej ogórki solanką tak, aby były całkowicie zanurzone. W razie potrzeby użyj odpowiedniego obciążnika fermentacyjnego. Naczynie powinno umożliwiać bezpieczne odprowadzanie gazów powstających podczas fermentacji, bez zostawiania go otwartego. Nie stawiaj naczynia w bezpośrednim słońcu i unikaj wysokiej temperatury, bo wtedy kiszenie przyspiesza i trudniej je obserwować.",
+            tip: "Jakie słoiki mają sens, opisuje [poradnik o słoikach do kiszenia](/pl/blog/sloiki-do-kiszenia).",
+          },
+          {
+            text: "Ogórki małosolne tradycyjnie spożywa się już po kilku dniach. Szybkość fermentacji zależy jednak od temperatury, proporcji soli i jakości składników. Sam czas kiszenia, wygląd zalewy ani zapach nie potwierdzają bezpieczeństwa produktu. Zanim podamy szczegółowe zalecenia jako sprawdzoną instrukcję, trzeba zweryfikować temperaturę, sól, czas i kryteria kontroli na podstawie sprawdzonej procedury.",
+          },
+          {
+            text: "Po potwierdzeniu prawidłowego przebiegu fermentacji przechowuj ogórki w lodówce. W przypadku pleśni, śluzowatej konsystencji albo wyraźnych oznak zepsucia wyrzuć całą zawartość naczynia. Sam niebudzący zastrzeżeń zapach nie jest dowodem bezpieczeństwa.",
+            tip: "Podawaj je schłodzone, do chleba, ziemniaków, kanapek albo dań z grilla. To krótkie kiszenie nie jest sprawdzoną metodą na zapasy zimowe ani na przechowywanie w temperaturze pokojowej.",
           },
         ],
-        seoTitle: "Ogórki małosolne klasyczne | Lekko solone | Alemniam",
+        seoTitle: "Ogórki małosolne – tradycyjny domowy przepis",
         seoDescription:
-          "Ogórki małosolne klasyczne w 1–3 dni. Dwujęzycznie, młode, nie długie kiszone.",
+          "Ogórki małosolne z koprem i czosnkiem. Poznaj proporcje składników, sposób przygotowania zalewy i wskazówki dotyczące kiszenia.",
       },
     },
     ingredients: [
-      { id: "om-1", name: { de: "Feste Gurken", pl: "Twarde ogórki" }, amount: 1000, unit: { de: "g", pl: "g" }, group: "produce" },
-      { id: "om-2", name: { de: "Kaltes Wasser", pl: "Zimna woda" }, amount: 1000, unit: { de: "ml", pl: "ml" }, group: "pantry" },
-      { id: "om-3", name: { de: "Unjodiertes Salz", pl: "Sól niejodowana" }, amount: 20, unit: { de: "g", pl: "g" }, group: "spices", storeHintDe: "Kein Jodsalz" },
-      { id: "om-4", name: { de: "Knoblauch", pl: "Czosnek" }, amount: 4, unit: { de: "Zehen", pl: "ząbki" }, group: "produce" },
-      { id: "om-5", name: { de: "Dill", pl: "Koper" }, amount: 3, unit: { de: "Dolden", pl: "kwiatostany" }, group: "produce" },
-      { id: "om-6", name: { de: "Senfkörner", pl: "Gorczyca" }, amount: 1, unit: { de: "TL", pl: "łyżeczka" }, group: "spices" },
+      { id: "om-1", name: { de: "Frische Einlegegurken", pl: "Świeże, jędrne ogórki gruntowe" }, amount: 1000, unit: { de: "g", pl: "g" }, group: "produce" },
+      { id: "om-2", name: { de: "Wasser", pl: "Woda" }, amount: 1000, unit: { de: "ml", pl: "ml" }, group: "pantry" },
+      { id: "om-3", name: { de: "Unjodiertes Salz", pl: "Sól niejodowana" }, amount: 20, unit: { de: "g", pl: "g" }, group: "spices", storeHintDe: "Kein Jodsalz. Bisherige Rezeptmenge, fachlich noch nicht geprüft." },
+      { id: "om-4", name: { de: "Knoblauchzehen", pl: "Ząbki czosnku" }, amount: 4, unit: { de: "Stück", pl: "szt." }, group: "produce" },
+      { id: "om-5", name: { de: "Dilldolden", pl: "Baldachy kopru" }, amount: 3, unit: { de: "Stück", pl: "szt." }, group: "produce" },
+      { id: "om-6", name: { de: "Senfkörner", pl: "Ziarna gorczycy" }, amount: 1, unit: { de: "TL", pl: "łyżeczka" }, group: "spices" },
+      { id: "om-7", name: { de: "Meerrettichwurzel (optional)", pl: "Korzeń chrzanu (opcjonalnie)" }, amount: 1, unit: { de: "Stück", pl: "kawałek" }, group: "produce", storeHintDe: "Optional, traditionelle Würze" },
     ],
     createdAt: "2026-08-20T10:00:00.000Z",
-    updatedAt: "2026-08-20T10:00:00.000Z",
+    updatedAt: "2026-10-15T12:00:00.000Z",
   },
   {
     id: "recipe-kapusta-kiszona",

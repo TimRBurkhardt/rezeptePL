@@ -2068,100 +2068,379 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-ogorkowa';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-ogorkowa', 'technique-bulion'), ('recipe-ogorkowa', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-kapusniak
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kapusniak', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kapusniak/d602b625-35e3-4b65-88c1-1202fd7d9507.webp', 25, 60, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-kiszenie', 'post-kielbasa-arten', 'post-majeranek']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'de', 'Kapuśniak', 'kapusniak', 'Sauerkrautsuppe mit Kartoffeln und geräucherter Wurst, ein löffelbarer Suppenklassiker und klar kein Bigos.', '[{"text":"Rauchfleisch oder Kiełbasa anbraten, Zwiebel glasig anschwitzen und mit Brühe aufgießen.","tip":"Bei der Wurstwahl hilft [Kiełbasa-Arten](/de/blog/kielbasa-arten), denn geräucherte Wurst trägt die Suppe besser als milde biała kiełbasa."},{"text":"Kartoffeln und Karotte zugeben, Sauerkraut ausdrücken, grob schneiden und ebenfalls in den Topf geben.","tip":"Die Qualität der Kapusta entscheidet über den Geschmack der ganzen Suppe, mehr dazu im [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Mit Lorbeer, Piment und Majoran 40 bis 50 Minuten sanft köcheln lassen und dann abschmecken.","tip":"Majoran sparsam und möglichst frisch dosieren, mehr Hintergrund liefert das Lexikon zu [Majeranek](/de/blog/majeranek)."},{"text":"Heiß mit Brot servieren, optional mit einem Klecks Schmand.","tip":"Das hier ist eine Suppe zum Löffeln, kein Schmorgericht wie [Bigos](/de/rezepte/bigos). Eine verwandte Schwester-Suppe ist [Ogórkowa](/de/rezepte/ogorkowa)."}]'::jsonb, 'Kapuśniak, säuerlich-rauchig, sättigend, winterfest. Kapuśniak ist seit mindestens dem 15. oder 16. Jahrhundert in mehreren regionalen Varianten in Polen belegt, aus einer Zeit, in der Kohl über den Königshof von Władysław Jagiełło aus Italien nach Polen kam, sich aber erst unter der Wasa-Dynastie im ganzen Land durchsetzte. Fermentierter Kohl in Holzfässern war neben eingelegtem Hering damals das Rückgrat der Vorratshaltung, weil die Milchsäuregärung Vitamin C über Monate erhielt, wenn frisches Gemüse längst verbraucht war. Aus dieser Notwendigkeit wurde ein Alltagsgericht, das gleichzeitig festtagstauglich war: einfache Brühe für den Wochentag, kräftige Rippchen und viel Speck für Hochzeiten und Taufen. Charmant ist auch die sprachliche Nebenbedeutung, denn Kapuśniaczek bezeichnet im Polnischen bis heute den feinen Herbstregen, der einst genau zur Erntezeit des Kohls fiel. Regional trägt die Suppe eigene Namen: in den Bergen des Podhale heißt sie Kwaśnica und verzichtet auf Wurzelgemüse, in Pommern unterscheidet man Szarpak mit kiszonem Kraut von Parzybroda mit frischem Kohl. Bewusst getrennt bleibt sie von [Bigos](/de/rezepte/bigos), der als Schmorgericht ganz ohne Suppencharakter auskommt. Die Säure kommt hier von Kapusta kiszona, nicht von Zakwas wie bei [Żurek](/de/rezepte/zurek) und nicht von Roter Bete wie bei [Barszcz](/de/rezepte/barszcz-czerwony).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kapusniak', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kapusniak/d602b625-35e3-4b65-88c1-1202fd7d9507.webp', 15, 0, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-kiszenie', 'post-kielbasa-arten', 'post-majeranek']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'de', 'Kapuśniak Rezept – Polnische Sauerkrautsuppe mit Wurst', 'kapusniak', 'Sauerkrautsuppe mit 500 g Kraut, 250 g geräucherter Kiełbasa und Kartoffeln. Die Kartoffeln werden vor dem Kraut fast weich.', '[{"text":"400 g Kartoffeln in Würfel von etwa 1,5 cm schneiden, 100 g Karotte klein schneiden, 1 Zwiebel hacken und 250 g verzehrfertige geräucherte Kiełbasa in Scheiben schneiden. Das Sauerkraut probieren. Nur sehr salziges oder sehr saures Kraut kurz abspülen.","tip":"Zum Kraut mehr im [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Die Wurst bei mittlerer Hitze anbraten, bis sie Farbe und etwas Fett gibt. Bei magerer Wurst 1 EL Rapsöl zugeben. Die Zwiebel etwa 3 Minuten glasig dünsten.","tip":"Welche geräucherte Wurst passt, steht bei [Kiełbasa-Arten](/de/blog/kielbasa-arten)."},{"text":"1,5 l Brühe, die Karotte, 2 Lorbeerblätter und 4 Pimentkörner angießen. Aufkochen und etwa 5 Minuten sanft köcheln."},{"text":"Die Kartoffeln dazugeben und etwa 10–15 Minuten kochen, bis sie beinahe weich sind."},{"text":"500 g Sauerkraut unterrühren und weitere 15–25 Minuten köcheln, bis es die gewünschte Weichheit hat. Bei Bedarf heiße Brühe nachgießen."},{"text":"1 TL Majoran jetzt zerreiben, 1/4 TL Pfeffer zugeben und etwa 5 Minuten ziehen lassen. Erst dann probieren und nur bei Bedarf salzen.","tip":"Zur Menge mehr bei [Majoran](/de/blog/majeranek)."},{"text":"Lorbeer und Piment möglichst entfernen und die Suppe heiß servieren. Reste abkühlen, kalt stellen und innerhalb von zwei bis drei Tagen gründlich erhitzen.","tip":"Eine Suppe, kein Schmorgericht: [Bigos](/de/rezepte/bigos)."}]'::jsonb, '## Was ist Kapuśniak?
 
-## Einkaufen und kochen
+Kapuśniak ist eine polnische Sauerkrautsuppe. Sie verbindet fermentierten Weißkohl mit Kartoffeln, Gemüse, Brühe und oft einer geräucherten Wurst. In dieser Fassung sind das geräucherte Kiełbasa, Karotte, Kartoffeln und Majoran. Die Suppe hat viel Brühe und wird heiß gegessen, am besten mit Brot.
 
-Gute Kapusta kiszona und geräucherte Wurst findest du im [Polenladen](/de/blog/polenladen-einkaufen), Qualität und passende Wurstsorte erklärt [Kiełbasa-Arten](/de/blog/kielbasa-arten). Majoran sollte frisch genug riechen, dazu mehr im Lexikon zu [Majeranek](/de/blog/majeranek). Wer selbst säuert, findet Details im [Kiszenie-Guide](/de/blog/kiszenie-guide). Kartoffeln und Zwiebel bekommst du im normalen Supermarkt, wichtig ist eine Brühe mit Körper und nicht nur Wasser mit Würfel.
+Anders als [Bigos](/de/rezepte/bigos) ist Kapuśniak eine Suppe, kein Schmorgericht. Welche geräucherte Wurst passt, steht bei [Kiełbasa-Arten](/de/blog/kielbasa-arten).
 
-Die Rauchware zuerst anbraten, damit sie Tiefe entwickelt, danach Brühe und Kartoffeln dazugeben. Das Kraut nicht zu lange nachkochen, wenn es bereits sehr weich ist, sonst zerfällt es komplett. Kraut vorher ausdrücken, damit die Suppe nicht wässrig-salzig kippt, und die Lake nur vorsichtig nachjustieren. Majoran erst gegen Ende dazugeben. Die Suppe sanft köcheln lassen, denn die Bigos-Logik mit stundenlangem Einkochen gehört hier nicht hin.
+## Zutaten und Zeiten
 
-Kapuśniak ist freezer-freundlich, weil im Topf keine Milchprodukte stecken, also portionieren, beschriften, auftauen und frisch abschmecken. In Deutschland ist es oft das Gericht, das Nachbarn ohne weitere Erklärung einfach als Sauerkrautsuppe verstehen, ohne dass man den Unterschied zu Bigos ausführen muss. So wird aus dem Vorrat im Kiszenie-Glas ganz nebenbei ein Essen für die ganze Woche.
+Für etwa 4–5 Portionen aus diesem Topf. Der Rechner plant mit 4.
 
-## Am Tisch
+- 500 g Sauerkraut aus milchsauer vergorenem Weißkohl
+- 250 g geräucherte polnische Kiełbasa, nach Herstellerangabe verzehrfertig
+- 400 g Kartoffeln
+- 100 g Karotte, etwa eine mittelgroße
+- 1 mittelgroße Zwiebel
+- 1,5 l Fleisch- oder Gemüsebrühe
+- 1 EL Rapsöl, falls die Wurst wenig Fett abgibt
+- 2 Lorbeerblätter
+- 4 Pimentkörner
+- 1 TL getrockneter Majoran
+- 1/4 TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack
 
-Als Hauptsuppe mit kräftigem Brot, optional mit Schmand. Nach Kapuśniak passt eher ein leichter Nachtisch oder gar nichts Schweres mehr. Für Gurkensäure greift man zu [Ogórkowa](/de/rezepte/ogorkowa), für den Zakwas-Festtag zu [Żurek](/de/rezepte/zurek), und wer lieber schmoren statt löffeln möchte, kocht Bigos.
+Vorbereiten etwa 15–20 Minuten. Anbraten etwa 5–7 Minuten. Köcheln etwa 35–45 Minuten, je nach Kartoffelsorte, Würfelgröße und Kraut. Die Suppe ist fertig, wenn die Kartoffeln weich sind und das Kraut die gewünschte Weichheit hat, nicht nach einer festen Minute.
 
-Zu nasses, nicht ausgedrücktes Kraut und danach zu starkes Überwürzen sind ein häufiges Muster. Kapuśniak wie Bigos stundenlang einzukochen, bis eine Art Paste entsteht, passt nicht zum Charakter der Suppe. Zu wenig Raucharoma zu Beginn führt oft dazu, dass später zu stark nachgewürzt wird. Zu starkes Kochen macht außerdem die Kartoffeln matschig und die Suppe insgesamt trüb und aggressiv sauer.
+Sauerkraut und geräucherte Wurst findest du oft im [Polenladen](/de/blog/polenladen-einkaufen). Woran man milchsauer vergorene Kapusta erkennt, erklärt der [Kiszenie-Guide](/de/blog/kiszenie-guide).
 
-Mit Räucherrippchen wird die Suppe deftiger, vegetarisch gelingt sie mit geräuchertem Tofu, wenn man den fehlenden Rauchgeschmack ehrlich benennt, oder mit mehr Kartoffel als sättigender Winterteller. Die Bergversion Kwaśnica verzichtet komplett auf Wurzelgemüse, während Szarpak und Parzybroda in Pommern zwischen kiszonem und frischem Kohl unterscheiden. Übersicht und Einordnung liefert [Polnische Suppen](/de/blog/polnische-suppen), den Kraut-Kontext der [Kiszenie-Guide](/de/blog/kiszenie-guide) und die Wurstwahl [Kiełbasa-Arten](/de/blog/kielbasa-arten). Mit Bigos-Varianten sollte man das Gericht trotzdem nicht verwechseln.', 'Kapuśniak Rezept | Sauerkrautsuppe | Alemniam', 'Kapuśniak kochen, polnische Sauerkrautsuppe mit Wurst und Kartoffeln. Bilingual, klar getrennt von Bigos.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'pl', 'Kapuśniak', 'kapusniak', 'Zupa z kapusty kiszonej z ziemniakami i wędzoną kiełbasą, klasyczna zupa na łyżkę, zdecydowanie nie bigos.', '[{"text":"Podsmaż wędzonkę lub kiełbasę, zeszklij cebulę i zalej wywarem.","tip":"Przy wyborze kiełbasy pomogą [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy), bo wędzona niesie smak zupy lepiej niż łagodna biała kiełbasa."},{"text":"Dodaj ziemniaki i marchew, kapustę odciśnij, pokrój i również wrzuć do garnka.","tip":"Jakość kapusty decyduje o smaku całej zupy, więcej w [kiszeniu w domu](/pl/blog/kiszenie-w-domu)."},{"text":"Gotuj łagodnie 40 do 50 minut z liściem laurowym, zielem angielskim i majerankiem, a potem dopraw.","tip":"Majeranek dodawaj oszczędnie i możliwie świeży, więcej opisuje leksykon [majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Podawaj gorący z chlebem, opcjonalnie z łyżką śmietany.","tip":"To zupa na łyżkę, nie danie duszone jak [bigos](/pl/rezepte/bigos). Siostrzana zupa to [ogórkowa](/pl/rezepte/ogorkowa)."}]'::jsonb, 'Kapuśniak, kwaśno-wędzony, sycący, zimowy. Kapuśniak jest udokumentowany w kilku regionalnych odmianach co najmniej od XV lub XVI wieku, z czasów gdy kapusta trafiła do Polski za sprawą dworu Władysława Jagiełły z Italii, ale upowszechniła się w całym kraju dopiero za czasów Wazów. Kiszona kapusta w drewnianych beczkach była wtedy, obok śledzi w occie, podstawą przechowywania żywności, bo fermentacja mlekowa zachowywała witaminę C przez wiele miesięcy, gdy świeże warzywa dawno się skończyły. Z tej konieczności powstało danie zarazem codzienne i świąteczne: skromny wywar na co dzień, mocne żeberka i dużo boczku na wesela i chrzciny. Ciekawa jest też językowa uboczna historia, bo kapuśniaczek do dziś oznacza w polszczyźnie drobny jesienny deszcz, który padał właśnie w porze zbioru kapusty. Regionalnie zupa nosi własne nazwy: w górach Podhala to kwaśnica bez warzyw korzeniowych, na Pomorzu rozróżnia się szarpak z kapusty kiszonej od parzybrody z kapusty świeżej. Świadomie oddzielona zostaje od [bigosu](/pl/rezepte/bigos), który jako danie duszone obywa się bez charakteru zupy. Kwas pochodzi tu z kapusty kiszonej, nie z zakwasu jak w [żurku](/pl/rezepte/zurek) i nie z buraków jak w [barszczu](/pl/rezepte/barszcz-czerwony).
+## Kapuśniak kochen
 
-## Zakupy i gotowanie
+Kartoffeln schälen und in Würfel von etwa 1,5 cm schneiden. Die Karotte schälen und klein schneiden. Die Zwiebel fein hacken. Die Wurst in Scheiben oder Halbmonde schneiden.
 
-Dobrą kapustę kiszoną i wędzoną kiełbasę kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), jakość i rodzaj opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Majeranek powinien pachnieć świeżo, więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon). Kto kisi sam, znajdzie szczegóły w [kiszeniu w domu](/pl/blog/kiszenie-w-domu). Ziemniaki i cebulę kupisz w zwykłym supermarkecie, ważny jest wywar z ciałem, a nie sama woda z kostką.
+Das Kraut probieren. Lange Fäden bei Bedarf kürzen. Sehr salziges oder sehr saures Kraut kannst du kurz abspülen und abtropfen. Angenehm säuerliches Kraut bleibt ungewaschen. Abspülen nimmt auch Aroma mit.
 
-Najpierw podsmaż wędzonkę, żeby dała głębię smaku, potem dodaj wywar i ziemniaki. Kapusty nie gotuj zbyt długo, jeśli jest już bardzo miękka, bo się rozpadnie. Kapustę wcześniej odciśnij, żeby zupa nie zrobiła się wodnisto-słona, a zalewę koryguj ostrożnie. Majeranek dodaj dopiero pod koniec. Gotuj łagodnie, bo logika bigosu z wielogodzinnym gęstnieniem tutaj nie pasuje.
+Die Wurst bei mittlerer Hitze anbraten, bis sie etwas Farbe und Fett gibt. Bei magerer Wurst 1 EL Rapsöl zugeben. Die Zwiebel etwa drei Minuten glasig dünsten.
 
-Kapuśniak lubi zamrażarkę, bo w garnku nie ma nabiału, więc wystarczy porcjować, opisywać, rozmrażać i doprawiać świeżo. W Niemczech to często danie, które sąsiedzi rozumieją po prostu jako zupę z kapusty, bez tłumaczenia różnicy wobec bigosu. Tak zapas z kiszenia zamienia się bez wysiłku w obiad na cały tydzień.
+Brühe, Karotte, Lorbeer und Piment angießen. Aufkochen und etwa fünf Minuten sanft köcheln.
 
-## Przy stole
+Die Kartoffeln dazugeben und etwa 10–15 Minuten kochen, bis sie beinahe weich sind. Die Säure des Krauts kann das Weichwerden danach verlangsamen. Deshalb kommen die Kartoffeln zuerst in die Brühe. Das ist eine planbare Reihenfolge, keine Behauptung, dass Kartoffeln in Säure nie gar werden.
 
-Jako zupa główna z mocnym chlebem, opcjonalnie ze śmietaną. Po kapuśniaku pasuje raczej lekki deser albo nic ciężkiego. Kwas ogórkowy daje [ogórkowa](/pl/rezepte/ogorkowa), świąteczny zakwas [żurek](/pl/rezepte/zurek), a kto chce dusić zamiast jeść łyżką, gotuje bigos.
+Dann das Kraut unterrühren und weitere 15–25 Minuten bei niedriger bis mittlerer Hitze köcheln, bis es die gewünschte Weichheit hat. Wird die Suppe zu dick, heißes Wasser oder Brühe nachgießen.
 
-Za mokra, nieodciśnięta kapusta i późniejsza przesada z przyprawami to częsty błąd. Gotowanie kapuśniaku jak bigosu, aż zamieni się w pastę, nie pasuje do charakteru tej zupy. Za mało dymu na początku często prowadzi do przesadnego doprawiania później. Zbyt gwałtowne gotowanie rozgotowuje ziemniaki i robi zupę mętną oraz nieprzyjemnie ostro kwaśną.
+Den Majoran zwischen den Fingern zerreiben und erst jetzt zugeben. Mehr zur Menge steht bei [Majoran](/de/blog/majeranek). Pfeffer dazu und etwa fünf Minuten ziehen lassen. Dann probieren und nur bei Bedarf salzen. Kraut, Wurst und fertige Brühe sind oft schon salzig. Für mehr Säure kannst du etwas einwandfreien, zurückbehaltenen Sauerkrautsaft zugeben.
 
-Z żeberkami wędzonymi zupa robi się bardziej sycąca, wegetariańsko można ją zrobić z wędzonym tofu, jeśli uczciwie zaznaczy się brak prawdziwego dymu, albo z większą ilością ziemniaka jako zimowy talerz. Górska kwaśnica całkiem rezygnuje z warzyw korzeniowych, a pomorski szarpak i parzybroda różnią się kapustą kiszoną i świeżą. Przegląd i uporządkowanie daje [polskie zupy](/pl/blog/polskie-zupy), kontekst kapusty [kiszenie w domu](/pl/blog/kiszenie-w-domu), a wybór kiełbasy [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy). Mimo to nie warto mylić tego dania z wariantami bigosu.', 'Kapuśniak przepis | Zupa z kapusty | Alemniam', 'Kapuśniak, zupa z kapusty kiszonej z kiełbasą i ziemniakami. Dwujęzycznie, jasno odróżniony od bigosu.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Lorbeer und Piment möglichst herausnehmen. Heiß servieren, nach Wunsch mit Petersilie und Brot.
+
+## Kraut, Wurst und Abwandlungen
+
+Polnische kapusta kiszona ist milchsauer vergorener Weißkohl. Der Geschmack schwankt von mild bis sehr sauer. Deshalb vor dem Kochen probieren. Kraut in Essiglake schmeckt anders als eine klassische Fermentation.
+
+Diese Fassung ist für bereits verzehrfertige geräucherte Wurst geschrieben. Rohe Wurst muss nach ihrer eigenen Anleitung vollständig durchgegart werden. Geräucherter Speck ist in vielen Häusern üblich, hier aber nicht die Hauptzutat.
+
+Eine Version mit Schweinerippchen beginnt mit einer eigenen Fleischbrühe und dauert länger. Sie hat hier keine eigene Seite. Fleischfrei geht es mit Gemüsebrühe und zum Beispiel angebratenem Räuchertofu. Der Rauchgeschmack ist dann ein anderer. Die Säure kommt weiter vom Kraut. Kapuśniak aus frischem Kohl ist eine andere Zubereitung.
+
+Kwaśnica ist eine verwandte, besonders mit Podhale verbundene, kräftig saure Suppe, oft mit Rippchen. Sie ist nicht automatisch dasselbe Rezept.
+
+## Aufbewahren
+
+Reste zügig abkühlen, abgedeckt in den Kühlschrank und innerhalb von zwei bis drei Tagen essen. Vor dem Servieren gründlich durcherhitzen. Beim Aufwärmen etwas Brühe zugeben, wenn die Suppe dick geworden ist. Einfrieren geht portionsweise. Nach dem Auftauen sind die Kartoffeln oft weicher.
+
+## Häufige Fragen
+
+### Kann ich Kapuśniak ohne Wurst kochen?
+
+Ja. Nimm Gemüsebrühe und ersetze die Wurst zum Beispiel durch Räuchertofu oder mehr Gemüse.
+
+### Muss das Kraut vorher extra kochen?
+
+Nein. Es kommt in diesen Topf, wenn die Kartoffeln schon beinahe weich sind.
+
+### Kann man die Suppe am Vortag machen?
+
+Ja. Abkühlen, kalt stellen und am nächsten Tag gründlich erhitzen.
+
+### Warum ist die Suppe zu sauer?
+
+Oft liegt es am Kraut. Nächstes Mal ein milderes Produkt nehmen oder sehr saures Kraut kurz abspülen.
+
+### Kann man Kapuśniak einfrieren?
+
+Ja, portionsweise und abgekühlt. Die Kartoffeln werden nach dem Auftauen oft weicher.
+
+### Ist Kapuśniak dasselbe wie Bigos?
+
+Nein. Kapuśniak ist eine Suppe. Bigos ist ein Kohl-Schmorgericht mit deutlich weniger freier Flüssigkeit.
+', 'Kapuśniak Rezept – Polnische Sauerkrautsuppe', 'Kapuśniak Rezept: Polnische Sauerkrautsuppe mit Kartoffeln, geräucherter Wurst und Majoran. Einfach erklärt mit Garzeiten und Tipps zur Säure.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kapusniak', 'pl', 'Kapuśniak z kiszonej kapusty – tradycyjny przepis z kiełbasą', 'kapusniak', 'Zupa z 500 g kapusty kiszonej, 250 g wędzonej kiełbasy i ziemniaków. Ziemniaki podgotuj, zanim dodasz kapustę.', '[{"text":"400 g ziemniaków pokrój w kostkę około 1,5 cm, 100 g marchewki drobno, 1 cebulę posiekaj, a 250 g wędzonej kiełbasy gotowej do spożycia pokrój w plasterki. Kapustę spróbuj. Płucz tylko bardzo słoną albo bardzo kwaśną.","tip":"O kiszeniu więcej we wpisie [kiszenie w domu](/pl/blog/kiszenie-w-domu)."},{"text":"Kiełbasę podsmaż na średnim ogniu, aż puści trochę tłuszczu. Przy chudej kiełbasie dodaj 1 łyżkę oleju. Cebulę duś około 3 minut.","tip":"Wybór kiełbasy opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy)."},{"text":"Wlej 1,5 l bulionu, dodaj marchewkę, 2 liście laurowe i 4 ziarna ziela angielskiego. Zagotuj i gotuj łagodnie około 5 minut."},{"text":"Dodaj ziemniaki i gotuj około 10–15 minut, aż będą prawie miękkie."},{"text":"Dodaj 500 g kapusty kiszonej i gotuj kolejne 15–25 minut, aż zmięknie. W razie potrzeby dolej gorącego bulionu."},{"text":"1 łyżeczkę majeranku rozetrzyj dopiero teraz, dodaj 1/4 łyżeczki pieprzu i pogotuj około 5 minut. Sól dołóż tylko po spróbowaniu.","tip":"O ilości więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Liście i ziarna wyjmij i podawaj na gorąco. Resztę ostudź, trzymaj w lodówce i zjedz w ciągu dwóch do trzech dni po dokładnym podgrzaniu.","tip":"To zupa, nie danie duszone: [bigos](/pl/rezepte/bigos)."}]'::jsonb, '## Kapuśniak z kiszonej kapusty
+
+Kapuśniak to zupa z kiszonej kapusty, wywaru, warzyw i często wędzonej kiełbasy. W tej wersji są ziemniaki, marchewka i wędzona kiełbasa. Majeranek, liść laurowy i ziele angielskie dają domowy aromat. Dobrze smakuje z chlebem.
+
+To zupa, nie duszone danie. [Bigos](/pl/rezepte/bigos) ma mniej wolnego płynu. Jaką kiełbasę wybrać, opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy).
+
+## Składniki i czas
+
+Na około 4–5 porcji z tego garnka. Kalkulator liczy 4.
+
+- 500 g kapusty kiszonej
+- 250 g wędzonej kiełbasy, gotowej do spożycia według producenta
+- 400 g ziemniaków
+- 100 g marchewki, około jednej średniej
+- 1 średnia cebula
+- 1,5 l bulionu mięsnego lub warzywnego
+- 1 łyżka oleju rzepakowego, jeśli kiełbasa jest chuda
+- 2 liście laurowe
+- 4 ziarna ziela angielskiego
+- 1 łyżeczka suszonego majeranku
+- 1/4 łyżeczki mielonego czarnego pieprzu
+- sól do smaku
+
+Przygotowanie około 15–20 minut. Obsmażanie około 5–7 minut. Gotowanie około 35–45 minut, zależnie od ziemniaków, kostki i kapusty. Zupa jest gotowa, gdy ziemniaki są miękkie, a kapusta ma pożądaną miękkość.
+
+Kapustę i kiełbasę kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Czym jest kiszenie, opisuje [kiszenie w domu](/pl/blog/kiszenie-w-domu).
+
+## Jak zrobić kapuśniak?
+
+Ziemniaki obierz i pokrój w kostkę około 1,5 cm. Marchewkę obierz i pokrój drobno. Cebulę posiekaj. Kiełbasę pokrój w plasterki.
+
+Kapustę spróbuj. Długie nitki w razie potrzeby posiekaj. Bardzo słoną albo bardzo kwaśną możesz krótko przepłukać. Przyjemnie kwaśnej nie płucz. Wraz z wodą schodzi też aromat.
+
+Kiełbasę podsmaż na średnim ogniu, aż puści trochę tłuszczu i lekko się zrumieni. Przy chudej kiełbasie dodaj łyżkę oleju. Cebulę duś około trzech minut.
+
+Wlej bulion, dodaj marchewkę, liście laurowe i ziele angielskie. Zagotuj i gotuj łagodnie około pięciu minut.
+
+Dodaj ziemniaki i gotuj około 10–15 minut, aż będą prawie miękkie. Kwas kapusty może potem spowalniać ich mięknięcie. Dlatego ziemniaki idą najpierw do wywaru. To wygodniejsza kolejność, a nie twierdzenie, że w kwasie nigdy nie zmiękną.
+
+Potem dodaj kapustę i gotuj kolejne 15–25 minut na małym albo średnim ogniu, aż zmięknie tak, jak lubisz. Gdy zupa gęstnieje, dolej gorącej wody albo bulionu.
+
+Majeranek rozetrzyj w palcach i dodaj dopiero teraz. O ilości więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon). Dodaj pieprz i pogotuj około pięciu minut. Spróbuj i sól dołóż tylko w razie potrzeby. Kapusta, kiełbasa i bulion często są już słone. Mocniejszy kwas dasz odrobiną dobrego, odłożonego soku z kapusty.
+
+Liście i ziarna wyjmij. Podawaj na gorąco, według uznania z natką i chlebem.
+
+## Kapusta, kiełbasa i odmiany
+
+Do tego przepisu pasuje kapusta kiszona, nie kapusta w zalewie octowej. Ocet daje inny smak. Produkty różnią się kwasem i solą, więc spróbuj kapusty przed gotowaniem.
+
+Ta wersja jest dla wędzonej kiełbasy już gotowej do spożycia. Surową kiełbasę trzeba ugotować według jej własnej instrukcji. Wędzony boczek jest w wielu domach zwykły, tutaj nie jest głównym składnikiem.
+
+Wersja na żeberkach zaczyna się od własnego wywaru i trwa dłużej. Nie ma tu osobnej strony. Bez mięsa użyj bulionu warzywnego i na przykład podsmażonego wędzonego tofu. Dym smakuje wtedy inaczej. Kwas nadal daje kapusta. Kapuśniak ze świeżej kapusty to inne gotowanie.
+
+Kwaśnica, kojarzona szczególnie z Podhalem, jest pokrewną, mocno kwaśną zupą, często z żeberkami. To nie jest automatycznie ten sam przepis.
+
+## Przechowywanie
+
+Resztę szybko ostudź, trzymaj pod przykryciem w lodówce i zjedz w ciągu dwóch do trzech dni. Przed podaniem dokładnie podgrzej. Gdy zupa zgęstnieje, dolej bulionu. Można ją mrozić porcjami. Po rozmrożeniu ziemniaki bywają miększe.
+
+## Najczęstsze pytania
+
+### Ile gotować kapuśniak?
+
+Sam etap gotowania trwa około 35–45 minut. Liczy się miękkość kapusty i wielkość ziemniaków.
+
+### Czy można bez kiełbasy?
+
+Tak. Użyj bulionu warzywnego i wersji bez mięsa.
+
+### Czy kapustę trzeba ugotować osobno?
+
+Nie. W tym garnku wchodzi wtedy, gdy ziemniaki są już prawie miękkie.
+
+### Czy można ugotować dzień wcześniej?
+
+Tak. Po ostudzeniu trzymaj zupę w lodówce i dokładnie ją podgrzej.
+
+### Dlaczego ziemniaki są twarde?
+
+Jedną z przyczyn może być bardzo kwaśna kapusta dodana za wcześnie. Pomaga wcześniejsze podgotowanie ziemniaków.
+
+### Czy kapuśniak i bigos to to samo?
+
+Nie. Kapuśniak jest zupą. Bigos jest duszonym daniem z kapusty i ma wyraźnie mniej wolnego płynu.
+', 'Kapuśniak – przepis z kiszonej kapusty', 'Kapuśniak z kiszonej kapusty, ziemniaków i wędzonej kiełbasy. Sprawdź proporcje, kolejność gotowania i porady, jak doprawić zupę.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kapusniak';
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 0, 1.5, 'l', 'l', 'Fleisch- oder Gemüsebrühe', 'Bulion mięsny lub warzywny', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 1, 500, 'g', 'g', 'Sauerkraut (Kapusta kiszona)', 'Kapusta kiszona', 'polish', 'Aus dem Polenladen, nicht zu süß-industriell', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 2, 250, 'g', 'g', 'Geräucherte Kiełbasa oder Räucherspeck', 'Kiełbasa wędzona lub wędzonka', 'polish', 'Aus dem Polenladen, siehe auch Kiełbasa-Arten', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 1, 500, 'g', 'g', 'Sauerkraut, milchsauer vergorener Weißkohl', 'Kapusta kiszona', 'polish', 'Probieren. Nur abspülen, wenn es sehr salzig oder sehr sauer ist.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 2, 250, 'g', 'g', 'Geräucherte Kiełbasa, verzehrfertig', 'Wędzona kiełbasa, gotowa do spożycia', 'polish', 'Nach Herstellerangabe verzehrfertig. Rohe Wurst braucht eine eigene Garung.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 3, 400, 'g', 'g', 'Kartoffeln', 'Ziemniaki', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 4, 1, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 5, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 6, 1, 'TL', 'łyżeczka', 'Majoran', 'Majeranek', 'spices', 'Aus dem Polenladen, getrocknet und aromatisch', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 4, 100, 'g', 'g', 'Karotte', 'Marchew', 'produce', 'Etwa eine mittelgroße Karotte.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 5, 1, 'Stück', 'szt.', 'Mittelgroße Zwiebel', 'Średnia cebula', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 6, 1, 'EL', 'łyżka', 'Rapsöl, falls nötig', 'Olej rzepakowy, w razie potrzeby', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 7, 2, 'Stück', 'szt.', 'Lorbeerblätter', 'Liście laurowe', 'spices', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 8, 4, 'Stück', 'szt.', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 9, 1, 'Prise', 'szczypta', 'Pfeffer, Salz', 'Pieprz, sól', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 9, 1, 'TL', 'łyżeczka', 'Getrockneter Majoran', 'Suszony majeranek', 'spices', 'Erst am Ende zerreiben.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 10, 0.25, 'TL', 'łyżeczki', 'Gemahlener schwarzer Pfeffer', 'Mielony czarny pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kapusniak', 11, 1, 'nach Geschmack', 'do smaku', 'Salz', 'Sól', 'spices', 'Erst am Ende. Kraut, Wurst und Brühe sind oft schon salzig.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kapusniak';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kapusniak', 'technique-bulion'), ('recipe-kapusniak', 'technique-kiszenie'), ('recipe-kapusniak', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-paczki
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-paczki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp', 120, 30, 16, null, null, '{}'::jsonb, '', array['post-paczek-technik', 'post-tlusty-czwartek', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'de', 'Pączki', 'paczki', 'Weiche Hefe-Pączki mit Füllung, der süße Klassiker für Tłusty Czwartek, bilingual erklärt für DE-Küchen.', '[{"text":"Hefe in lauwarmer Milch mit etwas Zucker auflösen und 10 Minuten gehen lassen, bis sie schäumt.","tip":"Die Milch sollte nur lauwarm sein, denn zu heiße Milch tötet die Hefe ab. Weitere Handgriffe zeigt die [Pączki-Technik](/de/blog/paczek-technik)."},{"text":"Mit Mehl, restlichem Zucker, Eiern, Butter und einer Prise Salz zu glattem, elastischem Teig kneten. Abgedeckt gehen lassen, bis er sich verdoppelt hat, etwa 60 bis 90 Minuten."},{"text":"Teig portionieren, flach drücken, je einen Teelöffel abgetropfte Füllung aus Rosenmarmelade oder Pflaumenmus einlegen, gut verschließen und zu Kugeln formen. Danach 20 bis 30 Minuten ein zweites Mal gehen lassen.","tip":"Die Füllung sollte nicht wässrig sein, sonst läuft sie beim Frittieren aus. Den Anlass dahinter erklärt der Beitrag zu [Tłusty Czwartek](/de/blog/tlusty-czwartek)."},{"text":"Fett auf 170 bis 180 Grad erhitzen und die Pączki portionsweise goldbraun frittieren, dabei wenden und danach auf Küchenpapier abtropfen lassen.","tip":"Teste zuerst eine kleine Charge, bevor du den ganzen Teig frittierst. Ein verwandtes, knuspriges Gebäck ohne Füllung sind [Faworki](/de/rezepte/faworki)."},{"text":"Noch warm mit Puderzucker bestäuben oder leicht glasieren und zum Kaffee servieren."}]'::jsonb, 'Pączki, weich, gefüllt, puderzuckerweiß am Fettdonnerstag. Pączki sind in Polen seit dem Mittelalter bekannt, ursprünglich aber als herzhafte Variante: frittierter Brotteig mit einem Stück Speck oder Wurst darin, den man Pampuchy oder Kreple nannte, und der umso besser galt, je fetter er war. Der Dichter Mikołaj Rej hielt schon 1567 fest, dass die einfacheren Stände Kreple backten und die reicheren Torten. Der Name Pączek stammt vom altslawischen pąk für Knospe, eine runde, pralle Form, die kurz davor ist aufzuplatzen, genau wie der Teigling in heißem Fett. Süß wurden die Krapfen erst im 16. und 17. Jahrhundert durch orientalische und französische Einflüsse, und unter der Herrschaft von August III. verfeinerten aus Frankreich mitgebrachte Köche den Teig so, dass er leichter, schwammiger und widerstandsfähiger wurde, wie der Chronist Jędrzej Kitowicz notierte. Weil Zucker und tierisches Fett lange teuer waren, galten Pączki über Jahrhunderte als kleiner Luxus, den man sich nur zu besonderen Anlässen leistete, allen voran am Tłusty Czwartek, dem letzten Donnerstag vor der Fastenzeit, an dem Fett, Zucker und Eier vor dem Verzicht aufgebraucht werden sollten. Traditionell werden sie mit Rosenblütenmarmelade oder Pflaumenmus gefüllt, während Berliner-Klischee und Chrust eine eigene Form und Technik behalten. Den Menü-Rahmen dieses Tages setzt [Tłusty Czwartek](/de/blog/tlusty-czwartek), Handgriffe für den Teig stehen im [Pączki-Technik-Guide](/de/blog/paczek-technik), und [Faworki](/de/rezepte/faworki) bleiben das verwandte, aber ungefüllte Fettgebäck desselben Tages.
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-paczki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp', 40, 0, 12, null, null, '{}'::jsonb, '', array['post-paczek-technik', 'post-tlusty-czwartek', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'de', 'Pączki Rezept – Polnische Krapfen mit Marmeladenfüllung', 'paczki', 'Hefekrapfen für etwa 12–14 Stück. Zweimal gehen lassen, bei etwa 175 °C frittieren und erst danach füllen.', '[{"text":"25 g frische Hefe in 200 ml lauwarme Milch bröckeln. 1 TL vom abgewogenen Zucker und etwa 1 EL vom abgewogenen Mehl unterrühren. Etwa 10 Minuten stehen lassen, bis sich Bläschen bilden. Die Milch darf nicht heiß sein.","tip":"Mehr zu Teig und Fehlern steht in der [Pączki-Technik](/de/blog/paczek-technik)."},{"text":"Das übrige Mehl, den restlichen Zucker, 2 Eier, 1/2 TL Salz und die Hefemischung verkneten. 60 g weiche Butter portionsweise einarbeiten, bis der Teig glatt, elastisch und noch leicht weich ist. Nicht vorschnell viel Mehl zugeben."},{"text":"Den Teig zur Kugel formen, in eine leicht gefettete Schüssel legen, abdecken und etwa 60–90 Minuten gehen lassen, bis er ungefähr doppelt so groß ist."},{"text":"In etwa 12–14 gleich große Kugeln teilen, mit Abstand ablegen, abdecken und weitere 20–30 Minuten gehen lassen.","tip":"Zum Anlass mehr im Beitrag [Tłusty Czwartek](/de/blog/tlusty-czwartek)."},{"text":"Etwa 1 Liter Öl in einem stabilen Topf auf etwa 175 °C erhitzen. Der Topf darf nicht voll sein, über dem Fett muss Platz bleiben. Kein Wasser ins heiße Fett geben. Kinder und Tiere fernhalten. Bei einem Brand die Hitze ausschalten und, wenn das gefahrlos geht, abdecken. Nicht mit Wasser löschen."},{"text":"Wenige Kugeln frei schwimmend frittieren, als Start etwa 2–3 Minuten je Seite, goldbraun und nicht dunkel. Den ersten aufschneiden: Die Mitte muss durchgebacken sein. Wird die Außenseite zu schnell dunkel, die Temperatur senken."},{"text":"Herausnehmen, abtropfen lassen und vor dem Füllen abkühlen lassen."},{"text":"200 g dicke Rosenkonfitüre oder Pflaumenmus glatt rühren und seitlich in die abgekühlten Pączki spritzen. Die Menge gleichmäßig verteilen.","tip":"Die Füllung findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Mit 50 g Puderzucker bestäuben. Am besten am selben Tag essen.","tip":"Ohne diese Füllung, aber am selben Tag, gibt es [Faworki](/de/rezepte/faworki)."}]'::jsonb, '## Was sind Pączki?
 
-## Einkaufen und kochen
+Pączki sind traditionelle polnische Krapfen aus weichem Hefeteig. Sie werden in heißem Fett goldbraun ausgebacken und danach gefüllt. Besonders verbreitet sind sie am Tłusty Czwartek, dem polnischen Fettdonnerstag. Den Rahmen dieses Tages beschreibt [Tłusty Czwartek](/de/blog/tlusty-czwartek).
 
-Für Teig und Füllung brauchst du Mehl vom Typ 405 oder 550, Hefe, Milch, Butter, Eier und Zucker sowie Rosenmarmelade oder Pflaumenmus, Frittierfett und Puderzucker. Charaktervolle Füllung findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), und wenn etwas fehlt, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter. Die Handgriffe solltest du dir am besten schon vor dem Einkauf im Guide zur [Pączki-Technik](/de/blog/paczek-technik) ansehen.
+Typisch sind eine lockere Krume, eine goldene Oberfläche und eine süße Füllung. Je nach Familienrezept kommt Puderzucker oder ein Zuckerguss darüber.
 
-Die Hefe lauwarm aktivieren, den Teig elastisch kneten und gehen lassen, dann die abgetropfte Füllung einlegen und die Ränder fest verschließen, damit beim Frittieren nichts ausläuft. Nach dem zweiten Gehen bei 170 bis 180 Grad schwimmend frittieren und noch warm zuckern. Details und typische Fehler erklärt die [Pączki-Technik](/de/blog/paczek-technik), eine knusprige Alternative für denselben Tag liefert die [Faworki-Technik](/de/blog/faworki-technik).
+Dieses Rezept nutzt einen einfachen Hefeteig mit Milch, Eiern und Butter. Die Füllung kommt erst nach dem Frittieren hinein. So kann keine Marmelade ins heiße Fett austreten. Ausführlicher zu Teig und Fehlern ist die [Pączki-Technik](/de/blog/paczek-technik).
 
-In Deutschland rettet ein früher Teigstart oft den ganzen Donnerstagmorgen, denn der Teig braucht Zeit zum Gehen. Gute Pączki aus der Bäckerei sind dabei kein Scheitern, Selbermachen bleibt einfach ein eigenes Lernprojekt für alle, die Lust darauf haben. Typische Füllungen findest du im [Polenladen](/de/blog/polenladen-einkaufen), den kulturellen Rahmen ohne den Zwang, jedes Jahr selbst zu backen, liefert der Beitrag zu [Tłusty Czwartek](/de/blog/tlusty-czwartek).
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 12–14 Stück aus diesem Teig:
 
-Am besten noch warm mit Puderzucker oder einer leichten Glasur, dazu Kaffee oder Tee. Am [Tłusty Czwartek](/de/blog/tlusty-czwartek) stehen sie oft neben [Faworki](/de/rezepte/faworki) auf dem Tisch, wobei eine Charge selbst gemacht und eine gekauft völlig legitim ist. Wer Hefeteig lieber in der Pfanne statt im Fettbad mag, findet das bei [Racuchy](/de/rezepte/racuchy-jablka).
+- 500 g Weizenmehl, Type 550 oder 405
+- 200 ml lauwarme Milch
+- 25 g frische Hefe
+- 60 g Zucker
+- 2 Eier, Größe M
+- 60 g weiche Butter
+- 1/2 TL Salz
+- etwa 1 Liter raffiniertes Rapsöl oder geeignetes Frittierfett, abhängig von Topf und Füllhöhe
+- 200 g dicke Rosenkonfitüre oder Pflaumenmus
+- 50 g Puderzucker
 
-Zu kaltes Fett, eine zu nasse Füllung, zu viel Mehl, abgetötete Hefe und zu kurzes Gehen machen Pączki schwer oder rissig. Zu große Stücke braten außerdem ungleichmäßig, deshalb lohnt es sich, sie eher kleiner zu formen und die Öltemperatur konstant zu halten. Die Technik nicht mit der von [Faworki](/de/rezepte/faworki) zu verwechseln, hilft ebenfalls, denn beide Gebäcke verlangen ein unterschiedliches Vorgehen.
+Aktive Arbeit etwa 35–45 Minuten. Erstes Gehen ungefähr 60–90 Minuten, zweites Gehen ungefähr 20–30 Minuten. Frittieren etwa 2–3 Minuten je Seite, also grob 4–6 Minuten pro Charge, plus Zeit für weitere Chargen. Zieltemperatur etwa 175 °C. Die Stückzahl hängt von der Größe ab und ist erst nach einem Probelauf sicher.
 
-Rose, Pflaume oder Vanillepudding sind gängige Füllungen nach Hausbrauch, eine Ofenvariante ist möglich, ergibt aber eine andere Textur als frittiert. Knusprig und ganz ohne Füllung bleiben [Faworki](/de/rezepte/faworki), Hefeteig aus der Pfanne liefern [Racuchy](/de/rezepte/racuchy-jablka), und ein geflochtener Hefezopf ohne Frittieren ist die [Chałka](/de/rezepte/chalka). In Schlesien heißen sie Kreple, in Deutschland würde man am ehesten Pfannkuchen oder Berliner dazu sagen, auch wenn die Technik jeweils leicht abweicht. Der Technik-Guide bleibt in jedem Fall die [Pączki-Technik](/de/blog/paczek-technik).', 'Pączki Rezept | Polnische Hefe-Krapfen | Alemniam', 'Pączki selbst machen: Hefeteig, Füllung, Frittieren, bilingual mit DE-Einkauf und Tłusty-Czwartek-Kontext.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'pl', 'Pączki', 'paczki', 'Miękkie pączki drożdżowe z nadzieniem, słodki klasyk na Tłusty Czwartek, opisany dwujęzycznie dla kuchni w DE.', '[{"text":"Rozpuść drożdże w letnim mleku z odrobiną cukru i odstaw na 10 minut, aż zaczną się pienić.","tip":"Mleko powinno być tylko letnie, bo za gorące zabija drożdże. Kolejne kroki pokazuje [technika pączków](/pl/blog/paczki-technika)."},{"text":"Zagnieć z mąką, resztą cukru, jajkami, masłem i szczyptą soli na gładkie, elastyczne ciasto. Przykryte odstaw, aż podwoi objętość, to zajmuje zwykle 60 do 90 minut."},{"text":"Podziel ciasto, spłaszcz je, włóż po łyżeczce odsączonego nadzienia z róży lub powideł, szczelnie sklej i uformuj kulki. Odstaw na 20 do 30 minut na drugie wyrastanie.","tip":"Nadzienie nie może być wodniste, bo inaczej wypłynie podczas smażenia. Kontekst tego dnia opisuje wpis o [Tłustym Czwartku](/pl/blog/tlusty-czwartek-przepisy)."},{"text":"Rozgrzej tłuszcz do 170 do 180 stopni i smaż pączki partiami na złoty kolor, odwracając je, a potem odsącz na papierze.","tip":"Najpierw usmaż małą partię testową, zanim zajmiesz się resztą ciasta. Pokrewnym chrupiącym ciastem bez nadzienia są [faworki](/pl/rezepte/faworki)."},{"text":"Jeszcze ciepłe posyp cukrem pudrem albo lekko polukruj i podawaj do kawy."}]'::jsonb, 'Pączki, miękkie, nadziewane, w cukrze pudrze na Tłusty Czwartek. Pączki są znane w Polsce od średniowiecza, ale pierwotnie w wersji wytrawnej: smażone ciasto chlebowe z kawałkiem słoniny lub kiełbasy w środku, nazywane pampuchami albo kreplami, tym lepszymi, im były tłustsze. Już w 1567 roku Mikołaj Rej pisał, że mniejsi stanowie pieką kreple, więtsi torty. Nazwa pączek pochodzi od prasłowiańskiego pąk, oznaczającego pąk kwiatowy, czyli okrągłą, nabrzmiałą formę, która za chwilę ma pęknąć, podobnie jak kęs ciasta w gorącym tłuszczu. Słodkie stały się dopiero w XVI i XVII wieku pod wpływem kuchni orientalnej i francuskiej, a za panowania Augusta III sprowadzeni z Francji kucharze udoskonalili ciasto tak, że zrobiło się lżejsze, bardziej puszyste i sprężyste, jak odnotował kronikarz Jędrzej Kitowicz. Ponieważ cukier i tłuszcz zwierzęcy długo były drogie, pączki przez wieki uchodziły za mały luksus zarezerwowany na wyjątkowe okazje, przede wszystkim na Tłusty Czwartek, ostatni czwartek przed Wielkim Postem, gdy należało zużyć tłuszcz, cukier i jajka przed nadchodzącym wyrzeczeniem. Tradycyjnie nadziewa się je konfiturą z płatków róży albo powidłami, podczas gdy klisza Berlinera i chrust mają zupełnie inną formę i technikę. Rama tego dnia to [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy), gesty przy cieście opisuje [przewodnik techniki pączków](/pl/blog/paczki-technika), a [faworki](/pl/rezepte/faworki) zostają pokrewnym, ale bez nadzienia ciastem tego samego dnia.
+Der Portionsrechner rechnet mit 12 Stück als Planungszahl. Öl skaliert dabei mit. Die Füllhöhe im Topf entscheidet trotzdem: Die Teiglinge müssen schwimmen, und über dem Fett muss Platz bleiben.
 
-## Zakupy i gotowanie
+## Pączki selber machen
 
-Na ciasto i nadzienie potrzebujesz mąki typu 405 lub 550, drożdży, mleka, masła, jajek i cukru oraz konfitury różanej lub powideł, tłuszczu do smażenia i cukru pudru. Nadzienie z charakterem często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a gdy czegoś brakuje, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow). Chwyty warto obejrzeć jeszcze przed zakupami w [technice pączków](/pl/blog/technika-paczkow).
+Die frische Hefe in die lauwarme Milch bröckeln. Einen Teelöffel vom abgewogenen Zucker und etwa einen Esslöffel vom abgewogenen Mehl unterrühren. Etwa 10 Minuten stehen lassen, bis sich Bläschen bilden. Die Milch soll lauwarm sein, nicht heiß.
 
-Drożdże aktywować na letnio, ciasto elastycznie wyrobić i wyrastać, potem włożyć odsączone nadzienie i mocno skleić brzegi, żeby nic nie wypłynęło podczas smażenia. Po drugim wyrastaniu smażyć na pływająco w 170 do 180 stopniach i posypać cukrem jeszcze na ciepło. Szczegóły i typowe błędy opisuje [technika pączków](/pl/blog/paczki-technika), a chrupiącą alternatywę na ten sam dzień daje [technika faworków](/pl/blog/faworki-technika).
+Das übrige Mehl, den restlichen Zucker, die Eier, das Salz und die Hefemischung zu einem Teig verkneten. Die weiche Butter portionsweise einarbeiten, bis der Teig glatt, elastisch und noch leicht weich ist. Nicht vorschnell viel Mehl zugeben. Ein etwas weicher Teig wird häufiger locker.
 
-W Niemczech wcześniejszy start ciasta ratuje cały czwartkowy poranek, bo ciasto potrzebuje czasu na wyrośnięcie. Dobre pączki z cukierni wcale nie są porażką, samodzielne pieczenie zostaje po prostu osobnym projektem dla tych, którzy mają na to ochotę. Typowe nadzienia kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a ramy kulturowe bez presji corocznego pieczenia daje wpis o [Tłustym Czwartku](/pl/blog/tlusty-czwartek-przepisy).
+Den Teig zu einer Kugel formen, in eine leicht gefettete Schüssel legen und abdecken. An einem warmen, zugfreien Ort etwa 60–90 Minuten gehen lassen, bis sich das Volumen ungefähr verdoppelt hat.
 
-## Przy stole
+Auf einer leicht bemehlten Fläche in etwa 12–14 möglichst gleich große Portionen teilen. Jede Portion zu einer glatten Kugel formen, mit Abstand ablegen, abdecken und weitere 20–30 Minuten gehen lassen, bis die Kugeln sichtbar luftiger sind.
 
-Najlepiej jeszcze ciepłe z cukrem pudrem lub lekkim lukrem, do kawy albo herbaty. Na [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy) często stoją obok [faworków](/pl/rezepte/faworki), a jedna partia domowa i jedna kupiona to całkiem uczciwe rozwiązanie. Kto woli ciasto drożdżowe na patelni zamiast w kąpieli tłuszczu, znajdzie to w [racuchach](/pl/rezepte/racuchy-jablka).
+Das Öl in einem stabilen Topf mit schwerem Boden auf etwa 175 °C erhitzen. Der Topf darf nicht zu voll sein. Über dem Öl muss Platz bleiben, weil es beim Einlegen aufschäumen kann. Ein Thermometer ist die zuverlässigste Kontrolle. Niemals Wasser in heißes Fett geben. Kinder und Haustiere vom Herd fernhalten. Wenn sich Öl entzündet, die Hitze ausschalten und den Topf, wenn das gefahrlos möglich ist, mit einem passenden Deckel abdecken. Nicht mit Wasser löschen.
 
-Za chłodny tłuszcz, za mokre nadzienie, za dużo mąki, zabite drożdże i za krótkie wyrastanie robią pączki ciężkie albo spękane. Za duże sztuki smażą się poza tym nierówno, dlatego lepiej formować je mniejsze i trzymać stałą temperaturę oleju. Warto też nie mylić tej techniki z techniką [faworków](/pl/rezepte/faworki), bo oba wypieki wymagają innego podejścia.
+Nur wenige Teigkugeln gleichzeitig einlegen. Sie sollen frei schwimmen. Als Start etwa 2–3 Minuten je Seite goldbraun frittieren, nicht dunkel oder verkohlt. Einen Krapfen aus der ersten Charge aufschneiden. Die Mitte muss durchgebacken sein. Wird die Außenseite zu schnell dunkel und bleibt das Innere teigig, die Temperatur senken und kleinere Teiglinge nehmen.
 
-Róża, powidła albo budyń to popularne nadzienia według zwyczaju domu, wariant pieczony w piekarniku jest możliwy, ale daje inną teksturę niż smażony. Chrupiące i całkiem bez nadzienia zostają [faworki](/pl/rezepte/faworki), drożdżowe ciasto z patelni dają [racuchy](/pl/rezepte/racuchy-jablka), a pleciony chleb drożdżowy bez smażenia to [chałka](/pl/rezepte/chalka). Na Śląsku nazywa się je kreple, a w Niemczech najbliżej byłoby do Pfannkuchen albo Berlinera, choć technika w każdym przypadku nieco się różni. Filarem techniki zostaje [technika pączków](/pl/blog/paczki-technika).', 'Pączki przepis | Drożdżowe z nadzieniem | Alemniam', 'Pączki w domu: ciasto drożdżowe, nadzienie, smażenie, dwujęzycznie z zakupami w DE i kontekstem Tłustego Czwartku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Mit einer Schaumkelle herausnehmen, abtropfen lassen und vor dem Füllen so weit abkühlen, dass sie sich sicher anfassen lassen und die Füllung nicht übermäßig heiß wird.
+
+Die Konfitüre oder das Pflaumenmus glatt rühren. Sie soll dick und spritzfähig sein. Seitlich eine Öffnung stechen und füllen. Die 200 g gleichmäßig verteilen. Rosenkonfitüre und Pflaumenmus findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
+
+Nach Wunsch mit Puderzucker bestäuben. Am besten am Tag der Zubereitung essen. Ein anderes Fettgebäck desselben Tages, ohne diese Füllung, sind [Faworki](/de/rezepte/faworki).
+
+## Füllung, Ring und Berliner
+
+Rosenkonfitüre hat ein blumiges Aroma. Pflaumenmus ist dick und etwas säuerlich. Vanillecreme oder andere Fruchtfüllungen sind möglich, wenn Konsistenz und Aufbewahrung zum Produkt passen. Eine Ofenvariante ist ein anderes Gebäck und hat hier keine eigene Seite.
+
+Etwa 175 °C sind der Ausgang. Zu heißes Fett bräunt außen zu schnell. Zu kühles Fett verlängert die Zeit, und die Teiglinge können mehr Fett aufnehmen. Zwei Gehphasen helfen der lockeren Struktur. Die Kugeln sollen vor dem Frittieren sichtbar aufgegangen sein, nicht zusammengefallen.
+
+Bei gut aufgegangenen Pączki kann ein heller Streifen um die Mitte entstehen, weil ein Teil über dem Fett schwimmt. Das ist kein Beweis, dass die Mitte durch ist.
+
+Pączki und Berliner sind verwandte Hefekrapfen. Unterschiede liegen oft in regionalen Rezepten, Füllungen und Dekoration, nicht in zwei unvereinbaren Teigarten.
+
+## Aufbewahren
+
+Frisch schmecken sie am besten. Mit haltbarer Fruchtkonfitüre lassen sie sich abgedeckt kurz aufbewahren. Sahne oder Pudding brauchen Kühlung. Zum Einfrieren eignen sich ungefüllte oder mit geeigneter Fruchtfüllung gemachte Stücke. Nach dem Auftauen sind sie oft weniger frisch.
+
+## Häufige Fragen
+
+### Welches Mehl eignet sich?
+
+Type 550 ist ein guter Ausgang für Hefeteig. Type 405 funktioniert in vielen Rezepten ebenfalls. Die Typenzahl allein entscheidet nicht über den Teig.
+
+### Muss man vor dem Frittieren füllen?
+
+Nein. Vorher und nachher sind beide möglich. Diese Fassung füllt nach dem Ausbacken, damit die Füllung nicht ins Fett läuft.
+
+### Bei welcher Temperatur?
+
+Etwa 175 °C. Die Temperatur nach dem Einlegen der Teiglinge erneut prüfen.
+
+### Warum bleibt die Mitte roh?
+
+Mögliche Gründe sind zu große Teiglinge, zu heißes Fett oder zu kurze Zeit. Die erste Charge aufschneiden.
+
+### Braucht der Teig Alkohol?
+
+Nein. Manche Rezepte nutzen eine kleine Menge. Dieses Rezept nicht.
+
+### Kann man sie am Vortag machen?
+
+Ja. Frisch schmecken sie besser. Den Teig kannst du so planen, dass das Frittieren am Serviertag stattfindet.
+', 'Pączki Rezept – Polnische Krapfen selber machen', 'Pączki Rezept: Luftige polnische Krapfen mit Rosenkonfitüre oder Pflaumenmus. Mit Hefeteig, Gehzeiten, 175 °C Frittiertemperatur und Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'pl', 'Pączki domowe – puszyste pączki z konfiturą', 'paczki', 'Pączki drożdżowe na około 12–14 sztuk. Dwa wyrastania, smażenie około 175 °C i nadzienie dopiero po smażeniu.', '[{"text":"25 g świeżych drożdży pokrusz do 200 ml letniego mleka. Dodaj 1 łyżeczkę odważonego cukru i około 1 łyżkę odważonej mąki. Odstaw na około 10 minut, aż pojawią się bąbelki. Mleko nie może być gorące.","tip":"Więcej o cieście jest w [technice pączków](/pl/blog/paczki-technika)."},{"text":"Pozostałą mąkę i cukier zagnieć z 2 jajkami, 1/2 łyżeczki soli i rozczynem. 60 g miękkiego masła dodawaj stopniowo, aż ciasto będzie gładkie, elastyczne i nadal miękkie. Nie dosypuj dużo mąki."},{"text":"Uformuj kulę, przełóż do lekko natłuszczonej miski, przykryj i odstaw na około 60–90 minut, aż objętość mniej więcej się podwoi."},{"text":"Podziel na około 12–14 równych kulek, ułóż je w odstępach, przykryj i odstaw na 20–30 minut.","tip":"O tym dniu więcej we wpisie [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy)."},{"text":"Około 1 litr oleju podgrzej w stabilnym garnku do około 175 °C. Nie napełniaj garnka wysoko. Nie dolewaj wody do gorącego tłuszczu. Dzieci i zwierzęta trzymaj z dala. Przy zapaleniu wyłącz ogień i, gdy to bezpieczne, przykryj garnek. Nie gaś wodą."},{"text":"Smaż po kilka kulek, swobodnie pływających, orientacyjnie 2–3 minuty z każdej strony na złoty kolor, nie na ciemny. Pierwszego przekrój: środek ma być upieczony. Gdy skórka ciemnieje za szybko, zmniejsz temperaturę."},{"text":"Wyjmuj, odsącz i przestudź przed nadziewaniem."},{"text":"200 g gęstej konfitury różanej albo powideł wymieszaj i nadziewaj pączki z boku. Ilość rozdziel równo.","tip":"Nadzienie często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Oprósz 50 g cukru pudru. Najlepiej zjedz je tego samego dnia.","tip":"Bez tego nadzienia, ale tego samego dnia, są [faworki](/pl/rezepte/faworki)."}]'::jsonb, '## Pączki na Tłusty Czwartek
+
+Domowe pączki to słodkie ciasto drożdżowe smażone w głębokim tłuszczu. Mają mieć miękki środek, złocistą skórkę i porcję nadzienia. Dzień, w którym je się je szczególnie często, opisuje [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy).
+
+Tradycyjnie w środku jest konfitura różana albo powidła śliwkowe, a na wierzchu lukier albo cukier puder.
+
+W tej wersji nadziewamy pączki po usmażeniu. Konfitura nie wypływa wtedy do gorącego tłuszczu. Szerzej o cieście pisze [technika pączków](/pl/blog/paczki-technika).
+
+## Składniki i czas
+
+Na około 12–14 sztuk z tego ciasta:
+
+- 500 g mąki pszennej, na przykład typ 550 albo 405
+- 200 ml letniego mleka
+- 25 g świeżych drożdży
+- 60 g cukru
+- 2 jajka, rozmiar M
+- 60 g miękkiego masła
+- 1/2 łyżeczki soli
+- około 1 litr rafinowanego oleju rzepakowego albo tłuszczu do głębokiego smażenia, zależnie od garnka
+- 200 g gęstej konfitury różanej albo powideł śliwkowych
+- 50 g cukru pudru
+
+Aktywna praca około 35–45 minut. Pierwsze wyrastanie około 60–90 minut, drugie około 20–30 minut. Smażenie około 2–3 minut z każdej strony. Temperatura tłuszczu około 175 °C. Liczba sztuk zależy od wielkości i wymaga próby.
+
+Kalkulator porcji liczy 12 sztuk jako liczbę planistyczną. Olej skaluje się razem z nią. O wysokości tłuszczu i tak decyduje garnek: pączki mają pływać, a nad olejem musi zostać miejsce.
+
+## Jak zrobić pączki?
+
+Drożdże pokrusz do letniego mleka. Dodaj łyżeczkę odważonego cukru i łyżkę odważonej mąki. Odstaw na około 10 minut, aż pojawią się bąbelki. Mleko nie może być gorące.
+
+Pozostałą mąkę i cukier wymieszaj z jajkami, solą i rozczynem. Miękkie masło dodawaj stopniowo. Ciasto ma być gładkie, elastyczne i nadal miękkie. Nie dosypuj dużo mąki.
+
+Uformuj kulę, przełóż do lekko natłuszczonej miski i przykryj. Odstaw w ciepłe miejsce na około 60–90 minut, aż objętość mniej więcej się podwoi.
+
+Podziel ciasto na około 12–14 równych porcji. Uformuj gładkie kulki, ułóż je w odstępach, przykryj i odstaw na 20–30 minut.
+
+Olej wlej do stabilnego garnka z grubym dnem i podgrzej do około 175 °C. Nie napełniaj garnka wysoko. Nad tłuszczem zostaw dużo miejsca, bo olej się pieni. Najpewniej sprawdzisz temperaturę termometrem. Nie dolewaj wody do gorącego tłuszczu. Dzieci i zwierzęta trzymaj z dala. Jeśli tłuszcz się zapali, wyłącz ogień i, gdy da się to zrobić bezpiecznie, przykryj garnek pokrywką. Nie gaś wodą.
+
+Wkładaj po kilka kulek. Mają swobodnie pływać. Smaż orientacyjnie 2–3 minuty z każdej strony na złoty kolor, nie na ciemny. Pierwszego pączka przekrój. Środek ma być upieczony. Gdy skórka ciemnieje za szybko, zmniejsz temperaturę i rób mniejsze kulki.
+
+Wyjmuj łyżką cedzakową, odsącz i przestudź przed nadziewaniem.
+
+Gęstą konfiturę albo powidła przełóż do rękawa i nadziewaj z boku. Rozdziel około 200 g. Nadzienie kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Oprósz cukrem pudrem. Najlepiej zjedz je tego samego dnia. Innym tłustym ciastem tego dnia, bez tego nadzienia, są [faworki](/pl/rezepte/faworki).
+
+## Nadzienie, obrączka i Berliner
+
+Konfitura różana ma kwiatowy aromat. Powidła są gęste i lekko kwaskowe. Krem budyniowy jest możliwy, ale wymaga osobnego przygotowania i chłodzenia. Wersja z piekarnika to inne ciasto i nie ma tu własnej strony.
+
+Około 175 °C to punkt wyjścia. Za gorący tłuszcz rumieni skórkę za szybko. Za chłodny wydłuża smażenie, a ciasto może wchłonąć więcej tłuszczu. Dwa wyrastania pomagają strukturze. Kulki mają być wyrośnięte, nie opadnięte.
+
+Jasny pasek wokół środka powstaje często wtedy, gdy pączek unosi się na tłuszczu. Nie zastępuje sprawdzenia środka.
+
+Pączki i Berliner to spokrewnione ciasto drożdżowe. Różnią je regionalne przepisy, nadzienia i wykończenie.
+
+## Przechowywanie
+
+Najlepsze są w dniu smażenia. Z trwałą konfiturą owocową można je krótko trzymać pod przykryciem. Krem na mleku albo śmietanie wymaga lodówki. Do mrożenia lepiej nadają się sztuki bez nadzienia albo z odpowiednią konfiturą. Po rozmrożeniu bywają mniej świeże.
+
+## Najczęstsze pytania
+
+### W jakiej temperaturze smażyć pączki?
+
+Dobry punkt wyjścia to około 175 °C. Temperaturę sprawdzaj też między partiami.
+
+### Dlaczego środek jest surowy?
+
+Powodem może być za gorący tłuszcz, za duże kulki albo za krótki czas.
+
+### Czy nadziewać przed smażeniem?
+
+Nie musisz. Ta wersja nadziewa po usmażeniu.
+
+### Czy potrzebny jest spirytus?
+
+Nie. Ten przepis obywa się bez alkoholu.
+
+### Jakiej mąki użyć w Niemczech?
+
+Typ 550 jest dobrym wyborem. Typ 405 też może się sprawdzić.
+
+### Kiedy jest Tłusty Czwartek?
+
+To ostatni czwartek przed Środą Popielcową. Je się wtedy między innymi pączki i faworki.
+', 'Pączki – przepis na puszyste pączki domowe', 'Pączki domowe z konfiturą różaną lub powidłami. Sprawdź proporcje ciasta drożdżowego, wyrastanie, temperaturę smażenia 175°C i nadziewanie.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-paczki';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 0, 500, 'g', 'g', 'Mehl', 'Mąka', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 1, 200, 'ml', 'ml', 'Milch', 'Mleko', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 2, 25, 'g', 'g', 'Frischhefe', 'Drożdże świeże', 'pantry', 'Oder Trockenhefe nach Packungsangabe', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 0, 500, 'g', 'g', 'Weizenmehl, Type 550 oder 405', 'Mąka pszenna, typ 550 lub 405', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 1, 200, 'ml', 'ml', 'Lauwarme Milch', 'Letnie mleko', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 2, 25, 'g', 'g', 'Frische Hefe', 'Świeże drożdże', 'pantry', 'Trockenhefe nur nach der Packung, nicht 1:1 zu 25 g.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 3, 60, 'g', 'g', 'Zucker', 'Cukier', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 4, 2, 'Stück', 'szt.', 'Eier', 'Jajka', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 5, 60, 'g', 'g', 'Butter', 'Masło', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 6, 200, 'g', 'g', 'Rosenmarmelade oder Pflaumenmus', 'Konfitura różana lub powidła', 'polish', 'Aus dem Polenladen, vorher gut abtropfen lassen', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 7, 1, 'l', 'l', 'Frittieröl oder Schmalz', 'Olej do smażenia lub smalec', 'pantry', 'So viel, dass die Pączki darin schwimmen können', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 8, 50, 'g', 'g', 'Puderzucker', 'Cukier puder', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 4, 2, 'Stück', 'szt.', 'Eier, Größe M', 'Jajka, rozmiar M', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 5, 60, 'g', 'g', 'Weiche Butter', 'Miękkie masło', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 6, 0.5, 'TL', 'łyżeczki', 'Salz', 'Sól', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 7, 1, 'l', 'l', 'Raffiniertes Rapsöl oder Frittierfett', 'Rafinowany olej rzepakowy lub tłuszcz do smażenia', 'pantry', 'Richtwert. Der Topf entscheidet. Die Krapfen müssen schwimmen, über dem Fett bleibt Platz. Nicht mit Wasser löschen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 8, 200, 'g', 'g', 'Dicke Rosenkonfitüre oder Pflaumenmus', 'Gęsta konfitura różana lub powidła', 'polish', 'Dick und spritzfähig, nicht wässrig. Erst nach dem Frittieren füllen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 9, 50, 'g', 'g', 'Puderzucker', 'Cukier puder', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-paczki';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-paczki', 'occasion-tlusty-czwartek'), ('recipe-paczki', 'technique-teig'), ('recipe-paczki', 'category-suess'), ('recipe-paczki', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-knedle-sliwki
@@ -2213,49 +2492,191 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-knedle-sliwki';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-knedle-sliwki', 'occasion-niedziela'), ('recipe-knedle-sliwki', 'technique-teig'), ('recipe-knedle-sliwki', 'category-suess'), ('recipe-knedle-sliwki', 'category-hauptgerichte'), ('recipe-knedle-sliwki', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-zeberka
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-zeberka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-zeberka/98688ec5-e446-4597-9628-69251c9d6448.webp', 25, 90, 4, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-majeranek', 'post-polenladen', 'post-dutch-oven']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'de', 'Żeberka pieczone', 'zeberka', 'Żeberka pieczone sind polnische Ofenrippchen aus einer Senf-Majoran-Marinade, die im Backofen langsam gar werden, bis die Ränder knusprig sind und das Fleisch fast von selbst vom Knochen fällt.', '[{"text":"Die Rippchen waschen, trocken tupfen und zwischen den Knochen in Portionen teilen. Mit Salz, Pfeffer, Senf und [Majoran](/de/blog/majeranek) einreiben, optional mit etwas Knoblauch und Öl. Mindestens eine Stunde marinieren, besser über Nacht im Kühlschrank.","tip":"Majoran gehört früh in die Marinade, denn er braucht Zeit, um sein Aroma an das Fleisch abzugeben. Dosierung und Einkauf stehen im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Den Ofen auf 180 Grad Ober- und Unterhitze vorheizen. Die Rippchen in eine Auflaufform oder auf ein Gitter mit Auffangblech legen und etwas Wasser oder Brühe in die Form gießen, damit nichts anbrennt.","tip":"Die Flüssigkeit im Boden der Form verdampft langsam und hält die Luft im Ofen feucht, sodass die Rippchen innen saftig bleiben, während die Oberfläche trotzdem knusprig wird."},{"text":"Etwa 75 bis 90 Minuten backen und die Rippchen zwischendurch wenden. Gegen Ende die Hitze erhöhen oder kurz den Grill nutzen, bis die Kanten knusprig sind, während das Fleisch innen saftig bleibt.","tip":"Żeberka gehören in den Ofen und nicht in den Schmortopf, denn das ist ein anderes Gericht als [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), bei dem Würfelfleisch lange in Flüssigkeit gart."},{"text":"Die Rippchen kurz ruhen lassen und mit Kartoffeln oder Kraut servieren. Wer am selben Tag lieber paniert, bleibt beim [Kotlet schabowy](/de/rezepte/kotlet-schabowy) als eigenem Rezept, und wer Ofenschab ohne Panade mag, findet ihn beim [Schab pieczony](/de/rezepte/schab-pieczony).","tip":"Den Rahmen für den ganzen Tisch liefert das [polnische Sonntagsessen](/de/blog/sonntagsessen-polnisch), hier geht es nur um die Rippchen selbst."}]'::jsonb, 'Żeberka pieczone, ofenwarm, majeranek-würzig, knusprig am Rand. Żeberka pieczone sind schlicht das, was der Name sagt: Schweinerippchen aus dem Ofen, meist in einer Marinade aus Senf und [Majoran](/de/blog/majeranek). Anders als beim geschmorten [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), bei dem Würfelfleisch lange in Flüssigkeit gart, übernimmt hier die trockene Ofenhitze die Arbeit, während Marinade und etwas Flüssigkeit in der Form das Austrocknen verhindern. Der Senf in der Marinade macht dabei mehr als nur würzen, denn seine Säure lockert leicht die äußeren Fleischfasern, sodass sich Aromen besser festsetzen und die Kruste beim Backen gleichmäßiger bräunt. Rippchenmarinaden mit Honig oder Senf sind in vielen europäischen Küchen verbreitet, weil sie günstiges, bindegewebsreiches Fleisch mit langer, geduldiger Hitze in etwas Zartes verwandeln, ganz ohne Grill oder Räucherofen. In polnischen Haushalten stehen Żeberka oft als ruhige Alternative zum [Kotlet schabowy](/de/rezepte/kotlet-schabowy) auf dem Sonntagstisch, weil der Ofen fast von allein arbeitet, während man sich um Beilagen und Gäste kümmert.
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-zeberka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-zeberka/98688ec5-e446-4597-9628-69251c9d6448.webp', 20, 0, 4, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-majeranek', 'post-polenladen', 'post-dutch-oven']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'de', 'Żeberka pieczone – Polnische Rippchen aus dem Ofen', 'zeberka', 'Polnische Schweinerippchen mit Senf, Knoblauch und Majoran. Zuerst abgedeckt im Ofen, danach kurz gebräunt. Die Backzeit ist ein Richtwert.', '[{"text":"Die Rippchen aus der Verpackung nehmen und bei Bedarf mit Einmal-Küchenpapier trocken tupfen. Nicht unter fließendem Wasser abwaschen. Zwischen den Knochen in gleichmäßige Portionen teilen. Eine feste Silberhaut auf der Knochenseite kannst du vorsichtig abziehen.","tip":"Rohes Fleisch bleibt auf dem Brett. Danach Hände, Brett und Messer spülen."},{"text":"3 Knoblauchzehen schälen und fein hacken oder pressen. Mit 3 EL mittelscharfem Senf, 2 EL Rapsöl, 2 TL getrocknetem Majoran, 1½ TL Salz und 1 TL frisch gemahlenem Pfeffer zu einer Marinade verrühren. Die Rippchen rundherum damit einreiben.","tip":"Knoblauch und Öl gehören dazu, sie sind nicht freiwillig. Zum Majoran mehr im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Das Fleisch abdecken und mindestens eine Stunde in den Kühlschrank stellen, besser mehrere Stunden oder über Nacht. Die Marinade ist für den Geschmack. Sie ersetzt das Garen nicht.","tip":"Das rohe Fleisch bleibt durchgehend kalt."},{"text":"Den Ofen auf 170 °C Ober-/Unterhitze vorheizen. Die Rippchen nebeneinander in eine ofenfeste Bratform mit Deckel legen, 150 ml Wasser oder leichte Brühe dazugießen und die Form schließen.","tip":"Ein offenes Gitter ist bei dieser Menge keine gleichwertige Methode."},{"text":"Die geschlossene Form auf die mittlere Schiene stellen und als Orientierung etwa 90 bis 110 Minuten abgedeckt garen. Prüfen, ob das Fleisch weicher wird und sich mit einer Gabel leichter vom Knochen lösen lässt. Ist die Flüssigkeit fast weg, etwas heißes Wasser nachgießen.","tip":"Dicke und Zuschnitt ändern die Dauer. 90 bis 110 Minuten sind noch nicht nachgebacken."},{"text":"Im dicksten Fleisch messen, ohne den Knochen zu berühren. Mindestens 70 °C für zwei Minuten an allen Stellen. Für sehr weiches Fleisch braucht das Bindegewebe in der Regel zusätzlich Zeit. Die Kerntemperatur allein macht die Rippchen nicht butterzart.","tip":"Garprobe und Thermometer gehören zusammen. Eines ersetzt das andere nicht."},{"text":"Wenn die Rippchen weich und durchgegart sind, den Deckel abnehmen. Bei Bedarf auf etwa 200 °C erhöhen und 10 bis 20 Minuten beobachten, bis die Oberfläche gebräunt ist.","tip":"Senf und Gewürze können bei starker Oberhitze verbrennen. Nicht unbeaufsichtigt unter dem Grill lassen."},{"text":"Etwa fünf Minuten ruhen lassen und mit etwas Bratensaft servieren, dazu Kartoffeln, [Kapusta zasmażana](/de/rezepte/kapusta-zasmażana), [Buraczki](/de/rezepte/buraczki) oder eine [Surówka](/de/rezepte/surowka).","tip":"Den Tischrahmen beschreibt das [Sonntagsessen](/de/blog/sonntagsessen-polnisch). [Schab pieczony](/de/rezepte/schab-pieczony) ist ein anderer Braten."}]'::jsonb, '## Was sind Żeberka pieczone?
 
-## Einkaufen und kochen
+Żeberka pieczone sind polnische Schweinerippchen aus dem Backofen. Knoblauch, Majoran, Senf und Gewürze kommen in die Marinade, danach gart das Fleisch langsam.
 
-Nimm Schweinerippchen von der Fleischtheke, möglichst gleichmäßig geschnitten und mit etwas Fett, damit sie beim langen Backen nicht austrocknen. Dazu Senf, getrockneter Majoran, der im Polenladen oft aromatischer ist als abgepackte Ware, Knoblauch, Öl, Salz und Pfeffer. Mehr zu Herkunft und Einkauf von Gewürzen steht im [Polenladen-Einkaufsguide](/de/blog/polenladen-einkaufen). Einen Schmortopf brauchst du hier nicht, eine stabile Auflaufform oder ein Blech mit Gitter reicht völlig aus.
+Typisch ist würziges Fleisch mit einer aromatischen Marinade und einer leicht gebräunten Oberfläche. Damit die Rippchen innen weich werden können, backen wir sie zuerst abgedeckt und bräunen sie erst zum Schluss ohne Deckel.
 
-Tupfe die Rippchen trocken, reibe die Marinade großzügig ein und gib ihnen Zeit im Kühlschrank, damit Senf und Majoran wirklich einziehen können. Backe bei mittlerer Hitze mit etwas Flüssigkeit in der Form, wende die Rippchen zwischendurch und lasse sie erst am Ende bei höherer Hitze knusprig werden. Entscheidend ist die Geduld, nicht die Uhr, denn zu heiß und zu früh macht die Oberfläche trocken, während der Kern noch zäh bleibt.
+Zum [Sonntagsessen](/de/blog/sonntagsessen-polnisch) ist das ein Ofengericht. Die Beilagen können parallel laufen, die Garprobe bleibt am Fleisch.
 
-In Deutschland ist das Gericht oft einfacher als gedacht: Rippchen gibt es im Supermarkt, Majoran im Gewürzregal oder im [Polenladen](/de/blog/polenladen-einkaufen), und der Ofen übernimmt anschließend die Zeit. Viele marinieren am Samstagabend und backen erst am Sonntag, was den Tag spürbar entlastet. Wer lieber im Topf schmort, findet passende Anregungen im [Dutch-Oven-Guide](/de/blog/dutch-oven-kaufberatung), auch wenn dieses Rezept ganz auf den Ofen setzt.
+## Zutaten
 
-## Am Tisch
+Für vier Portionen: 1,2 kg Schweinerippchen, 3 EL mittelscharfer Senf, 2 TL getrockneter Majoran, 3 Knoblauchzehen, 2 EL Rapsöl, 1½ TL Salz, 1 TL frisch gemahlener schwarzer Pfeffer und 150 ml Wasser oder leichte Brühe.
 
-Am besten heiß mit Kartoffeln, Kraut oder einem einfachen Salat servieren. Als ruhiger Fleisch-Mittelpunkt passt das Gericht gut in den Rahmen des [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch), weil der Ofen die meiste Arbeit übernimmt. Wer am selben Tag lieber paniert, bleibt beim [Kotlet schabowy](/de/rezepte/kotlet-schabowy) als eigenem Gericht. Reste am nächsten Tag im Ofen statt in der Mikrowelle aufwärmen, sonst trocknen sie schnell aus.
+Knoblauch und Öl gehören in die Marinade. Sie sind keine freiwillige Zugabe. Was Majoran im Gericht leistet, steht im [Majoran-Lexikon](/de/blog/majeranek). Majoran und frischen Pfeffer findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
 
-Eine zu kurze Marinierzeit, ein zu heißer Ofen ohne jede Flüssigkeit in der Form und zu mageres Fleisch ohne Fettrand machen die Rippchen trocken statt saftig. Verwechsle das Gericht auch nicht mit [Gulasz wieprzowy](/de/rezepte/gulasz-wieprzowy), denn dort zählen Würfelfleisch und lange Schmorzeit im Topf, nicht Knochen und trockene Ofenhitze.
+Benötigt werden eine ofenfeste Bratform mit passendem Deckel und ein Fleischthermometer. Ein offenes Gitter ist bei 1,2 kg keine gleichwertige Methode, weil die Garbedingungen anders sind.
 
-Beliebt sind eine Honig-Senf-Glasur als Hausvariante, etwas Chili für Schärfe oder die Zubereitung auf dem Grill statt im Ofen, was eine ganz andere, rauchigere Textur ergibt. [Rolada śląska](/de/rezepte/rolada-slaska) ist eine geschmorte Roulade und damit ein völlig anderes Sonntagsgericht, kein Ersatz für Rippchen. Der [Kotlet schabowy](/de/rezepte/kotlet-schabowy) bleibt der panierte Nachbar auf demselben Menüplatz.', 'Żeberka pieczone Rezept | Ofenrippchen polnisch | Alemniam', 'Żeberka pieczone: polnische Ofenrippchen mit Majoran und Senf, bilingual mit Einkaufstipps für Deutschland und Sonntagskontext.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'pl', 'Żeberka pieczone', 'zeberka', 'Żeberka pieczone to żeberka wieprzowe w marynacie z musztardą i majerankiem, które powoli dochodzą w piekarniku, aż brzegi robią się chrupiące, a mięso samo odchodzi od kości.', '[{"text":"Żebra umyj, osusz i podziel na porcje między kośćmi. Natrzyj solą, pieprzem, musztardą i [majerankiem](/pl/blog/majeranek-leksykon), opcjonalnie dodaj czosnek i odrobinę oleju. Marynuj co najmniej godzinę, najlepiej całą noc w lodówce.","tip":"Majeranek dodaj do marynaty wcześnie, bo potrzebuje czasu, żeby oddać aromat mięsu. Dawkowanie i zakupy znajdziesz w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Nagrzej piekarnik do 180 stopni, góra i dół. Ułóż żebra w naczyniu żaroodpornym albo na ruszcie z blachą pod spodem i wlej na dno odrobinę wody lub bulionu, żeby nic się nie przypaliło.","tip":"Płyn na dnie naczynia powoli odparowuje i utrzymuje wilgotne powietrze w piekarniku, dzięki czemu żeberka zostają soczyste w środku, a wierzch i tak zdąży się ładnie zrumienić."},{"text":"Piecz od 75 do 90 minut, od czasu do czasu przewracając żebra. Pod koniec podnieś temperaturę albo na chwilę włącz grill, aż brzegi zrobią się chrupiące, a środek zostanie soczysty.","tip":"Żeberka pieczesz w piekarniku, a nie dusisz w garnku, bo to zupełnie inne danie niż [gulasz wieprzowy](/pl/rezepte/gulasz-wieprzowy), gdzie mięso w kostce długo gotuje się w płynie."},{"text":"Odstaw na chwilę, potem podawaj z ziemniakami lub kapustą. Jeśli tego samego dnia panierujesz, zostań przy [kotlecie schabowym](/pl/rezepte/kotlet-schabowy) jako osobnym przepisie, a schab z pieca bez panierki znajdziesz w [schabie pieczonym](/pl/rezepte/schab-pieczony).","tip":"Ramy całego menu opisuje [obiad niedzielny](/pl/blog/obiad-niedzielny), a tutaj chodzi wyłącznie o same żeberka."}]'::jsonb, 'Żeberka pieczone, z pieca, majerankowo-korzenne, chrupiące na brzegach. Żeberka pieczone to dokładnie to, co obiecuje nazwa: żeberka wieprzowe z piekarnika, najczęściej w marynacie z musztardą i [majerankiem](/pl/blog/majeranek-leksykon). W przeciwieństwie do duszonego [gulaszu wieprzowego](/pl/rezepte/gulasz-wieprzowy), gdzie mięso w kostce długo gotuje się w płynie, tutaj pracę wykonuje sucha temperatura piekarnika, a marynata i odrobina płynu w naczyniu chronią mięso przed wysuszeniem. Musztarda w marynacie robi więcej niż tylko przyprawia, bo jej kwasowość delikatnie rozluźnia zewnętrzne włókna mięsa, dzięki czemu aromaty lepiej się wchłaniają, a skórka podczas pieczenia równiej się rumieni. Marynaty miodowo-musztardowe do żeberek są popularne w wielu kuchniach europejskich, bo zamieniają tanie, bogate w tkankę łączną mięso w coś kruchego dzięki długiej, cierpliwej temperaturze, bez grilla czy wędzarni. W polskich domach żeberka bywają spokojną alternatywą dla [kotleta schabowego](/pl/rezepte/kotlet-schabowy) na niedzielnym stole, bo piekarnik pracuje niemal sam, a czas zostaje na dodatki i gości.
+## Zeiten
 
-## Zakupy i gotowanie
+Die aktive Vorbereitung dauert etwa 20 Minuten. Danach liegen die Rippchen mindestens eine Stunde abgedeckt im Kühlschrank, nach Wunsch mehrere Stunden oder über Nacht. Diese Zeit ist für den Geschmack. Sie ersetzt das Garen nicht.
 
-Weź żeberka wieprzowe z lady mięsnej, najlepiej równo pokrojone i z odrobiną tłuszczu, żeby nie wyschły podczas długiego pieczenia. Do tego musztarda, majeranek suszony, który w sklepie polskim bywa aromatyczniejszy niż paczkowany, czosnek, olej, sól i pieprz. Więcej o pochodzeniu i zakupie przypraw znajdziesz w [przewodniku po sklepie polskim](/pl/blog/sklep-polski-zakupy). Garnek do duszenia nie jest tu potrzebny, wystarczy solidne naczynie żaroodporne albo blacha z rusztem.
+Im Ofen gilt vorläufig etwa 100 bis 130 Minuten, abhängig von Dicke und Zuschnitt. Davon sind ungefähr 90 bis 110 Minuten abgedeckt bei 170 °C Ober-/Unterhitze. Zum Bräunen können danach 10 bis 20 Minuten ohne Deckel kommen, bei Bedarf bei etwa 200 °C. Anschließend etwa fünf Minuten ruhen lassen.
 
-Osusz żebra papierowym ręcznikiem, natrzyj je hojnie marynatą i daj im czas w lodówce, żeby musztarda i majeranek naprawdę wniknęły w mięso. Piecz w średniej temperaturze z odrobiną płynu w naczyniu, przewracaj je od czasu do czasu i dopiero na końcu podnieś temperaturę, żeby brzegi zrobiły się chrupiące. Liczy się cierpliwość, nie zegar, bo zbyt gorąco i zbyt wcześnie wysusza powierzchnię, zanim środek zdąży zmięknąć.
+Ofentemperatur, Backdauer und Garergebnis sind für diese Zutaten noch nicht in der Küche geprüft. Die alte Angabe von 115 Minuten hat Vorbereitung, Marinieren und Backen in eine Zahl gelegt. Das tut diese Seite nicht.
 
-W Niemczech danie bywa prostsze, niż się wydaje: żeberka kupisz w markecie, majeranek na półce z przyprawami albo w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a piekarnik sam zajmie się resztą czasu. Wiele osób marynuje w sobotni wieczór, a piecze dopiero w niedzielę, co wyraźnie odciąża dzień. Kto woli dusić w garnku, znajdzie inspirację w [przewodniku po garnku do duszenia](/pl/blog/garnek-do-duszenia), choć ten przepis stawia właśnie na piekarnik.
+## Żeberka pieczone zubereiten
 
-## Przy stole
+Nimm die Rippchen aus der Verpackung und tupfe sie bei Bedarf mit Einmal-Küchenpapier trocken. Rohes Fleisch nicht unter fließendem Wasser abwaschen. So bleibt Spritzwasser nicht der Weg, auf dem Keime in der Küche verteilt werden.
 
-Najlepiej podawać na gorąco z ziemniakami, kapustą lub prostą surówką. Jako spokojny, mięsny środek stołu pasuje do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), bo piekarnik wykonuje większość pracy sam. Kto tego samego dnia woli panierować, zostaje przy [kotlecie schabowym](/pl/rezepte/kotlet-schabowy) jako osobnym daniu. Resztki odgrzewaj następnego dnia w piekarniku, a nie w mikrofalówce, bo inaczej szybko wysychają.
+Teile die Rippchen zwischen den Knochen in gleichmäßige Portionen. Sitzt auf der Knochenseite eine feste Silberhaut, kannst du sie vorsichtig abziehen.
 
-Zbyt krótkie marynowanie, zbyt gorący piekarnik bez odrobiny płynu w naczyniu i zbyt chude mięso bez tłuszczu sprawiają, że żeberka wychodzą suche zamiast soczyste. Nie myl ich też z [gulaszem wieprzowym](/pl/rezepte/gulasz-wieprzowy), bo tam liczy się mięso w kostce i długie duszenie w garnku, a nie kość i sucha temperatura piekarnika.
+Schäle den Knoblauch und hacke oder presse ihn. Verrühre Senf, Rapsöl, Majoran, Salz, Pfeffer und Knoblauch zu einer gleichmäßigen Marinade und reibe die Rippchen rundherum damit ein.
 
-Popularna jest glazura miodowo-musztardowa jako wariant domowy, odrobina chili dla ostrości albo pieczenie na grillu zamiast w piekarniku, co daje zupełnie inną, bardziej dymną teksturę. [Rolada śląska](/pl/rezepte/rolada-slaska) to duszona rolada i zupełnie inne danie niedzielne, a nie zamiennik żeberek. [Kotlet schabowy](/pl/rezepte/kotlet-schabowy) zostaje panierowanym sąsiadem na tym samym miejscu w menu.', 'Żeberka pieczone przepis | Alemniam', 'Żeberka pieczone z majerankiem i musztardą. Dwujęzycznie z zakupami w Niemczech i kontekstem niedzieli.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Lege das Fleisch in ein geeignetes Gefäß, decke es ab und stelle es mindestens eine Stunde in den Kühlschrank. Mehrere Stunden oder eine Nacht sind für den Geschmack besser. Das rohe Fleisch bleibt dabei durchgehend kalt.
+
+Heize den Backofen auf 170 °C Ober-/Unterhitze vor. Lege die Rippchen möglichst nebeneinander in die Bratform, gieße 150 ml Wasser oder leichte Brühe dazu und schließe den Deckel.
+
+Stelle die geschlossene Form auf die mittlere Schiene. Als Orientierung etwa 90 bis 110 Minuten abgedeckt garen. Prüfe danach, ob das Fleisch weicher wird und sich mit einer Gabel leichter vom Knochen lösen lässt. Die Dauer hängt von Dicke, Zuschnitt und Ofen ab. Ist die Flüssigkeit fast weg, gieße etwas heißes Wasser nach.
+
+Miss mit dem Fleischthermometer im dicksten Fleisch, ohne den Knochen zu berühren. Für die Lebensmittelsicherheit sollen mindestens 70 °C für zwei Minuten an allen Stellen erreicht sein. Für eine sehr weiche Konsistenz braucht das Bindegewebe in der Regel zusätzlich Zeit. Eine sichere Kerntemperatur allein macht die Rippchen deshalb noch nicht butterzart.
+
+Sind die Rippchen weich und durchgegart, nimm den Deckel ab. Bei Bedarf erhöhe die Temperatur auf etwa 200 °C und beobachte das Fleisch weitere 10 bis 20 Minuten, bis die Oberfläche gebräunt ist. Senf und Gewürze können bei starker Oberhitze verbrennen. Nicht unbeaufsichtigt unter dem Grill lassen.
+
+Nimm die Rippchen heraus und lass sie etwa fünf Minuten ruhen. Serviere sie mit etwas Bratensaft.
+
+## Welche Rippchen?
+
+Fleischige Schweinerippchen mit möglichst gleicher Dicke eignen sich am besten. Sehr dünne Stücke brauchen weniger Zeit als dickere Stücke mit mehr Bindegewebe. Die Backzeit bleibt deshalb eine Orientierung.
+
+## Tipps für weiches Fleisch
+
+Die abgedeckte Form hält Flüssigkeit im Garraum. Die Oberfläche trocknet so weniger schnell aus, bevor das Innere weich ist.
+
+Eine kräftig gebräunte Kruste zeigt nicht, dass das Bindegewebe schon weich ist. Bräune erst, wenn die Garprobe und die Temperatur stimmen.
+
+Majoran gibt das herzhafte Aroma. Knoblauch und Senf ergänzen die Würzung. Senf verbessert vor allem Geschmack und Oberfläche. Eine kurze Senfmarinade macht bindegewebsreiche Rippchen nicht automatisch weich. Entscheidend ist die Garführung.
+
+## Was passt dazu?
+
+Salzkartoffeln oder Kartoffelpüree, [Kapusta zasmażana](/de/rezepte/kapusta-zasmażana), warme [Buraczki](/de/rezepte/buraczki), eine [Surówka](/de/rezepte/surowka) oder frisches Bauernbrot.
+
+## Aufbewahren
+
+Gegarte Reste zügig abkühlen, abgedeckt in den Kühlschrank stellen und innerhalb von zwei bis drei Tagen verbrauchen. Beim Aufwärmen gründlich durcherhitzen. Etwas Brühe in einer abgedeckten Form begrenzt das Austrocknen.
+
+## Häufige Fragen
+
+### Wie lange brauchen Schweinerippchen im Ofen?
+
+Das hängt von Dicke, Zuschnitt, Temperatur und gewünschter Zartheit ab. Für diese abgedeckte Variante sind ungefähr 100 bis 130 Minuten eine vorläufige Orientierung. Beim Backen musst du Garprobe und Temperatur prüfen.
+
+### Warum bleiben Rippchen trotz langer Zeit zäh?
+
+Das Bindegewebe ist dann noch nicht weich genug. Auch Temperatur und Zuschnitt spielen mit. Eine braune Oberfläche ersetzt diese Prüfung nicht.
+
+### Muss man Rippchen vor dem Backen kochen?
+
+Nein. Sie können direkt im Ofen garen. Vorkochen ist eine andere Methode und verändert Geschmack und Textur.
+
+### Kann man Rippchen über Nacht marinieren?
+
+Ja. Das rohe Fleisch bleibt dabei abgedeckt und durchgehend im Kühlschrank.
+
+### Kann ich Honig zur Marinade geben?
+
+Honig ist eine verbreitete Abwandlung. Er verändert Geschmack und Bräunung. Bei zu starker Hitze wird eine honighaltige Oberfläche schnell dunkel. Diese Grundfassung bleibt ohne Honig.
+
+### Worin unterscheiden sich Żeberka pieczone und Schab pieczony?
+
+Żeberka sind Schweinerippchen mit Knochen und Bindegewebe. [Schab pieczony](/de/rezepte/schab-pieczony) ist ein Braten aus dem Schweinerücken. Beide brauchen eine eigene Garführung.
+', 'Żeberka pieczone – Polnische Rippchen aus dem Ofen', 'Żeberka pieczone: Polnische Schweinerippchen mit Senf, Knoblauch und Majoran. Mit Marinade, Ofentemperatur und Tipps für zartes Fleisch.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-zeberka', 'pl', 'Żeberka pieczone – soczyste żeberka z piekarnika', 'zeberka', 'Żeberka wieprzowe z musztardą, czosnkiem i majerankiem. Najpierw pod przykryciem, na końcu krótko zrumienione. Czas pieczenia jest orientacyjny.', '[{"text":"Wyjmij żeberka z opakowania i w razie potrzeby osusz papierowym ręcznikiem. Nie myj surowego mięsa pod bieżącą wodą. Podziel je na porcje pomiędzy kośćmi. Twardą błonę od strony kości możesz ostrożnie zdjąć.","tip":"Zostaw surowe mięso na desce. Potem umyj ręce, deskę i nóż."},{"text":"3 ząbki czosnku obierz i przeciśnij albo drobno posiekaj. Wymieszaj z 3 łyżkami musztardy, 2 łyżkami oleju rzepakowego, 2 łyżeczkami suszonego majeranku, 1½ łyżeczki soli i 1 łyżeczką świeżo mielonego pieprzu. Natrzyj mięso z każdej strony.","tip":"Czosnek i olej należą do marynaty. O majeranku więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon)."},{"text":"Przykryj mięso i wstaw je do lodówki na minimum godzinę, lepiej na kilka godzin albo na całą noc. Marynata nadaje smak. Nie zastępuje pieczenia.","tip":"Surowe mięso zostaje przez cały czas w chłodzie."},{"text":"Rozgrzej piekarnik do 170 °C, grzanie góra–dół. Ułóż żeberka obok siebie w naczyniu żaroodpornym z pokrywką, wlej 150 ml wody lub lekkiego bulionu i zamknij naczynie.","tip":"Otwarty ruszt nie jest przy tej ilości równoważną metodą."},{"text":"Wstaw zamknięte naczynie na środkowy poziom i piecz orientacyjnie 90 do 110 minut pod przykryciem. Sprawdź, czy mięso mięknie i czy widelec łatwiej oddziela je od kości. Gdy płynu prawie nie ma, dolej gorącej wody.","tip":"Grubość i krojenie zmieniają czas. 90 do 110 minut nie jest jeszcze sprawdzone wypiekiem."},{"text":"Zmierz temperaturę w najgrubszej części mięsa, omijając kość. Co najmniej 70 °C przez dwie minuty w całej objętości. Bardzo miękka konsystencja potrzebuje dodatkowo czasu na tkankę łączną. Sama temperatura nie wystarcza.","tip":"Widelec i termometr sprawdzają dwie różne rzeczy."},{"text":"Gdy żeberka są miękkie i upieczone, zdejmij pokrywkę. W razie potrzeby zwiększ temperaturę do około 200 °C i obserwuj powierzchnię przez 10 do 20 minut.","tip":"Musztarda i przyprawy mogą się przypalić. Nie zostawiaj mięsa bez opieki pod grillem."},{"text":"Odstaw na około pięć minut. Podawaj z sosem z naczynia, ziemniakami, [kapustą zasmażaną](/pl/rezepte/kapusta-zasmażana), [buraczkami](/pl/rezepte/buraczki) albo [surówką](/pl/rezepte/surowka).","tip":"Ramy stołu opisuje [obiad niedzielny](/pl/blog/obiad-niedzielny). [Schab pieczony](/pl/rezepte/schab-pieczony) to inna pieczeń."}]'::jsonb, '## Żeberka pieczone
+
+Żeberka pieczone to danie z wieprzowiny, które da się przygotować w piekarniku bez długiej listy składników. W tej wersji marynata składa się z musztardy, czosnku, majeranku i przypraw.
+
+Najpierw żeberka pieką się pod przykryciem, żeby mięso mogło stopniowo mięknąć. Pokrywkę zdejmujesz dopiero na końcu i rumienisz powierzchnię. Do [obiadu niedzielnego](/pl/blog/obiad-niedzielny) to danie z piekarnika. Dodatki mogą iść obok, a próbę gotowości i tak robisz na mięsie.
+
+## Składniki
+
+Na 4 porcje: 1,2 kg żeberek wieprzowych, 3 łyżki musztardy, 2 łyżeczki suszonego majeranku, 3 ząbki czosnku, 2 łyżki oleju rzepakowego, 1½ łyżeczki soli, 1 łyżeczka świeżo mielonego czarnego pieprzu i 150 ml wody lub lekkiego bulionu.
+
+Czosnek i olej wchodzą do marynaty. To nie jest dowolny dodatek. O majeranku pisze [leksykon majeranku](/pl/blog/majeranek-leksykon). Majeranek i pieprz często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Potrzebne są naczynie żaroodporne z pokrywką i termometr do mięsa. Ruszt bez przykrycia nie jest tu równoważną metodą, bo przy 1,2 kg warunki pieczenia są inne.
+
+## Czas
+
+Aktywne przygotowanie trwa około 20 minut. Potem żeberka stoją w lodówce minimum godzinę, lepiej kilka godzin albo całą noc, zawsze pod przykryciem. Ten czas buduje smak. Nie zastępuje pieczenia.
+
+W piekarniku licz orientacyjnie około 100 do 130 minut, zależnie od grubości i krojenia. Z tego około 90 do 110 minut przypada na pieczenie pod przykryciem w 170 °C, grzanie góra–dół. Rumienienie bez pokrywki może zająć kolejne 10 do 20 minut, w razie potrzeby przy około 200 °C. Na końcu około pięciu minut odpoczynku.
+
+Temperatura, czas i efekt nie są jeszcze sprawdzone wypiekiem próbnym przy tych składnikach. Dawne 115 minut składało przygotowanie, marynowanie i pieczenie w jedną liczbę. Tu są osobno.
+
+## Jak zrobić żeberka
+
+Wyjmij żeberka z opakowania i w razie potrzeby osusz je papierowym ręcznikiem. Nie myj surowego mięsa pod bieżącą wodą. Rozpryski mogą przenosić drobnoustroje na inne powierzchnie.
+
+Podziel żeberka na porcje pomiędzy kośćmi. Jeśli od strony kości jest twarda błona, możesz ją ostrożnie zdjąć.
+
+Obierz czosnek i przeciśnij go przez praskę albo drobno posiekaj. W miseczce wymieszaj musztardę, olej, majeranek, sól, pieprz i czosnek. Natrzyj mięso dokładnie z każdej strony.
+
+Przełóż żeberka do pojemnika, przykryj i wstaw do lodówki na minimum godzinę. Kilka godzin albo cała noc dają więcej smaku. Przez cały ten czas surowe mięso jest w lodówce.
+
+Rozgrzej piekarnik do 170 °C, grzanie góra–dół. Ułóż żeberka w naczyniu, najlepiej obok siebie. Wlej 150 ml wody lub bulionu i przykryj naczynie pokrywką.
+
+Wstaw naczynie na środkowy poziom. Piecz orientacyjnie 90 do 110 minut pod przykryciem. Potem sprawdź, czy mięso mięknie i czy widelec łatwiej oddziela je od kości. Jeśli żeberka są nadal twarde, piecz dalej pod przykryciem. Czas zależy od grubości, krojenia i piekarnika. Gdy płynu prawie nie ma, dolej odrobinę gorącej wody.
+
+Termometrem zmierz temperaturę w najgrubszej części mięsa, omijając kość. Ze względów bezpieczeństwa mięso powinno osiągnąć w całej objętości co najmniej 70 °C przez dwie minuty. Bardzo miękka konsystencja potrzebuje dodatkowo czasu, żeby zmiękła tkanka łączna. Sama bezpieczna temperatura nie robi z żeberek mięsa, które samo odchodzi od kości.
+
+Gdy mięso jest miękkie i upieczone, zdejmij pokrywkę. W razie potrzeby zwiększ temperaturę do około 200 °C i dopiekaj 10 do 20 minut, patrząc na powierzchnię. Musztarda i przyprawy mogą się przypalić. Nie zostawiaj żeberek bez opieki pod grillem.
+
+Wyjmij je z piekarnika i odstaw na około pięć minut.
+
+## Jakie żeberka wybrać?
+
+Najlepiej mięsiste żeberka o możliwie równej grubości. Cienkie kawałki mogą być gotowe szybciej niż grube, z większą ilością tkanki łącznej.
+
+## Jak uzyskać miękkie mięso?
+
+Przykrycie ogranicza utratę wilgoci i pomaga mięsu mięknąć stopniowo. Mocno zrumieniona powierzchnia nie oznacza, że mięso przy kości jest już miękkie. Rumień dopiero wtedy, gdy próba i temperatura się zgadzają.
+
+Czas z przepisu dopasuj do konkretnego kawałka. Musztarda, czosnek i majeranek dają smak. O miękkości decyduje przede wszystkim obróbka cieplna, nie krótka marynata.
+
+## Z czym podawać?
+
+Pasują ziemniaki gotowane albo purée, [kapusta zasmażana](/pl/rezepte/kapusta-zasmażana), ciepłe [buraczki](/pl/rezepte/buraczki) i [surówka](/pl/rezepte/surowka).
+
+## Przechowywanie
+
+Resztki szybko ostudź i włóż do lodówki w zamkniętym pojemniku. Zjedz je w ciągu dwóch do trzech dni. Przed ponownym podaniem dokładnie podgrzej. Odrobina bulionu w przykrytym naczyniu ogranicza wysychanie.
+
+## Najczęstsze pytania
+
+### Ile piec żeberka w piekarniku?
+
+Czas zależy od grubości, rodzaju żeberek i temperatury. W tej wersji orientacyjnie 100 do 130 minut. Gotowość oceniasz po temperaturze i po miękkości, nie po samym zegarze.
+
+### Czy żeberka trzeba wcześniej obgotować?
+
+Nie. Można przygotować je w całości w piekarniku. Wstępne gotowanie jest osobną metodą i zmienia smak oraz teksturę.
+
+### Czy można marynować żeberka przez noc?
+
+Tak, pod przykryciem i cały czas w lodówce.
+
+### Czy do marynaty można dodać miód?
+
+Miód jest popularnym dodatkiem, ale przyspiesza brązowienie i łatwiej się przypala. Ta wersja zostaje bez miodu.
+
+### Czy 70 °C oznacza, że żeberka będą miękkie?
+
+Nie. Ta temperatura przez dwie minuty w całym mięsie ma znaczenie dla bezpieczeństwa. Miękkość zależy też od czasu, którego potrzebuje tkanka łączna.
+
+### Czym różnią się żeberka pieczone od schabu pieczonego?
+
+Żeberka mają kości i więcej tkanki łącznej. [Schab pieczony](/pl/rezepte/schab-pieczony) to chudszy kawałek i wymaga innego pieczenia.
+', 'Żeberka pieczone – przepis na miękkie żeberka', 'Żeberka pieczone z musztardą, majerankiem i czosnkiem. Poznaj sposób marynowania, temperaturę pieczenia i wskazówki, jak uzyskać miękkie mięso.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-zeberka';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 0, 1200, 'g', 'g', 'Schweinerippchen', 'Żeberka wieprzowe', 'other', 'Von der Fleischtheke, gleichmäßige Stücke, nicht zu mager', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 0, 1200, 'g', 'g', 'Schweinerippchen', 'Żeberka wieprzowe', 'other', 'Fleischig, möglichst gleich dick. Nicht abwaschen.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 1, 3, 'EL', 'łyżki', 'Senf (mittelscharf)', 'Musztarda (średnio ostra)', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 2, 2, 'TL', 'łyżeczki', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer als im Supermarkt', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 3, 3, 'Zehen', 'ząbki', 'Knoblauch', 'Czosnek', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 4, 2, 'EL', 'łyżki', 'Öl', 'Olej', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 4, 2, 'EL', 'łyżki', 'Rapsöl', 'Olej rzepakowy', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 5, 1.5, 'TL', 'łyżeczki', 'Salz', 'Sól', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 6, 1, 'TL', 'łyżeczka', 'Pfeffer', 'Pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 6, 1, 'TL', 'łyżeczka', 'Frisch gemahlener schwarzer Pfeffer', 'Świeżo mielony czarny pieprz', 'spices', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-zeberka', 7, 150, 'ml', 'ml', 'Wasser oder leichte Brühe (für die Form)', 'Woda lub lekki bulion (do naczynia)', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-zeberka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-zeberka', 'occasion-niedziela'), ('recipe-zeberka', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;
@@ -2500,54 +2921,211 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-kaszanka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kaszanka', 'occasion-niedziela'), ('recipe-kaszanka', 'technique-schmoren'), ('recipe-kaszanka', 'category-hauptgerichte'), ('recipe-kaszanka', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-flaki
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-flaki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-flaki/b12717f8-dc1b-4cf6-9b11-eeb535d8dafc.webp', 40, 120, 6, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-majeranek', 'post-polenladen', 'post-sonntagsessen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'de', 'Flaki', 'flaki', 'Flaki ist die deftige polnische Kuttelsuppe mit viel Majeranek, ein langsam gekochter Sonntagsklassiker mit jahrhundertealter Geschichte.', '[{"text":"Kutteln (vorbereitet gekauft oder gut gereinigt) in feine Streifen schneiden. In leicht gesalzenem Wasser 45 bis 60 Minuten vorkochen, abgießen und mit klarem Wasser abspülen, damit die Suppe später mild statt streng schmeckt.","tip":"Fertig geputzte Rinderkutteln bekommst du oft frischer und günstiger im [Polenladen](/de/blog/polenladen-einkaufen), das erspart dir zu Hause viel Arbeit und Geruch in der Küche."},{"text":"In einem großen Topf Zwiebel, Karotte, Sellerie und Lauch in etwas Fett anschwitzen. Paprika und etwas Tomatenmark kurz mitrösten, dann mit Brühe auffüllen.","tip":"Das Fond-Gefühl erinnert an [Rosół](/de/rezepte/rosol), doch hier geht es um eine kräftige Kuttelsuppe und nicht um eine klare Sonntagsbrühe."},{"text":"Kutteln, Lorbeer, Piment und reichlich [Majeranek](/de/blog/majeranek) zugeben. Sanft 60 bis 90 Minuten köcheln lassen, bis die Kutteln weich sind, dann mit Salz, Pfeffer und nach Belieben etwas Paprikapulver abschmecken.","tip":"Gib den Majoran früh genug hinzu, damit er richtig ziehen kann, sonst bleibt die Suppe am Ende flach im Geschmack."},{"text":"Heiß mit frischem Brot servieren. Einen Überblick über die ganze Suppenfamilie gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen).","tip":"Verwechsle Flaki nicht mit [Barszcz](/de/rezepte/barszcz-czerwony), [Żurek](/de/rezepte/zurek) oder [Ogórkowa](/de/rezepte/ogorkowa): Rote Bete, Sauerteig und Gurke geben jeweils einen völlig anderen Charakter."}]'::jsonb, 'Flaki, deftig, majeranek-würzig, stundenlang geköchelt, sonntäglich. Flaki gehören zu den ältesten Gerichten der polnischen Küche: Schon im 14. Jahrhundert stand die Kuttelsuppe auf dem Tisch, und König Władysław II. Jagiełło soll sie zu seinen Lieblingsspeisen gezählt haben. Der Name kommt vom polnischen Wort flak für Eingeweide, das wiederum vom deutschen Fleck (Flecken, Stück) abstammt, weshalb die Suppe im Deutschen früher auch Flecksuppe hieß. Die alte polnische Küche würzte kräftig, oft sogar mit teurem Safran, heute trägt vor allem reichlich [Majeranek](/de/blog/majeranek) den Geschmack. Traditionell kam Flaki bei Hochzeiten auf den Tisch und gilt bis heute als bewährtes Mittel gegen den Kater nach einer langen Feier. Das ist ausdrücklich kein [Barszcz](/de/rezepte/barszcz-czerwony), kein [Żurek](/de/rezepte/zurek) und keine [Ogórkowa](/de/rezepte/ogorkowa): Rote Bete, Sauerteig und Kiszone-Gurke geben jeweils einen ganz anderen Charakter, während Flaki über zarte Kuttelstreifen und Majoran funktioniert. Einen Überblick über die ganze Suppenfamilie gibt der Beitrag [Polnische Suppen](/de/blog/polnische-suppen).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-flaki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-flaki/b12717f8-dc1b-4cf6-9b11-eeb535d8dafc.webp', 20, 0, 6, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-majeranek', 'post-polenladen', 'post-sonntagsessen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'de', 'Flaki – Polnische Kuttelsuppe mit Majoran', 'flaki', 'Polnische Kuttelsuppe mit vollständig vorgegarten Rinderkutteln, Gemüse und Majoran. Köcheln etwa 45–75 Minuten, je nach Produkt.', '[{"text":"Prüfe die Packung: Für dieses Rezept brauchst du gereinigte, vollständig vorgegarte Rinderkutteln. Große Stücke in etwa 5 mm breite Streifen schneiden. Ein zusätzliches Vorkochen in Wasser ist kein Pflichtschritt für jedes vorgegarte Produkt.","tip":"Rohe oder nur geputzte Kutteln brauchen eine eigene, längere Vorbereitung. Im [Polenladen](/de/blog/polenladen-einkaufen) steht oft flaki wołowe gotowane auf der Packung."},{"text":"Zwiebeln und Petersilienwurzel schälen und fein würfeln. Karotten und Knollensellerie schälen und klein schneiden. Den Lauch gründlich putzen und in dünne Ringe schneiden."},{"text":"2 EL Rapsöl oder Schweineschmalz erhitzen. Die Zwiebeln etwa 3 Minuten glasig dünsten. Karotten, Sellerie, Petersilienwurzel und Lauch dazugeben und 3 bis 4 Minuten anschwitzen, ohne stark zu bräunen."},{"text":"2 EL Tomatenmark kurz mitdünsten. 1½ TL edelsüßes Paprikapulver einrühren und sofort mit etwas Brühe ablöschen.","tip":"Paprika wird bitter, wenn es lange in sehr heißem Fett bleibt."},{"text":"Die restlichen 2 l Rinderbrühe angießen. Kuttelstreifen, 2 Lorbeerblätter und 4 Pimentkörner dazugeben. Aufkochen, dann die Hitze senken."},{"text":"Etwa 30 Minuten sanft köcheln lassen und die Kutteln prüfen. Sie sollen weich sein, nicht hart oder gummiartig. Je nach Produkt weitere 15 bis 45 Minuten garen. Bei Bedarf heiße Brühe oder Wasser angießen.","tip":"45 bis 75 Minuten sind ein Richtwert für vorgegarte Ware und noch nicht an einem konkreten Produkt nachgekocht."},{"text":"1 EL getrockneten Majoran zwischen den Fingern zerreiben und einrühren. ¼ TL Pfeffer und nach Wunsch eine Prise Muskat, Ingwer oder scharfes Paprika dazugeben. 5 bis 10 Minuten ziehen lassen. Salz vorsichtig dosieren, weil die Brühe schon salzig sein kann.","tip":"Zum Majoran mehr im [Majoran-Lexikon](/de/blog/majeranek)."},{"text":"Lorbeer und Piment möglichst entfernen. Heiß servieren, dazu Brot oder Brötchen. Reste zügig abkühlen, abgedeckt im Kühlschrank innerhalb von zwei bis drei Tagen verbrauchen und vor dem Servieren gründlich erhitzen."}]'::jsonb, '## Was sind Flaki?
 
-## Einkaufen und kochen
+Flaki, auch Flaczki wołowe genannt, sind eine traditionelle polnische Suppe aus fein geschnittenen Rinderkutteln, kräftiger Fleischbrühe, Wurzelgemüse und Gewürzen.
 
-Vorbereitete Rinderkutteln bekommst du am einfachsten im [Polenladen](/de/blog/polenladen-einkaufen) oder an einer guten Fleischtheke, oft sind sie dort schon geputzt. Für die Brühe brauchst du außerdem Suppengrün, Tomatenmark, Paprikapulver, Lorbeer und Piment. Guter Majoran macht hier den größten Unterschied, ungewürzte Kutteln schmecken schnell fade. Wer eine klare Brühe ohne Einlage sucht, findet sie bei [Rosół](/de/rezepte/rosol), nicht in diesem Rezept.
+Besonders typisch sind Majoran, schwarzer Pfeffer, Piment und Lorbeer. Je nach Familienrezept kommen auch Ingwer, Muskatnuss, Paprika oder eine leichte Mehlschwitze dazu. Was Majoran in der polnischen Küche leistet, steht im [Majoran-Lexikon](/de/blog/majeranek).
 
-Die Kutteln müssen zuerst vorgekocht und gut abgespült werden, sonst bleibt ein strenger Geruch in der Suppe zurück. Das Gemüse anschwitzen, Paprika und Mark kurz mitrösten, dann mit Brühe auffüllen und lange sanft köcheln lassen, bis die Streifen wirklich weich sind. Der Majoran gehört früh in den Topf, denn er braucht Zeit, um sich zu entfalten, zu spätes Würzen macht die Suppe flach. Nicht sprudelnd kochen und den Schaum regelmäßig abnehmen, das hält die Brühe klar. Das Fond-Gefühl kann an [Rosół](/de/rezepte/rosol) erinnern, doch Einlage und Würzung machen bei Flaki den entscheidenden Unterschied.
+Die Suppe ist herzhaft, würzig und durch die Kuttelstreifen sättigend. Sie wird in Polen oft zu Familienfeiern und an Feiertagen gegessen, auch im Rahmen eines [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch).
 
-In Deutschland sind schon geputzte Kutteln der Schlüssel zu diesem Rezept, denn ohne stundenlanges Putzen bleibt Flaki gut planbar. Fleisch und aromatischer Majoran kommen oft aus dem Polenladen, Gemüse und Tomatenmark aus jedem Supermarkt. Wer die ganze Suppenlandschaft ordnen will, startet beim Überblick [Polnische Suppen](/de/blog/polnische-suppen) und landet hier beim konkreten Topf.
+Diese Variante verwendet bereits gereinigte und vollständig vorgegarte Rinderkutteln sowie fertige Rinderbrühe. Rohe Kutteln brauchen eine andere, deutlich längere Vorbereitung und sind mit diesem Zeitplan nicht abgedeckt.
 
-## Am Tisch
+## Zutaten und Zeiten
 
-Heiß mit frischem Brot oder Kartoffeln servieren. Als deftiger Suppen-Mittelpunkt passt Flaki gut in ein [polnisches Sonntagsessen](/de/blog/sonntagsessen-polnisch), wenn der Tisch nach Wärme und Majoran verlangt. Mehr Zusammenhang liefert der Überblick [Polnische Suppen](/de/blog/polnische-suppen). Reste schmecken am nächsten Tag oft noch runder, einfach erneut erhitzen, abschmecken und bei Bedarf etwas Brühe nachgießen.
+Für etwa 6 Portionen:
 
-Unzureichend gereinigte Kutteln, zu wenig Majoran und zu hartes Kochen machen Flaki streng im Geruch oder zäh im Biss. Nimm dir Zeit fürs Vorkochen, Spülen und Würzen, das entscheidet mehr als jede Zutatenliste. Verwechsle den Topf außerdem nicht mit [Barszcz](/de/rezepte/barszcz-czerwony), [Żurek](/de/rezepte/zurek) oder [Ogórkowa](/de/rezepte/ogorkowa), die alle einen ganz anderen Charakter haben.
+- 800 g gereinigte, vollständig vorgegarte Rinderkutteln, in Streifen
+- 2 Liter kräftige Rinderbrühe
+- 2 mittelgroße Zwiebeln
+- 2 Karotten, etwa 200 g
+- 100 g Knollensellerie
+- 1 kleine Petersilienwurzel, etwa 80 g
+- ½ kleine Stange Lauch, etwa 80 g
+- 2 EL Tomatenmark
+- 1½ TL edelsüßes Paprikapulver
+- 1 EL getrockneter Majoran
+- 2 Lorbeerblätter
+- 4 Pimentkörner
+- 2 EL Rapsöl oder Schweineschmalz
+- ¼ TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack
+- Optional: je eine kleine Prise Muskatnuss, gemahlener Ingwer oder scharfes Paprikapulver
 
-In manchen Häusern kommt mehr Paprika oder etwas Chili in den Topf, andere lassen das Tomatenmark ganz weg für eine hellere Brühe, solche Hausvarianten sollte man ehrlich benennen. [Rosół](/de/rezepte/rosol) bleibt die klare Brühe ohne Einlage, während Flaki die deftige Kuttelsuppe ist. Die frühlingshafte [Botwinka](/de/rezepte/botwinka) hat einen völlig anderen, leichteren Charakter.', 'Flaki Rezept | Kuttelsuppe polnisch | Alemniam', 'Flaki, polnische Kuttelsuppe mit Majeranek. Bilingual mit DE-Einkauf, klar getrennt von Barszcz und Żurek.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'pl', 'Flaki', 'flaki', 'Flaki po polsku z dużą ilością majeranku, treściwa zupa gotowana godzinami, znana na polskich stołach od wieków.', '[{"text":"Flaki (kupione przygotowane lub dobrze oczyszczone) pokrój w drobne paski. Podgotuj 45 do 60 minut w lekko osolonej wodzie, odcedź i przepłucz czystą wodą, żeby zupa wyszła później łagodna, a nie ostra.","tip":"Gotowe, oczyszczone flaki wołowe najłatwiej i najświeższe kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), co oszczędza czas w kuchni."},{"text":"W dużym garnku zeszklij cebulę, marchew, seler i por na odrobinie tłuszczu. Krótko podsmaż paprykę i koncentrat pomidorowy, a potem zalej bulionem.","tip":"Wyczucie wywaru przypomina [rosół](/pl/rezepte/rosol), ale tutaj chodzi o mocną zupę z flakami, nie o klarowny bulion niedzielny."},{"text":"Dodaj flaki, liść laurowy, ziele angielskie i solidną porcję [majeranku](/pl/blog/majeranek-leksykon). Gotuj łagodnie 60 do 90 minut, aż flaki będą miękkie, a na końcu dopraw solą, pieprzem i ewentualnie papryką.","tip":"Majeranek dodaj wcześnie, żeby zdążył się rozwinąć, inaczej zupa wyjdzie płaska w smaku."},{"text":"Podawaj gorące z chlebem. Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).","tip":"Nie myl flaków z [barszczem](/pl/rezepte/barszcz-czerwony), [żurkiem](/pl/rezepte/zurek) czy [ogórkową](/pl/rezepte/ogorkowa): burak, zakwas i ogórek dają zupełnie inny charakter."}]'::jsonb, 'Flaki, treściwe, majerankowe, godzinami gotowane, niedzielne. Flaki należą do najstarszych dań polskiej kuchni: już w XIV wieku zupa z flaków trafiała na stół, a król Władysław Jagiełło miał ją bardzo lubić. Nazwa pochodzi od polskiego słowa flak, oznaczającego wnętrzności, które z kolei wywodzi się z niemieckiego Fleck, czyli kawałek albo plama, dlatego po niemiecku zupę tę nazywano też Flecksuppe. Kuchnia staropolska mocno przyprawiała potrawy, często drogim szafranem, dziś smak niosą przede wszystkim duże ilości [majeranku](/pl/blog/majeranek-leksykon). Flaki tradycyjnie podawano na weselach, a do dziś uznaje się je za sprawdzony sposób na kaca po dłuższej zabawie. To zdecydowanie nie [barszcz](/pl/rezepte/barszcz-czerwony), nie [żurek](/pl/rezepte/zurek) i nie [ogórkowa](/pl/rezepte/ogorkowa): burak, zakwas i kiszony ogórek budują zupełnie inny charakter, podczas gdy flaki opierają się na miękkich paskach flaków i majeranku. Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).
+Vorbereitung etwa 20 Minuten. Köcheln voraussichtlich 45–75 Minuten, abhängig vom Produkt. Zusammen etwa 65–95 Minuten. Die Zeit gilt nur für vollständig vorgegarte Kutteln. Die Packung beachten. Diese Spanne ist für das konkrete Produkt noch nicht in einer eigenen Kochprobe bestätigt.
 
-## Zakupy i gotowanie
+## Flaki zubereiten
 
-Przygotowane flaki wołowe najłatwiej kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo u dobrego rzeźnika, gdzie często są już oczyszczone. Do wywaru potrzebujesz jeszcze włoszczyzny, koncentratu pomidorowego, papryki w proszku, liścia laurowego i ziela angielskiego. Dobry majeranek robi tu największą różnicę, bez przyprawy flaki szybko wychodzą mdłe. Kto szuka klarownego wywaru bez dodatków, powinien sięgnąć po [rosół](/pl/rezepte/rosol), nie po ten przepis.
+Prüfe die Bezeichnung und die Hinweise auf der Packung. Für dieses Rezept brauchst du vollständig vorgegarte, gereinigte Kutteln. Sind sie noch nicht in Streifen, schneide sie etwa 5 mm breit. Ein zusätzliches Abkochen in Wasser ist kein Pflichtschritt für jedes vorgegarte Produkt. Ob es den Geschmack mildert, hängt von der Ware ab. Rohe oder nur gereinigte, noch nicht gegarte Kutteln gehören in eine eigene, längere Zubereitung.
 
-Flaki trzeba najpierw podgotować i dobrze spłukać, inaczej w zupie zostaje ostry zapach. Warzywa zeszklić, paprykę i koncentrat krótko podsmażyć, zalać bulionem i długo, łagodnie gotować, aż paski będą naprawdę miękkie. Majeranek dodaj wcześnie, bo potrzebuje czasu, aby się rozwinąć, za późne doprawienie robi zupę płaską. Nie gotuj gwałtownie i regularnie zbieraj pianę, dzięki temu wywar zostaje klarowny. Wyczucie bulionu może przypominać [rosół](/pl/rezepte/rosol), ale to dodatek i przyprawy odróżniają flaki od klarownej zupy.
+Zwiebeln und Petersilienwurzel schälen und fein würfeln. Karotten und Sellerie schälen und klein würfeln oder in feine Streifen schneiden. Den Lauch gründlich putzen und in dünne Ringe schneiden.
 
-W Niemczech kluczem do tego przepisu są już oczyszczone flaki, bo bez wielogodzinnego czyszczenia dania łatwo zaplanować. Mięso i aromatyczny majeranek kupisz w sklepie polskim, warzywa i koncentrat w każdym markecie. Kto chce uporządkować całą rodzinę zup, zaczyna od przeglądu [polskich zup](/pl/blog/polskie-zupy) i trafia tu przy konkretnym garnku.
+Öl oder Schmalz in einem großen Topf erhitzen. Die Zwiebeln etwa drei Minuten glasig dünsten. Karotten, Sellerie, Petersilienwurzel und Lauch dazugeben und weitere drei bis vier Minuten anschwitzen, ohne stark zu bräunen.
 
-## Przy stole
+Tomatenmark unterrühren und kurz mitdünsten. Paprikapulver dazugeben, rasch verrühren und sofort mit etwas Brühe ablöschen. Paprika darf nicht lange in sehr heißem Fett bleiben, sonst kann es bitter werden.
 
-Podawaj gorące z chlebem lub ziemniakami. Jako treściwa zupa na środku stołu pasuje flaki do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), gdy dom potrzebuje ciepła i majeranku. Szerszy kontekst daje przegląd [polskich zup](/pl/blog/polskie-zupy). Resztki następnego dnia często smakują jeszcze lepiej, wystarczy odgrzać, doprawić i ewentualnie dolać bulionu.
+Die restliche Rinderbrühe angießen. Kuttelstreifen, Lorbeer und Piment dazugeben. Einmal aufkochen, dann bei niedriger bis mittlerer Hitze sanft köcheln lassen.
 
-Niedostatecznie oczyszczone flaki, za mało majeranku i zbyt gwałtowne gotowanie robią zupę ostrą w zapachu albo łykowatą w kęsie. Daj sobie czas na wstępne gotowanie, płukanie i doprawianie, to decyduje bardziej niż sama lista składników. Nie myl też tego garnka z [barszczem](/pl/rezepte/barszcz-czerwony), [żurkiem](/pl/rezepte/zurek) czy [ogórkową](/pl/rezepte/ogorkowa), które mają zupełnie inny charakter.
+Nach etwa 30 Minuten die Kutteln prüfen. Sie sollen weich und angenehm zu kauen sein, nicht hart oder gummiartig. Je nach Produkt weitere 15–45 Minuten garen. Wird die Suppe zu dick, heiße Brühe oder Wasser angießen.
 
-W niektórych domach do garnka trafia więcej papryki albo odrobina chili, inni całkiem pomijają koncentrat pomidorowy dla jaśniejszego wywaru, takie warianty domowe warto uczciwie nazywać. [Rosół](/pl/rezepte/rosol) zostaje klarownym wywarem bez dodatku, a flaki treściwą zupą z flakami. Wiosenna [botwinka](/pl/rezepte/botwinka) ma zupełnie inny, lżejszy charakter.', 'Flaki przepis | Zupa flaczki | Alemniam', 'Flaki, polska zupa z flaków z majerankiem. Dwujęzycznie z zakupami w DE, osobno od barszczu i żurku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Den Majoran zwischen den Fingern zerreiben und einrühren. Pfeffer und nach Wunsch eine Prise Muskat, Ingwer oder scharfes Paprika dazugeben. Weitere fünf bis zehn Minuten ziehen lassen. Salz erst vorsichtig dosieren, weil die Brühe schon salzig sein kann.
+
+Lorbeer und Piment möglichst entfernen. Heiß servieren, dazu Bauernbrot, Roggenbrot oder Brötchen. Einen Überblick über weitere polnische Suppen gibt [Polnische Suppen](/de/blog/polnische-suppen).
+
+## Welche Kutteln?
+
+Beim Einkauf zählt der Verarbeitungszustand. Vorgegarte Rinderkutteln sind für dieses Rezept die einfachste Wahl. Sie werden in der gewürzten Brühe nur noch erhitzt und weich gekocht. Gereinigte, aber rohe Kutteln brauchen eine eigene Vorbereitung, und die Dauer hängt stark vom Stück ab. Frage ausdrücklich nach vorgegarten Kutteln zum Weiterkochen. Im [Polenladen](/de/blog/polenladen-einkaufen) steht auf vielen Packungen flaki wołowe gotowane.
+
+## Würzen
+
+Majoran ist das typische Gewürz. Sein herbes Aroma passt zur Rinderbrühe. Ingwer und Muskat kommen in vielen Rezepten vor, zuerst sparsam, damit sie den Majoran nicht überdecken. Tomatenmark gibt etwas Farbe und eine leichte Säure. Es gehört zu dieser Version, ist aber nicht in jeder traditionellen Flaki-Suppe Pflicht. Edelsüßes Paprikapulver bringt Farbe und milde Würze. Eine kleine Menge scharfes Paprika macht die Suppe kräftiger.
+
+## Mehlschwitze
+
+Manche Familienrezepte binden die Suppe mit einer Zasmażka aus Butter und Mehl. Diese Grundversion bleibt ohne Mehl und eher brüheartig. Wer sie dicker mag, verwendet eine gesondert zubereitete, vollständig ausgekochte Mehlschwitze. Die Konsistenz ändert sich dadurch.
+
+## Aufbewahren
+
+Reste zügig abkühlen, in geeignete Behälter füllen und im Kühlschrank innerhalb von zwei bis drei Tagen verbrauchen. Vor dem erneuten Servieren gründlich durcherhitzen. Die abgekühlte Suppe lässt sich portionsweise einfrieren.
+
+## Häufige Fragen
+
+### Was bedeutet Flaki auf Deutsch?
+
+Flaki ist in der polnischen Küche eine Suppe aus Kutteln. Im Deutschen sagt man meist polnische Kuttelsuppe.
+
+### Sind Flaki und Flaczki dasselbe?
+
+Ja. Flaczki ist eine Verkleinerungsform von Flaki. Beide Namen meinen die Kuttelsuppe.
+
+### Warum werden Flaki manchmal zäh?
+
+Das kann an der Vorverarbeitung der Kutteln und an zu kurzer Garzeit liegen. Die Streifen müssen weich sein.
+
+### Muss man vorgegarte Kutteln erneut vorkochen?
+
+Nicht grundsätzlich. Maßgeblich sind die Herstellerangaben. Ein extra Abkochen kann den Eigengeschmack verändern.
+
+### Sind Flaki immer mit Tomatenmark?
+
+Nein. Es gibt hellere Versionen mit Fleischbrühe und Majoran. Tomatenmark ist eine mögliche Ergänzung.
+
+### Kann man Flaki ohne Mehlschwitze kochen?
+
+Ja. Diese Fassung bleibt eine brüheartige Kuttelsuppe. Eine Mehlschwitze ist eine Ergänzung, keine Voraussetzung.
+
+### Was ist der Unterschied zu Flaczki z boczniaków?
+
+Klassische Flaki enthalten Rinderkutteln. Flaczki z boczniaków sind eine fleischfreie Abwandlung mit Austernpilzen in Streifen und ähnlicher Würzung. Dafür gibt es hier keine eigene Seite.
+', 'Flaki Rezept – Polnische Kuttelsuppe', 'Flaki Rezept: Traditionelle polnische Kuttelsuppe mit Rinderkutteln, Gemüse und Majoran. Mit Zutaten, Garzeiten und Tipps für zarte Flaczki.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-flaki', 'pl', 'Flaki wołowe – tradycyjny przepis na polskie flaczki', 'flaki', 'Flaki z całkowicie obgotowanych flaków wołowych, warzyw i majeranku. Gotowanie około 45–75 minut, zależnie od produktu.', '[{"text":"Sprawdź opakowanie: do tego przepisu użyj oczyszczonych, całkowicie obgotowanych flaków wołowych. Duże kawałki pokrój w paski o szerokości około 5 mm. Nie gotuj ich automatycznie przez kolejną godzinę w osobnej wodzie.","tip":"Surowe flaki wymagają innego, dłuższego przygotowania. W [sklepie polskim](/pl/blog/sklep-polski-zakupy) często są opisane jako flaki wołowe gotowane."},{"text":"Obierz cebulę, marchew, pietruszkę i seler. Cebulę drobno posiekaj, resztę pokrój w małą kostkę. Por dokładnie oczyść i pokrój w cienkie plasterki."},{"text":"Rozgrzej 2 łyżki oleju rzepakowego lub smalcu. Cebulę smaż około 3 minut, aż się zeszkli. Dodaj marchew, seler, pietruszkę i por i podsmażaj 3 do 4 minut, bez mocnego rumienienia."},{"text":"Dodaj 2 łyżki koncentratu i krótko go podsmaż. Wsyp 1½ łyżeczki słodkiej papryki, szybko wymieszaj i od razu podlej odrobiną bulionu.","tip":"Papryka zbyt długo na mocnym tłuszczu może zgorzknieć."},{"text":"Wlej resztę 2 litrów bulionu wołowego. Dodaj flaki, 2 liście laurowe i 4 ziarna ziela angielskiego. Zagotuj i zmniejsz ogień."},{"text":"Gotuj około 30 minut i sprawdź miękkość. Paski mają być miękkie, nie gumowate. W razie potrzeby gotuj jeszcze 15 do 45 minut. Jeśli zupa zgęstnieje, dolej gorącego bulionu lub wody.","tip":"45 do 75 minut to orientacja dla flaków obgotowanych. Czas zależy od produktu."},{"text":"1 łyżkę suszonego majeranku rozetrzyj w dłoniach i dodaj do zupy. Wsyp pieprz oraz ewentualnie szczyptę gałki, imbiru albo ostrej papryki. Gotuj jeszcze 5 do 10 minut. Sól dodawaj ostrożnie.","tip":"O majeranku więcej w [leksykonie](/pl/blog/majeranek-leksykon)."},{"text":"Wyjmij liść laurowy i ziarna ziela angielskiego. Podawaj na gorąco z pieczywem. Resztki szybko ostudź, trzymaj w lodówce do dwóch, trzech dni i przed podaniem dokładnie podgrzej."}]'::jsonb, '## Flaki wołowe
+
+Flaki wołowe, nazywane też flaczkami, to tradycyjna polska zupa z pasków flaków, mocnego wywaru, warzyw i przypraw. Charakter daje jej majeranek. Więcej o tym ziele znajdziesz w [leksykonie majeranku](/pl/blog/majeranek-leksykon).
+
+W różnych domach dodaje się imbir, gałkę muszkatołową, paprykę, koncentrat pomidorowy albo zasmażkę. Ta wersja używa oczyszczonych, całkowicie obgotowanych flaków i gotowego bulionu. Surowe flaki wymagają innego, dłuższego przygotowania i nie mieszczą się w tym czasie.
+
+Zupa jest sycąca i dobrze pasuje do [obiadu niedzielnego](/pl/blog/obiad-niedzielny).
+
+## Składniki i czas
+
+Na około 6 porcji:
+
+- 800 g oczyszczonych, całkowicie obgotowanych flaków wołowych
+- 2 litry mocnego bulionu wołowego
+- 2 średnie cebule
+- 2 marchewki, około 200 g
+- 100 g selera korzeniowego
+- 1 korzeń pietruszki, około 80 g
+- ½ małego pora, około 80 g
+- 2 łyżki koncentratu pomidorowego
+- 1½ łyżeczki słodkiej papryki
+- 1 łyżka suszonego majeranku
+- 2 liście laurowe
+- 4 ziarna ziela angielskiego
+- 2 łyżki oleju rzepakowego lub smalcu
+- ¼ łyżeczki mielonego czarnego pieprzu
+- Sól do smaku
+- Opcjonalnie: szczypta gałki muszkatołowej, mielonego imbiru albo ostrej papryki
+
+Przygotowanie około 20 minut. Gotowanie orientacyjnie 45–75 minut, zależnie od produktu. Razem około 65–95 minut. Czas dotyczy wyłącznie flaków wcześniej całkowicie obgotowanych. Sprawdź opakowanie. Ten przedział nie został jeszcze sprawdzony na konkretnym produkcie.
+
+## Jak ugotować flaki?
+
+Sprawdź, czy flaki są już ugotowane. Do tego przepisu użyj oczyszczonych, obgotowanych flaków wołowych. Duże kawałki pokrój w paski o szerokości około 5 mm. Nie gotuj ich automatycznie przez kolejną godzinę w osobnej wodzie. Trzymaj się informacji producenta. Surowe flaki to osobne, dłuższe przygotowanie.
+
+Obierz cebulę, marchew, pietruszkę i seler. Cebulę drobno posiekaj, resztę pokrój w małą kostkę lub cienkie paski. Por dokładnie oczyść i pokrój w plasterki.
+
+W dużym garnku rozgrzej olej lub smalec. Cebulę smaż około trzech minut, aż się zeszkli. Dodaj marchew, pietruszkę, seler i por i podsmażaj jeszcze trzy do czterech minut.
+
+Dodaj koncentrat i krótko go podsmaż. Wsyp słodką paprykę, szybko wymieszaj i od razu wlej odrobinę bulionu. Papryka zbyt długo na mocnym ogniu może zgorzknieć.
+
+Wlej resztę bulionu. Dodaj flaki, liście laurowe i ziele angielskie. Zagotuj i zmniejsz ogień.
+
+Gotuj około 30 minut, potem sprawdź miękkość. Paski mają być miękkie, ale nie rozgotowane na papkę. W razie potrzeby gotuj jeszcze 15–45 minut. Jeśli zupa zgęstnieje, dolej gorącej wody albo bulionu.
+
+Majeranek rozetrzyj w dłoniach i dodaj do zupy. Wsyp pieprz oraz ewentualnie szczyptę gałki, imbiru albo ostrej papryki. Gotuj jeszcze około pięciu do dziesięciu minut. Sól dodawaj ostrożnie, bo bulion może już być słony.
+
+Przed podaniem wyjmij liść laurowy i ziarna ziela angielskiego. Podawaj na gorąco z pieczywem. Przegląd innych zup jest w artykule [Polskie zupy](/pl/blog/polskie-zupy).
+
+## Jakie flaki kupić?
+
+W sklepach są flaki świeże, oczyszczone, obgotowane albo mrożone. Do tego przepisu wybierz flaki już ugotowane. Obgotowane skracają czas: dogotowujesz je w przyprawionym bulionie według zaleceń producenta. Surowe wymagają osobnej obróbki i mogą zająć znacznie więcej czasu. Takie produkty często znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+## Przyprawy
+
+Majeranek nadaje zupie charakterystyczny, ziołowy aromat. Gałkę i imbir dodawaj stopniowo. Słodka papryka poprawia kolor. Odrobina ostrej papryki doda pikantności. Koncentrat pomidorowy jest w tej wersji, ale można go pominąć, jeśli wolisz jaśniejszy wywar.
+
+## Zasmażka
+
+W polskiej kuchni spotyka się flaki z zasmażką i bez niej. Zasmażka z masła i mąki zagęszcza zupę. W tym przepisie mąki nie dodajemy, więc wywar zostaje bardziej płynny.
+
+## Przechowywanie
+
+Po ugotowaniu szybko ostudź resztę i przełóż do pojemników. Trzymaj w lodówce i zjedz w ciągu dwóch do trzech dni. Przed podaniem dokładnie podgrzej. Można też zamrozić zupę w porcjach.
+
+## Najczęstsze pytania
+
+### Ile czasu gotować flaki wołowe?
+
+To zależy od produktu. Wcześniej ugotowane flaki potrzebują zwykle mniej czasu niż surowe. Liczy się miękkość i instrukcja producenta, nie sam zegar.
+
+### Czy flaki i flaczki to to samo?
+
+Tak. Obie nazwy oznaczają tradycyjną zupę z flaków wołowych.
+
+### Czy do flaków trzeba dodawać mąkę?
+
+Nie. Zasmażka występuje w części przepisów i nie jest obowiązkowa.
+
+### Czy flaki można zrobić bez koncentratu?
+
+Tak. Wiele receptur opiera się na jasnym wywarze, warzywach i przyprawach.
+
+### Dlaczego flaki bywają twarde?
+
+Najczęściej przez rodzaj i wstępną obróbkę flaków albo przez zbyt krótkie gotowanie.
+
+### Czym różnią się flaki od flaczków z boczniaków?
+
+Klasyczne flaki zawierają wołowe żołądki. Flaczki z boczniaków to odmiana z grzybów pokrojonych w paski i podobnie przyprawionych. Nie ma tu dla niej osobnej strony.
+', 'Flaki wołowe – tradycyjny przepis krok po kroku', 'Flaki wołowe na aromatycznym bulionie z warzywami i majerankiem. Sprawdź składniki, przyprawy, czas gotowania i sposób przygotowania flaczków.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-flaki';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 0, 800, 'g', 'g', 'Rinderkutteln (vorbereitet)', 'Flaki wołowe (przygotowane)', 'other', 'Polenladen oder Fleischtheke, oft schon geputzt und vorgekocht', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 1, 2, 'l', 'l', 'Fleisch- oder Knochenbrühe', 'Bulion mięsny lub kostny', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 2, 2, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 3, 2, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 4, 200, 'g', 'g', 'Sellerie / Suppengrün', 'Seler / włoszczyzna', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 5, 2, 'EL', 'łyżki', 'Tomatenmark', 'Koncentrat pomidorowy', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 6, 1.5, 'TL', 'łyżeczki', 'Paprikapulver (edelsüß)', 'Papryka słodka', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 7, 2, 'TL', 'łyżeczki', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer, siehe auch das Majeranek-Lexikon', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 8, 2, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 9, 4, 'Stück', 'szt.', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 10, 2, 'EL', 'łyżki', 'Öl oder Schmalz', 'Olej lub smalec', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 11, 1, 'nach Bedarf', 'do smaku', 'Salz, Pfeffer', 'Sól, pieprz', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 0, 800, 'g', 'g', 'Vorgegarte Rinderkutteln, gereinigt', 'Obgotowane flaki wołowe, oczyszczone', 'other', 'Vollständig vorgegart. Rohe Kutteln sind ein anderes Produkt.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 1, 2, 'l', 'l', 'Kräftige Rinderbrühe', 'Mocny bulion wołowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 2, 2, 'Stück', 'szt.', 'Zwiebeln', 'Cebule', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 3, 200, 'g', 'g', 'Karotten, etwa 2 mittelgroße', 'Marchew, około 2 średnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 4, 100, 'g', 'g', 'Knollensellerie', 'Seler korzeniowy', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 5, 80, 'g', 'g', 'Petersilienwurzel', 'Korzeń pietruszki', 'produce', 'Eine kleine Wurzel, etwa 80 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 6, 80, 'g', 'g', 'Lauch', 'Por', 'produce', 'Etwa eine halbe kleine Stange.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 7, 2, 'EL', 'łyżki', 'Tomatenmark', 'Koncentrat pomidorowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 8, 1.5, 'TL', 'łyżeczki', 'Paprikapulver (edelsüß)', 'Papryka słodka', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 9, 1, 'EL', 'łyżka', 'Majoran getrocknet', 'Majeranek suszony', 'spices', 'Im Polenladen oft aromatischer.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 10, 2, 'Stück', 'szt.', 'Lorbeerblätter', 'Liście laurowe', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 11, 4, 'Stück', 'ziarna', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 12, 2, 'EL', 'łyżki', 'Rapsöl oder Schweineschmalz', 'Olej rzepakowy lub smalec', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 13, 0.25, 'TL', 'łyżeczki', 'Schwarzer Pfeffer, gemahlen', 'Czarny pieprz mielony', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-flaki', 14, 1, 'Prise', 'szczypta', 'Muskat, Ingwer oder scharfes Paprika, optional', 'Gałka, imbir lub ostra papryka, opcjonalnie', 'spices', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-flaki';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-flaki', 'occasion-niedziela'), ('recipe-flaki', 'technique-bulion'), ('recipe-flaki', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-schab-pieczony
@@ -2927,49 +3505,202 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-golonka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-golonka', 'occasion-niedziela'), ('recipe-golonka', 'technique-schmoren'), ('recipe-golonka', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-kompot-z-suszu
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kompot-z-suszu', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kompot-z-suszu/13a705e3-541c-4681-9b6d-a4e18a1451a0.webp', 15, 45, 8, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kompot-z-suszu', 'de', 'Kompot z suszu', 'kompot-z-suszu', 'Dunkler Trockenobstkompot aus Pflaume, Apfel, Birne und Aprikose, der als Getränk und fruchtiger Ausklang zur Wigilia gehört.', '[{"text":"Das Trockenobst, also Pflaumen, Äpfel, Birnen, Aprikosen und optional Rosinen, kurz abspülen und in einen großen Topf mit 2 bis 2,5 Litern kaltem Wasser geben. Sind die Früchte sehr hart, vorher etwa 30 Minuten einweichen lassen.","tip":"Eine fertige Mischung gibt es oft im [Polenladen](/de/blog/polenladen-einkaufen). Fehlt eine bestimmte Sorte, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) mit einer ehrlichen Alternative."},{"text":"Mit Zimtstange, 2 bis 3 Gewürznelken und optional Orangenschale aufsetzen. Einmal aufkochen, dann 30 bis 40 Minuten bei kleiner Hitze köcheln, bis die Früchte weich und die Flüssigkeit aromatisch dunkel ist.","tip":"Wie der Kompot ins Wigilia-Menü passt, zeigt der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan), hier geht es nur um das Rezept für den Kompot selbst."},{"text":"Mit Zucker oder Honig abschmecken, dabei sparsam süßen, denn die Süße der Früchte soll den Geschmack tragen. Zum Schluss die Zimtstange und die Nelken herausnehmen.","tip":"Wer den Kompot lieber klar möchte, seiht die Flüssigkeit durch ein feines Sieb ab und hebt die Früchte für ein Frühstücksmüsli auf."},{"text":"Den Kompot abkühlen lassen und kalt oder lauwarm in einer Karaffe oder Schüssel servieren, entweder mit den Früchten oder abgeseiht als klares Getränk.","tip":"Am Wigilia-Tisch passt er gut neben Barszcz und dem Fischgang, egal ob das [Karp](/de/rezepte/karp) oder [Ryba po grecku](/de/rezepte/ryba-po-grecku) ist."},{"text":"Reste halten sich im Kühlschrank 2 bis 3 Tage und schmecken dabei oft noch runder. Am nächsten Morgen passt der Kompot gut zum Frühstück oder als Begleitung zu Makowiec.","tip":"Am besten in einem verschlossenen Gefäß im Kühlschrank aufbewahren, damit der Kompot keine fremden Gerüche annimmt."}]'::jsonb, 'Kompot z suszu, dunkel, würzig-süß, nach Pflaume und Zimt, gleichzeitig Getränk und fruchtiger Nachtisch. Kompot z suszu geht vermutlich auf die Łemken zurück, eine Volksgruppe aus dem Niedrigen Beskiden im Südosten Polens, wo der Trockenobstkompot lokal „juha” hieß. Im Sommer wurde Obst getrocknet, um im Winter aus Pflaumen, Äpfeln und Birnen ein wärmendes, verdauungsförderndes Getränk zu kochen, lange bevor es überhaupt zur Wigilia gehörte. Der Brauch, ihn beim Weihnachtsessen zu servieren, kam erst später dazu und hat einen praktischen Grund: Die Wigilia besteht traditionell aus zwölf Gerichten, viele davon gebraten oder in Öl zubereitet wie Fisch und Pilze, und die Fruchtsäuren sowie die Ballaststoffe im Kompot helfen dabei, diese schwere Mahlzeit zu verdauen. Symbolisch stehen Äpfel für Gesundheit, Frieden und Liebe, während Pflaumen ein langes Leben andeuten sollen. Klar getrennt bleibt das Getränk vom gestärkten Fruchtdessert [Kisiel](/de/rezepte/kisiel), das mit Stärke gebunden wird und keine ganzen Fruchtstücke enthält. Den gesamten Menürahmen der Wigilia zeigt der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kompot-z-suszu', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kompot-z-suszu/13a705e3-541c-4681-9b6d-a4e18a1451a0.webp', 10, 0, 8, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kompot-z-suszu', 'de', 'Kompot z suszu – Polnischer Trockenobstkompott zu Weihnachten', 'kompot-z-suszu', 'Getränk aus 400 g Trockenobst und 2,5 l Wasser. Etwa 30 Minuten einweichen, dann 30–40 Minuten sanft köcheln.', '[{"text":"150 g getrocknete Äpfel, 100 g Birnen, 100 g Pflaumen und 50 g Aprikosen kontrollieren und kurz abspülen. Große Stücke nach Bedarf halbieren. Auf Kerne in den Pflaumen achten. Optionale 50 g Rosinen ebenfalls abspülen.","tip":"Geräucherte Pflaumen oder Birnen sind eine mögliche Rauchnote, keine Pflicht. Trockenobst findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Das Obst in einen großen Topf geben, mit 2,5 l kaltem Wasser übergießen und etwa 30 Minuten einweichen. Die Flüssigkeit nicht abgießen. Bei mehrstündigem Einweichen den abgedeckten Topf in den Kühlschrank stellen."},{"text":"1 Zimtstange, 3 Gewürznelken und nach Wunsch einen Streifen äußerer Orangenschale dazugeben. Die weiße Schicht unter der Schale kann bitter schmecken."},{"text":"Langsam aufkochen, dann etwa 30–40 Minuten sanft köcheln, bis die Früchte weich sind und das Wasser nach Obst schmeckt. Gelegentlich umrühren. Nicht dauerhaft sprudelnd kochen.","tip":"Zum Festtag mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan)."},{"text":"Erst jetzt probieren. Bei Bedarf bis zu 3 EL Zucker oder Honig einrühren. Zimtstange und Nelken entfernen und den Kompot nach Wunsch noch ziehen lassen."},{"text":"Warm, lauwarm oder gekühlt servieren, mit den Früchten oder durch ein Sieb gegossen. Zügig abkühlen und abgedeckt im Kühlschrank innerhalb von zwei bis drei Tagen trinken."}]'::jsonb, '## Was ist Kompot z suszu?
 
-## Einkaufen und kochen
+Kompot z suszu ist ein traditionelles polnisches Getränk aus getrockneten Früchten. Besonders zu Wigilia, dem polnischen Heiligabendessen, gehört dieser Trockenobstkompott in vielen Familien zum Festtagsmenü. Den Ablauf des Abends ordnet der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
 
-Eine fertige Susz-Mischung aus Pflaumen, Äpfeln, Birnen und Aprikosen bekommst du oft im [Polenladen](/de/blog/polenladen-einkaufen), aber auch gutes Trockenobst aus dem Supermarkt funktioniert, solange die Qualität stimmt. Fehlt eine bestimmte Sorte, findest du im Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) einen ehrlichen Ersatz. Zimtstange, Gewürznelken und ungespritzte Orangenschale kommen aus dem Gewürzregal, Wasser und Zucker oder Honig bilden die Basis.
+Die Grundlage bilden getrocknete Äpfel, Birnen und Pflaumen. Oft kommen Aprikosen, Zimt und Gewürznelken hinzu. Je nach Familienrezept schmeckt das Getränk fruchtig, leicht säuerlich oder angenehm rauchig.
 
-Der Kompot startet immer mit kaltem Wasser, damit die Aromen langsam aus dem Trockenobst gezogen werden, statt sofort zu verkochen. Nach dem ersten Aufkochen sollte die Hitze klein bleiben, denn zu starkes Blubbern zerkocht die Früchte zu Brei, statt sie sanft weich werden zu lassen. Gesüßt wird erst am Ende, weil Trockenobst schon von Natur aus viel Süße mitbringt und zu früh zugegebener Zucker das Gleichgewicht verschiebt. Gewürze wie Zimt und Nelken vor dem Servieren zu entfernen verhindert, dass ihr Aroma beim Ziehen im Kühlschrank zu dominant wird.
+Es wird warm, lauwarm oder gekühlt serviert. Anders als ein deutscher Obstkompott zum Löffeln ist kompot in der polnischen Küche meist ein Getränk. Ein mit Stärke angedicktes Fruchtdessert ist dagegen [Kisiel](/de/rezepte/kisiel).
 
-In Deutschland wird der Kompot oft schon am 23. Dezember gekocht, damit am Heiligabend selbst nur noch kaltgestellt werden muss und der Herd frei bleibt. Kinder dürfen das Obst abmessen und an Zimt und Nelken riechen, den heißen Topf übernehmen die Erwachsenen. Reste schmecken am nächsten Morgen gut zum Frühstück oder als fruchtige Beilage. Wer früh einkauft, findet die besten Susz-Mischungen im [Polenladen](/de/blog/polenladen-einkaufen), bevor sie kurz vor den Feiertagen knapp werden.
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 8 kleine Gläser. Die Menge hängt davon ab, wie viel Wasser verdampft und wie viel die Früchte aufnehmen.
 
-Kalt in einer Karaffe mit den Früchten oder abgeseiht als klares Getränk serviert, passt der Kompot an den Wigilia-Tisch neben Barszcz und Fischgang, ganz gleich ob [Karp](/de/rezepte/karp) oder [Ryba po grecku](/de/rezepte/ryba-po-grecku) auf dem Menü steht. Am Folgetag schmeckt er gut zu [Makowiec](/de/rezepte/makowiec) oder einfach zum Frühstück. Verwechseln sollte man ihn nicht mit einem frischen Apfelkompot, denn hier prägt allein das Trockenobst den Charakter.
+- 150 g getrocknete Äpfel
+- 100 g getrocknete Birnen
+- 100 g getrocknete Pflaumen, nach Wunsch teilweise geräuchert
+- 50 g getrocknete Aprikosen
+- 2,5 l Wasser
+- 1 Zimtstange
+- 3 ganze Gewürznelken
 
-Zu viel Zucker von Anfang an übertönt die natürliche Fruchtsüße, die der Kompot eigentlich schon mitbringt. Zu starkes Kochen zerfällt die Früchte zu Brei, statt sie sanft weich werden zu lassen. Frisches statt getrocknetes Obst im Verhältnis eins zu eins zu verwenden ergibt ein völlig anderes, viel dünneres Getränk. Verwechseln lässt sich der Kompot außerdem leicht mit dem gestärkten [Kisiel](/de/rezepte/kisiel), der keine ganzen Fruchtstücke enthält, und vergessene Gewürznelken im fertigen Getränk sorgen für unangenehme Überraschungen beim Trinken.
+Optional, erst nach dem Kochen entscheiden:
 
-Mehr Pflaumenanteil macht den Kompot dunkler und kräftiger, mehr Aprikose dagegen heller und milder süß. Ohne Gewürznelke wird die Note insgesamt sanfter, ein Spritzer Zitronensaft am Ende bringt zusätzliche Frische. Am Wigilia-Tisch passen als Nachbarn die Fischgerichte [Ryba po grecku](/de/rezepte/ryba-po-grecku) und [Karp](/de/rezepte/karp) sowie [Makowiec](/de/rezepte/makowiec) zum Nachtisch, während das gestärkte Pendant weiterhin [Kisiel](/de/rezepte/kisiel) heißt. Einkaufshilfen für Trockenobst und Ersatzzutaten liefern der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte](/de/blog/ersatzprodukte-de).', 'Kompot z suszu Rezept | Trockenobstkompot | Alemniam', 'Kompot z suszu: polnischer Trockenobstkompot für die Wigilia, bilingual mit Einkaufstipps in Deutschland und klarem Fokus auf das Getränk.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kompot-z-suszu', 'pl', 'Kompot z suszu', 'kompot-z-suszu', 'Ciemny kompot z suszonych śliwek, jabłek, gruszek i moreli, który na Wigilii pełni rolę napoju i owocowego deseru.', '[{"text":"Susz, czyli suszone śliwki, jabłka, gruszki, morele i opcjonalnie rodzynki, krótko opłucz i wsyp do dużego garnka z 2 do 2,5 litra zimnej wody. Jeśli owoce są bardzo twarde, namocz je wcześniej przez około 30 minut.","tip":"Gotową mieszankę suszu często znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Gdy brakuje jakiejś odmiany, uczciwy zamiennik podpowiada wpis o [zamiennikach składników](/pl/blog/zamienniki-skladnikow)."},{"text":"Dodaj laskę cynamonu, 2 do 3 goździków i opcjonalnie skórkę pomarańczy. Zagotuj raz, a potem gotuj 30 do 40 minut na małym ogniu, aż owoce zmiękną, a płyn zrobi się aromatyczny i ciemny.","tip":"To, jak kompot wpisuje się w menu wigilijne, pokazuje [menu wigilijne](/pl/blog/menu-wigilijne), a tutaj chodzi wyłącznie o sam przepis na kompot."},{"text":"Dopraw cukrem lub miodem, ale oszczędnie, bo słodycz owoców powinna prowadzić smak. Na koniec wyjmij laskę cynamonu i goździki.","tip":"Kto woli klarowny kompot, może przecedzić płyn przez drobne sitko, a owoce zachować na przykład do porannej owsianki."},{"text":"Ostudź kompot i podawaj go zimny lub letni w karafce albo misce, z owocami w środku lub przecedzony jako czysty napój.","tip":"Przy stole wigilijnym dobrze komponuje się z barszczem i daniem rybnym, niezależnie od tego, czy to [karp](/pl/rezepte/karp) czy [ryba po grecku](/pl/rezepte/ryba-po-grecku)."},{"text":"Resztki wytrzymają w lodówce 2 do 3 dni i często smakują wtedy jeszcze pełniej. Następnego ranka kompot pasuje do śniadania albo jako dodatek do makowca.","tip":"Najlepiej przechowywać go w zamkniętym naczyniu w lodówce, żeby nie nabrał obcych zapachów."}]'::jsonb, 'Kompot z suszu, ciemny, korzenno-słodki, ze śliwką i cynamonem, jednocześnie napój i deser. Kompot z suszu wywodzi się prawdopodobnie od Łemków, grupy etnicznej z Beskidu Niskiego, gdzie lokalnie nazywano go juhą. Latem suszono owoce, żeby zimą ugotować z nich rozgrzewający, wspomagający trawienie napój ze śliwek, jabłek i gruszek, długo zanim w ogóle trafił na wigilijny stół. Zwyczaj podawania go podczas wieczerzy pojawił się później i ma praktyczne uzasadnienie: Wigilia tradycyjnie składa się z dwunastu potraw, z których wiele jest smażonych albo tłustych, jak ryba czy grzyby, a kwasy owocowe i błonnik z kompotu pomagają strawić ten ciężki posiłek. Symbolicznie jabłka mają oznaczać zdrowie, pokój i miłość, a śliwki długie życie. Wyraźnie osobno zostaje przy tym gęsty, zagęszczany skrobią [kisiel](/pl/rezepte/kisiel), w którym nie ma całych kawałków owoców. Cały plan wigilijnego stołu pokazuje [menu wigilijne](/pl/blog/menu-wigilijne).
+- bis zu 3 EL Zucker oder Honig
+- 1 Streifen Schale einer gründlich gewaschenen Orange, deren Schale zum Verzehr geeignet ist
+- 50 g Rosinen
 
-## Zakupy i gotowanie
+Aktive Vorbereitung etwa 10 Minuten. Einweichen etwa 30 Minuten, empfohlen. Sanftes Kochen etwa 30–40 Minuten. Ziehen und Abkühlen richten sich nach dem gewünschten Geschmack und der Serviertemperatur. Ohne das vollständige Abkühlen liegen die Zeiten zusammen bei etwa 70–80 Minuten.
 
-Gotową mieszankę suszu ze śliwek, jabłek, gruszek i moreli często znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), ale dobry susz z supermarketu też się sprawdzi, jeśli jakość jest odpowiednia. Gdy brakuje jednej odmiany, uczciwy zamiennik podpowiadają [zamienniki składników](/pl/blog/zamienniki-skladnikow). Laska cynamonu, goździki i nieopryskiwana skórka pomarańczy pochodzą z przypraw, a woda z cukrem lub miodem tworzą bazę.
+Zusammen sind das 400 g Trockenobst. Eine fertige Mischung aus dem [Polenladen](/de/blog/polenladen-einkaufen) kannst du verwenden, wenn die Sorten ungefähr in diesem Verhältnis liegen. Fehlt eine Sorte, beschreibt [Ersatzprodukte](/de/blog/ersatzprodukte-de), worauf die Bezeichnung auf der Packung hinweist.
 
-Kompot zawsze zaczyna się od zimnej wody, żeby aromaty powoli wydobywały się z suszu, zamiast od razu się rozgotować. Po pierwszym zagotowaniu ogień powinien być mały, bo zbyt mocne bulgotanie rozgotuje owoce na papkę, zamiast delikatnie je zmiękczyć. Słodzi się dopiero na końcu, bo susz sam w sobie ma sporo cukru, a zbyt wczesne dosładzanie zaburza równowagę smaku. Wyjęcie cynamonu i goździków przed podaniem zapobiega temu, żeby ich aromat zdominował smak podczas stania w lodówce.
+## Kompot z suszu selber machen
 
-W Niemczech kompot często gotuje się już 23 grudnia, żeby w Wigilię trzeba było go tylko schłodzić, a kuchenka zostawała wolna. Dzieci mogą odmierzać owoce i wąchać cynamon z goździkami, gorący garnek zostaje przy dorosłych. Resztki dobrze smakują następnego ranka na śniadanie albo jako owocowy dodatek. Kto robi zakupy wcześnie, znajdzie najlepsze mieszanki suszu w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zanim zabraknie ich tuż przed świętami.
+Die getrockneten Äpfel, Birnen, Pflaumen und Aprikosen kontrollieren und in einem Sieb kurz abspülen. Sehr große Stücke nach Bedarf halbieren. Bei Pflaumen auf Kerne achten. Rosinen, wenn du sie verwendest, ebenfalls kurz abspülen.
 
-## Przy stole
+Das Obst mit den optionalen Rosinen in einen großen Topf geben, mit 2,5 l kaltem Trinkwasser übergießen und etwa 30 Minuten einweichen. Die Flüssigkeit nicht wegschütten. Sie trägt schon Aroma. Bei sehr hartem Obst kann längeres Einweichen helfen. Wer mehrere Stunden einweicht, stellt den abgedeckten Topf in den Kühlschrank.
 
-Podany na zimno w karafce z owocami albo przecedzony jako czysty napój, kompot pasuje do stołu wigilijnego obok barszczu i dania rybnego, niezależnie od tego, czy jest to [karp](/pl/rezepte/karp) czy [ryba po grecku](/pl/rezepte/ryba-po-grecku). Następnego dnia dobrze komponuje się z [makowcem](/pl/rezepte/makowiec) albo po prostu ze śniadaniem. Nie warto mylić go ze świeżym kompotem jabłkowym, bo tutaj charakter buduje wyłącznie susz.
+Zimtstange, drei Gewürznelken und nach Wunsch einen Streifen Orangenschale dazugeben. Möglichst nur die äußere, orangefarbene Schale verwenden. Die weiße Schicht darunter kann bitter schmecken.
 
-Zbyt duża ilość cukru od razu zagłusza naturalną słodycz, którą susz sam w sobie wnosi do kompotu. Zbyt mocne gotowanie rozgotowuje owoce na papkę, zamiast delikatnie je zmiękczyć. Użycie świeżych owoców w proporcji jeden do jednego zamiast suszu daje zupełnie inny, dużo rzadszy napój. Kompot łatwo pomylić też z gęstym [kisielem](/pl/rezepte/kisiel), w którym nie ma całych kawałków owoców, a zapomniane w gotowym napoju goździki potrafią nieprzyjemnie zaskoczyć podczas picia.
+Langsam zum Kochen bringen, dann die Hitze senken. Etwa 30–40 Minuten sanft köcheln, bis die Früchte weich sind und das Wasser kräftig nach Obst schmeckt. Gelegentlich umrühren. Dauerhaftes Sprudelkochen ist nicht nötig.
 
-Więcej śliwek robi kompot ciemniejszym i mocniejszym, a więcej moreli jaśniejszym i łagodniej słodkim. Bez goździka smak staje się delikatniejszy, a odrobina soku z cytryny na końcu dodaje świeżości. Przy stole wigilijnym sąsiadują z nim dania rybne [ryba po grecku](/pl/rezepte/ryba-po-grecku) i [karp](/pl/rezepte/karp) oraz [makowiec](/pl/rezepte/makowiec) na deser, podczas gdy zagęszczanym odpowiednikiem pozostaje [kisiel](/pl/rezepte/kisiel). Wskazówek zakupowych dotyczących suszu i zamienników szukaj w [sklepie polskim](/pl/blog/sklep-polski-zakupy) i w [zamiennikach składników](/pl/blog/zamienniki-skladnikow).', 'Kompot z suszu przepis | Kompot wigilijny | Alemniam', 'Kompot z suszu: polski kompot z suszonych owoców na Wigilię, dwujęzycznie z poradami zakupowymi w Niemczech i wyraźnym skupieniem na napoju.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Erst jetzt probieren. Manches Trockenobst ist schon süß genug. Wenn du süßen willst, höchstens etwa drei Esslöffel Zucker oder Honig einrühren. Zimtstange und Nelken herausnehmen. Nach Wunsch noch etwas ziehen lassen. Beim Ziehen kann das Aroma kräftiger werden.
+
+Warm, lauwarm oder gekühlt in Gläser füllen. Du kannst das Getränk mit den Früchten servieren oder durch ein Sieb in eine Karaffe gießen. Die weichen Früchte passen auch als kleine Beilage. Kerne vorher entfernen.
+
+## Welche Trockenfrüchte?
+
+Getrocknete Äpfel bringen Säure und ein vertrautes Apfelaroma. In vielen Rezepten sind sie die Grundlage.
+
+Getrocknete Birnen ergänzen eine milde Süße. Je nach Sorte und Trocknung brauchen sie etwas länger, bis sie weich sind.
+
+Getrocknete Pflaumen geben die dunkle Farbe und einen kräftigen Geschmack. Geräucherte Pflaumen oder Birnen bringen eine deutliche Rauchnote. Das ist eine übliche Möglichkeit, keine Pflicht. Für einen ersten Versuch nur einen Teil der Pflaumen durch geräucherte Früchte ersetzen.
+
+Getrocknete Aprikosen setzen eine weitere fruchtige Note gegen den kräftigen Pflaumengeschmack.
+
+## Einweichen, Rauch und Süße
+
+Einweichen ist nicht in jedem Rezept Pflicht. Viele polnische Fassungen weichen das Obst ein, andere setzen es direkt mit Wasser auf. Einweichen lässt sehr trockene Früchte Flüssigkeit aufnehmen und kann die Garzeit verkürzen. Hier sind etwa 30 Minuten der Ausgang. Länger geht, zählt dann aber zur Gesamtzeit.
+
+Mit geräucherten Pflaumen oder Birnen schmeckt der Kompot kräftiger. Wer das nicht mag, nimmt nur ungeräuchertes Obst.
+
+Trockenobst ist von sich aus süß. Deshalb erst nach dem Kochen kosten. Wirkt das Getränk zu konzentriert, etwas Trinkwasser angießen. Ist es sehr säuerlich, wenig Zucker oder Honig abrunden.
+
+## Aufbewahren
+
+Der Kompot lässt sich für das Weihnachtsessen vorbereiten. Nach dem Kochen nicht stundenlang warm stehen lassen. Zügig abkühlen und abgedeckt in den Kühlschrank stellen. Möglichst innerhalb von zwei bis drei Tagen trinken. Zum Servieren kann er kalt bleiben oder erneut erhitzt werden.
+
+## Häufige Fragen
+
+### Was bedeutet Kompot z suszu auf Deutsch?
+
+Wörtlich ist es Kompott aus getrocknetem Obst. In Polen meint kompot häufig ein Fruchtgetränk und nicht ein dickes Dessert.
+
+### Gehört Kompot z suszu zu Wigilia?
+
+In vielen polnischen Familien steht das Getränk am 24. Dezember auf dem Tisch. Früchte und Gewürze unterscheiden sich regional und von Haus zu Haus.
+
+### Kann ich den Kompot ohne Zucker machen?
+
+Ja. Bei süßen Trockenfrüchten wird oft kein Zucker zugegeben.
+
+### Muss er rauchig schmecken?
+
+Nein. Die Rauchnote kommt vor allem von geräucherten Trockenfrüchten. Ungeräuchertes Obst bleibt milder und stärker fruchtig.
+
+### Kann ich ihn am Vortag kochen?
+
+Ja. Zügig abkühlen und bis zum Servieren abgedeckt kalt stellen.
+
+### Warum ist mein Kompot so dunkel?
+
+Vor allem getrocknete Pflaumen geben Farbe ab. Je höher ihr Anteil, desto dunkler und oft kräftiger wird das Getränk.
+
+### Was mache ich mit den gekochten Früchten?
+
+Du kannst sie mit dem Getränk servieren, separat essen oder in einem passenden Fruchtdessert weiterverwenden. Kerne vorher entfernen.
+', 'Kompot z suszu – Polnischer Weihnachtskompott', 'Kompot z suszu: Polnischer Weihnachtskompott aus getrockneten Pflaumen, Äpfeln und Birnen. Mit Zimt, Nelken, Kochzeiten und Tipps für Wigilia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kompot-z-suszu', 'pl', 'Kompot z suszu – tradycyjny kompot wigilijny', 'kompot-z-suszu', 'Napój z 400 g suszu i 2,5 l wody. Około 30 minut moczenia, potem 30–40 minut łagodnego gotowania.', '[{"text":"150 g suszonych jabłek, 100 g gruszek, 100 g śliwek i 50 g moreli przejrzyj i krótko opłucz. Większe kawałki przekrój. Pestki śliwek usuń przed podaniem. Opcjonalne 50 g rodzynek też opłucz.","tip":"Wędzone śliwki lub gruszki dają nutę dymną, ale nie są obowiązkowe. Susz znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Owoce zalej 2,5 l zimnej wody i odstaw na około 30 minut. Wody nie wylewaj. Przy wielogodzinnym moczeniu wstaw przykryty garnek do lodówki."},{"text":"Dodaj 1 laskę cynamonu, 3 goździki i opcjonalnie pasek zewnętrznej skórki pomarańczy. Gruba biała warstwa może być gorzka."},{"text":"Powoli zagotuj, potem gotuj około 30–40 minut na małym ogniu, aż owoce zmiękną, a woda nabierze smaku. Nie gotuj gwałtownie przez cały czas.","tip":"Miejsce przy stole opisuje [menu wigilijne](/pl/blog/menu-wigilijne)."},{"text":"Spróbuj dopiero teraz. W razie potrzeby dodaj najwyżej około 3 łyżek cukru lub miodu. Wyjmij cynamon i goździki i odstaw kompot na chwilę."},{"text":"Podawaj na ciepło, letnio albo po schłodzeniu, z owocami albo po przecedzeniu. Szybko ostudź i trzymaj pod przykryciem w lodówce, najlepiej do dwóch, trzech dni."}]'::jsonb, '## Kompot z suszu na Wigilię
+
+Kompot z suszu to tradycyjny napój podawany w wielu polskich domach podczas wieczerzy wigilijnej. Przygotowuje się go z suszonych jabłek, gruszek i śliwek, często z morelami, cynamonem i goździkami. Plan wieczoru porządkuje [menu wigilijne](/pl/blog/menu-wigilijne).
+
+Może mieć delikatny, owocowy smak albo bardziej wyrazisty, lekko dymny aromat, jeśli użyjesz wędzonych owoców. Podajesz go na ciepło, letnio albo po schłodzeniu. Warto ugotować go wcześniej, żeby w dniu Wigilii mieć gotowy napój.
+
+## Składniki i czas
+
+Na około 8 niewielkich porcji. Ilość zależy od tego, ile wody wyparuje i ile wchłoną owoce.
+
+- 150 g suszonych jabłek
+- 100 g suszonych gruszek
+- 100 g suszonych śliwek, opcjonalnie częściowo wędzonych
+- 50 g suszonych moreli
+- 2,5 l wody
+- 1 laska cynamonu
+- 3 goździki
+
+Opcjonalnie, dopiero po ugotowaniu:
+
+- do 3 łyżek cukru lub miodu
+- 1 pasek skórki dokładnie umytej pomarańczy, której skórka nadaje się do jedzenia
+- 50 g rodzynek
+
+Przygotowanie składników około 10 minut. Moczenie około 30 minut. Gotowanie około 30–40 minut. Studzenie i naciąganie zależą od podania. Bez całkowitego studzenia czasy schodzą się przy około 70–80 minutach.
+
+Razem to 400 g suszu. Gotową mieszankę ze [sklepu polskiego](/pl/blog/sklep-polski-zakupy) możesz wziąć, gdy proporcje są zbliżone. Gdy brakuje jednej odmiany, nazwy na opakowaniu porównuje artykuł o [zamiennikach](/pl/blog/zamienniki-skladnikow).
+
+## Jak zrobić kompot z suszu?
+
+Suszone jabłka, gruszki, śliwki i morele przejrzyj i krótko opłucz na sitku. Większe kawałki możesz przekroić. Jeśli śliwki mają pestki, usuń je przed podaniem. Rodzynki, jeśli ich używasz, też krótko opłucz.
+
+Owoce przełóż do dużego garnka, zalej 2,5 litra zimnej wody i odstaw na około 30 minut. Wody nie wylewaj. Jest w niej już aromat. Bardzo twarde owoce można moczyć dłużej. Przy wielogodzinnym moczeniu wstaw przykryty garnek do lodówki.
+
+Dodaj laskę cynamonu, trzy goździki i opcjonalnie pasek skórki pomarańczowej. Używaj głównie pomarańczowej części, bez grubej białej warstwy.
+
+Powoli doprowadź do wrzenia, potem zmniejsz ogień. Gotuj około 30–40 minut na małej mocy, aż owoce zmiękną, a płyn nabierze smaku i koloru. Nie trzeba gotować gwałtownie. Wystarczy delikatne wrzenie.
+
+Spróbuj. Suszone owoce bywają na tyle słodkie, że cukier albo miód nie jest potrzebny. Jeśli słodzisz, weź niewielką ilość, najwyżej około trzech łyżek jako punkt wyjścia. Wyjmij cynamon i goździki. Odstaw na chwilę, żeby smaki się połączyły.
+
+Podawaj na ciepło, letnio albo po schłodzeniu. Przelej do dzbanka z częścią owoców albo przecedź przez sitko. Ugotowane owoce możesz podać osobno.
+
+## Jakie owoce?
+
+Jabłka dają delikatną kwaskowość. Gruszki wnoszą łagodną słodycz i pełniejszy aromat. Śliwki odpowiadają za ciemniejszy kolor i wyraźny smak. Śliwki niewędzone zostają bardziej owocowe, wędzone dodają nutę dymną. Morele urozmaicają mieszankę.
+
+## Moczenie, dym i słodycz
+
+Moczenie nie jest obowiązkowe w każdym przepisie. Pomaga nawodnić mocno wysuszony susz. Jedne przepisy dają pół godziny, inne kilka godzin albo noc. Tu wystarczy około 30 minut, a potem spokojne gotowanie do miękkości.
+
+Wędzone śliwki, jabłka albo gruszki dają mocniejszy smak. Nie każdy go lubi, więc kompot może powstać wyłącznie z owoców niewędzonych. Przy pierwszej próbie dodaj wędzonego suszu tylko trochę.
+
+Dosładzanie nie jest konieczne. Suszone owoce mają własną słodycz. Słodź dopiero po ugotowaniu i spróbowaniu.
+
+## Przechowywanie
+
+Po ugotowaniu szybko ostudź kompot i przelej do czystego, zamykanego naczynia. Trzymaj w lodówce i najlepiej wypij w ciągu dwóch do trzech dni. Możesz ugotować go dzień przed Wigilią.
+
+## Najczęstsze pytania
+
+### Ile gotować kompot z suszu?
+
+W tej wersji około 30–40 minut na małym ogniu, aż owoce zmiękną i oddadzą smak. W innych przepisach czas bywa krótszy, szczególnie po dłuższym moczeniu.
+
+### Ile suszu na 2,5 litra wody?
+
+Tutaj jest 400 g suszonych owoców. Proporcje możesz zmienić, jeśli lubisz napój łagodniejszy albo mocniejszy.
+
+### Czy dodaje się cukier?
+
+Nie zawsze. Najpierw spróbuj, bo owoce często wystarczają.
+
+### Czy kompot musi być z wędzonych śliwek?
+
+Nie. Możesz użyć samych owoców niewędzonych albo dodać niewielką ilość wędzonych śliwek czy gruszek.
+
+### Czy można zrobić go dzień wcześniej?
+
+Tak. Po ostudzeniu trzymaj go pod przykryciem w lodówce.
+
+### Czym różni się kompot z suszu od kisielu?
+
+Kompot z suszu jest napojem z gotowanych suszonych owoców. [Kisiel](/pl/rezepte/kisiel) to deser owocowy zagęszczany skrobią.
+
+### Czy owoce z kompotu można zjeść?
+
+Tak. Nadają się do podania osobno albo razem z napojem, o ile wcześniej usuniesz pestki.
+', 'Kompot z suszu – przepis na Wigilię', 'Kompot z suszu na Wigilię z suszonych jabłek, gruszek i śliwek. Sprawdź proporcje, czas moczenia, gotowanie i wskazówki dotyczące smaku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kompot-z-suszu';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 0, 400, 'g', 'g', 'Gemischtes Trockenobst (Pflaume, Apfel, Birne, Aprikose)', 'Mieszanka suszu (śliwka, jabłko, gruszka, morela)', 'polish', 'Polenladen, fertige Wigilia-Mischung oder eigene Mischung zusammenstellen', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 1, 2.5, 'l', 'l', 'Wasser', 'Woda', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 2, 1, 'Stück', 'szt.', 'Zimtstange', 'Laska cynamonu', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 3, 3, 'Stück', 'szt.', 'Gewürznelken', 'Goździki', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 4, 3, 'EL', 'łyżki', 'Zucker oder Honig', 'Cukier lub miód', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 5, 1, 'Streifen', 'pasek', 'Orangenschale (optional, ungespritzt)', 'Skórka pomarańczy (opcjonalnie)', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 6, 50, 'g', 'g', 'Rosinen (optional)', 'Rodzynki (opcjonalnie)', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 0, 150, 'g', 'g', 'Getrocknete Äpfel', 'Suszone jabłka', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 1, 100, 'g', 'g', 'Getrocknete Birnen', 'Suszone gruszki', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 2, 100, 'g', 'g', 'Getrocknete Pflaumen, nach Wunsch teilweise geräuchert', 'Suszone śliwki, opcjonalnie częściowo wędzone', 'produce', 'Rauchnote nur nach Wunsch, nicht die ganze Menge.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 3, 50, 'g', 'g', 'Getrocknete Aprikosen', 'Suszone morele', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 4, 2.5, 'l', 'l', 'Wasser', 'Woda', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 5, 1, 'Stück', 'szt.', 'Zimtstange', 'Laska cynamonu', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 6, 3, 'Stück', 'szt.', 'Gewürznelken', 'Goździki', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 7, 3, 'EL', 'łyżki', 'Zucker oder Honig, optional, bis zu', 'Cukier lub miód, opcjonalnie, do', 'pantry', 'Erst nach dem Kochen kosten. Oft unnötig.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 8, 1, 'Streifen', 'pasek', 'Orangenschale, optional', 'Skórka pomarańczy, opcjonalnie', 'produce', 'Schale muss zum Verzehr geeignet sein. Nur die äußere Schicht.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kompot-z-suszu', 9, 50, 'g', 'g', 'Rosinen, optional', 'Rodzynki, opcjonalnie', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kompot-z-suszu';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kompot-z-suszu', 'occasion-wigilia'), ('recipe-kompot-z-suszu', 'category-suess'), ('recipe-kompot-z-suszu', 'category-vegetarisch'), ('recipe-kompot-z-suszu', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-zupa-grzybowa
@@ -3113,51 +3844,164 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-makaron-z-makiem';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-makaron-z-makiem', 'occasion-wigilia'), ('recipe-makaron-z-makiem', 'category-suess'), ('recipe-makaron-z-makiem', 'category-schnell'), ('recipe-makaron-z-makiem', 'category-vegetarisch'), ('recipe-makaron-z-makiem', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-szarlotka
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-szarlotka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-szarlotka/9fbe4a10-d95c-4763-ad73-a9797fafaf87.webp', 35, 50, 12, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-ersatzprodukte-de', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-szarlotka', 'de', 'Szarlotka', 'szarlotka', 'Polnischer Apfelkuchen vom Blech mit Mürbeteig und saftigen Äpfeln, oft mit Streusel, klar zu unterscheiden von Racuchy, Piernik und Sernik.', '[{"text":"Für den Teig Mehl, kalte Butter, Zucker, Ei und eine Prise Salz zu einem glatten Mürbeteig verkneten, zwei Drittel für den Boden und ein Drittel für den Deckel oder die Streusel beiseitelegen. Den Teig 20 bis 30 Minuten kühlen.","tip":"Das ist Ofenteig vom Blech, keine Hefe-Pfanne wie [Racuchy](/de/rezepte/racuchy-jablka) und kein Honig-Gewürz-Kuchen wie [Piernik](/de/rezepte/piernik)."},{"text":"Äpfel schälen, entkernen, in Scheiben oder Würfel schneiden und mit Zucker, Zimt und etwas Zitronensaft mischen. Optional Semmelbrösel dünn auf den Boden streuen, damit der austretende Saft gebunden wird.","tip":"Säuerliche Äpfel wie Boskoop oder Elstar tragen den Kuchen besser als süße Sorten. Zimt und andere Gewürze findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen zeigt der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de)."},{"text":"Den Boden in eine gefettete Form oder aufs Blech drücken, die Apfelmasse verteilen und den restlichen Teig als Gitter, Deckel oder Streusel darauf verteilen. Bei mittlerer Ofentemperatur goldbraun backen, bis die Stäbchenprobe im Teig sauber bleibt und die Äpfel weich sind.","tip":"Als ruhiger Abschluss passt sie gut zum [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch), auch wenn der Fokus hier klar bei der Szarlotka selbst bleibt."},{"text":"Vollständig auskühlen lassen, bevor du sie in Stücke schneidest, sonst bricht der Boden leicht. Optional mit Puderzucker bestäuben und warm oder bei Zimmertemperatur zu Tee oder Kaffee servieren.","tip":"Gut abgedeckt hält sich der Kuchen ein bis zwei Tage, einzelne Stücke lassen sich auch gut einfrieren und später kurz auftauen."}]'::jsonb, 'Szarlotka, nach Apfel und Zimt, mürbe vom Blech, ein Kaffee- und Sonntagskuchen. Der Name Szarlotka geht auf die Charlotte russe zurück, ein Dessert, das der berühmte französische Konditor Marie-Antoine Carême Anfang des 19. Jahrhunderts für Zar Alexander I. kreierte und nach dessen Schwägerin Charlotte von Preußen benannte. Diese ursprüngliche Charlotte bestand aus Löffelbiskuits und einer Bayerischen Creme und hatte mit Äpfeln zunächst nichts zu tun. Erst in Polen entwickelte sich daraus über das 19. Jahrhundert ein völlig anderes Gebäck: Die einflussreiche Kochbuchautorin Lucyna Ćwierczakiewiczowa verwendete in ihren Rezepten bereits altbackenes Roggenbrot als Basis für eine Apfelfüllung, aus der sich mit der Zeit der heutige Mürbeteigkuchen entwickelte. Äpfel selbst sind in Polen seit dem 7. Jahrhundert bekannt, eingeführt von Zisterziensermönchen, und das Land zählt heute zu den größten Apfelexporteuren der Welt. Vom französischen Vorbild blieb am Ende nur der Name übrig, das Gericht dahinter ist rein polnisch. Klar unterschieden bleibt sie vom Hefe-Pfannkuchen [Racuchy z jabłkami](/de/rezepte/racuchy-jablka), vom Honig-Gewürzkuchen [Piernik](/de/rezepte/piernik), vom Quarkkuchen [Sernik](/de/rezepte/sernik) und vom Hefegugelhupf [Babka](/de/rezepte/babka).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-szarlotka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-szarlotka/9fbe4a10-d95c-4763-ad73-a9797fafaf87.webp', 25, 0, 12, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-ersatzprodukte-de', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-szarlotka', 'de', 'Szarlotka – Polnischer Apfelkuchen mit Mürbeteig', 'szarlotka', 'Vorbereitung etwa 25 Minuten, Teig 30 Minuten kühlen. Backen als Richtwert 50–60 Minuten bei 180 °C Ober-/Unterhitze in einer Form von 20 × 30 cm. Diese Backangaben sind noch nicht nachgebacken.', '[{"text":"Mehl, 80 g Zucker und Salz in eine Schüssel geben. Die kalte Butter in kleine Würfel schneiden und zusammen mit dem Ei hinzufügen. Zügig zu einem Teig verarbeiten, nur bis sich die Zutaten verbunden haben. Etwa zwei Drittel für den Boden und ein Drittel für die obere Schicht abteilen. Beide Teile abgedeckt etwa 30 Minuten kalt stellen. Den kleineren Teil bei Bedarf kurz ins Gefrierfach geben.","tip":"Kalte Butter und kurzes Kneten halten den Teig mürbe. Was Type 405 und 550 bedeuten, steht bei den [Mehltypen](/de/blog/mehltypen-deutschland)."},{"text":"Die Äpfel schälen, vierteln und die Kerngehäuse entfernen. Grob raspeln oder in kleine, dünne Stücke schneiden. Mit 40 g Zucker, Zimt und Zitronensaft vermengen. Bei sehr saftigen Äpfeln überschüssigen Saft etwas abtropfen lassen.","tip":"Säuerliche Sorten wie Boskoop oder Elstar passen zum süßen Teig. Zimt liegt oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Eine rechteckige Form von etwa 20 × 30 cm mit Backpapier auslegen. Den größeren Teigteil auf dem Boden verteilen, mit den Fingern andrücken und mehrfach mit einer Gabel einstechen.","tip":"180 °C und 20 × 30 cm sind der Richtwert für diese Mengen und noch nicht in dieser Form nachgebacken."},{"text":"Bei sehr feuchten Äpfeln den Boden dünn mit Semmelbröseln bestreuen. Die Apfelmasse gleichmäßig darauf verteilen und leicht glatt streichen."},{"text":"Den restlichen gekühlten Teig grob über die Äpfel raspeln und die Füllung möglichst vollständig, aber locker bedecken. Die Raspel nicht fest andrücken."},{"text":"Die Form auf die mittlere Schiene stellen. Als Richtwert etwa 50–60 Minuten bei 180 °C Ober-/Unterhitze backen, bis die Oberfläche goldbraun ist und der Boden am Rand durchgebacken ist.","tip":"Die Apfelfüllung bleibt feucht. Eine Stäbchenprobe allein zeigt nicht, ob der Kuchen fertig ist."},{"text":"Den Kuchen in der Form abkühlen lassen, bis die Füllung schnittfest ist. Nach Wunsch mit etwas Puderzucker bestäuben.","tip":"Abgedeckt für mehrere Tage in den Kühlschrank. Portionen lassen sich einfrieren, im Kühlschrank auftauen und kurz im Ofen erwärmen. Passt zum Kaffee nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch) oder zu einer [Familienfeier](/de/blog/imieniny-speiseplan)."}]'::jsonb, '## Szarlotka, traditioneller Apfelkuchen aus Polen
 
-## Einkaufen und kochen
+Szarlotka ist ein beliebter polnischer Apfelkuchen mit mürbem Butterteig und einer großzügigen Apfelfüllung. Besonders gut schmeckt er mit leicht säuerlichen Äpfeln, Zimt und einer dünnen, knusprigen Teigdecke.
 
-Für den Boden brauchst du Mehl, kalte Butter, Zucker und Ei, für die Füllung säuerliche Äpfel, Zimt und Zitrone, optional Semmelbrösel gegen zu viel Saft. Die Basis findest du im Supermarkt, Zimt und manchmal besonders aromatische Äpfel auch im [Polenladen](/de/blog/polenladen-einkaufen). Hefeteig mit Apfel gehört zu [Racuchy](/de/rezepte/racuchy-jablka), Honig und Gewürze zu [Piernik](/de/rezepte/piernik).
+In Polen gehört Szarlotka zu den klassischen Kuchen für Familienfeiern, Sonntagnachmittage und gemütliche Kaffeerunden. Viele Familien haben ihre eigene Variante, mit geraspeltem Teig, einer geschlossenen Decke oder Streuseln. Dieses Rezept verwendet einen einfachen Mürbeteig mit einer locker aufgelegten, geraspelten Teigdecke. Zum Kaffee nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch) oder zu einer [Familienfeier](/de/blog/imieniny-speiseplan) ist das die Form, die hier beschrieben wird.
 
-Der Mürbeteig sollte kurz und kalt verarbeitet werden, denn warmes, langes Kneten macht ihn zäh statt mürbe. Der Boden wird fest angedrückt, die Apfelmasse darf nicht zu nass sein, sonst weicht der Boden durch, hier helfen Brösel oder ein kurzes Vorschmoren der Äpfel. Ob Gitter, Deckel oder Streusel obenauf kommen, ist reine Hausvariante. Bei mittlerer Ofentemperatur wird die Oberfläche goldbraun, während die Äpfel weich garen, zu heiß gebacken bleibt die Kruste dunkel und die Äpfel innen hart. Vor dem Schneiden muss der Kuchen vollständig auskühlen, sonst bricht der Boden.
+## Zutaten
 
-Szarlotka ist der Apfelkuchen, den deutsche Gäste sofort verstehen und polnische Großeltern als richtig anerkennen, sobald der Teig mürbe und die Äpfel angenehm säuerlich sind. Ein Blech reicht für die ganze Woche, einzelne Stücke wandern gerne in den Freezer für spontanen Besuch. Spezialformen braucht es dafür nicht, eine Springform oder ein normales Backblech genügt völlig. Im [Polenladen](/de/blog/polenladen-einkaufen) und unter [Ersatzprodukte DE](/de/blog/ersatzprodukte-de) findest du bei Bedarf weitere Einkaufshilfen.
+Für eine rechteckige Backform von etwa 20 × 30 cm, ungefähr 12 Stücke.
 
-## Am Tisch
+Für den Mürbeteig: 350 g Weizenmehl Type 405 oder 550, 200 g kalte Butter, 80 g Zucker, 1 Ei Größe M und 1 Prise Salz. Was die Mehltypen bedeuten, steht bei den [Mehltypen in Deutschland](/de/blog/mehltypen-deutschland).
 
-In Stücken, oft mit Puderzucker bestäubt, zu Tee oder Kaffee, gerne als ruhiger Abschluss nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch). Klar getrennt bleiben davon der Hefe-Pfannkuchen [Racuchy](/de/rezepte/racuchy-jablka), der Gewürzkuchen [Piernik](/de/rezepte/piernik) und der Quarkkuchen [Sernik](/de/rezepte/sernik). Gut abgedeckt hält sie sich ein bis zwei Tage, einzelne Stücke lassen sich auch gut einfrieren.
+Für die Apfelfüllung: 1,2 kg säuerliche Äpfel, zum Beispiel Boskoop oder Elstar, gewogen vor dem Schälen, 40 g Zucker, 1½ TL gemahlener Zimt, 2 EL Zitronensaft und bei Bedarf 3 EL Semmelbrösel. Zusammen sind das weiterhin 120 g Zucker, nur klar auf Teig und Äpfel verteilt. Zimt findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
 
-Wer Szarlotka mit dem Hefe-Pfannkuchen [Racuchy](/de/rezepte/racuchy-jablka) verwechselt, erwartet fälschlich eine Pfanne statt eines Ofenkuchens. Zu warmes Kneten des Butterteigs macht ihn zäh, zu süße Äpfel ohne jede Säure lassen den Kuchen flach schmecken, und ein zu nasser Boden entsteht, wenn der Apfelsaft nicht gebunden wird. Zu frühes Schneiden lässt den noch warmen Boden auseinanderbrechen.
+Zum Servieren kannst du etwas Puderzucker darüberstäuben. Dafür steht keine feste Menge in der Einkaufsliste.
 
-Mit Streusel, mit Gitter, mit Deckel oder mit mehr Zimt bleibt sie im Kern immer dieselbe Szarlotka. Wer stattdessen einen Hefe-Pfannkuchen sucht, findet ihn bei [Racuchy](/de/rezepte/racuchy-jablka), einen Honig-Gewürzkuchen bei [Piernik](/de/rezepte/piernik), einen Käsekuchen bei [Sernik](/de/rezepte/sernik) und einen Hefegugelhupf bei [Babka](/de/rezepte/babka). Wer lieber Blätterteig mit Vanillecreme möchte, findet das bei [Napoleonka](/de/rezepte/napoleonka), als Alltagskultur passt das [Sonntagsessen](/de/blog/sonntagsessen-polnisch), und typische Zutaten liefert der [Polenladen](/de/blog/polenladen-einkaufen).', 'Szarlotka Rezept | Polnischer Apfelkuchen | Alemniam', 'Szarlotka: polnischer Apfelkuchen vom Blech mit Mürbeteig. Bilingual, klar getrennt von Racuchy, Piernik und Sernik.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-szarlotka', 'pl', 'Szarlotka', 'szarlotka', 'Polskie ciasto jabłkowe z blachy na kruchym cieście z soczystymi jabłkami, często z kruszonką, wyraźnie inne niż racuchy, piernik i sernik.', '[{"text":"Na ciasto zagnieć mąkę, zimne masło, cukier, jajko i szczyptę soli na gładkie kruche ciasto, dwie trzecie na spód, jedną trzecią na wierzch lub kruszonkę. Chłodź 20 do 30 minut.","tip":"To ciasto z pieca z blachy, a nie drożdże na patelni jak [racuchy](/pl/rezepte/racuchy-jablka) i nie miodowo-korzenny [piernik](/pl/rezepte/piernik)."},{"text":"Jabłka obierz, wydrąż, pokrój w plastry lub kostkę i wymieszaj z cukrem, cynamonem i sokiem z cytryny. Opcjonalnie posyp spód cienką warstwą bułki tartej, żeby związać wydzielający się sok.","tip":"Kwaśniejsze jabłka, na przykład boskoop lub elstar, lepiej niosą ciasto niż słodkie odmiany. Cynamon i inne przyprawy znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a zamienniki opisują [zamienniki składników](/pl/blog/zamienniki-skladnikow)."},{"text":"Wciśnij spód w natłuszczoną formę lub na blachę, rozłóż jabłka, a resztę ciasta ułóż jako kratkę, pokrywę lub kruszonkę. Piecz na złoto w średniej temperaturze, aż patyczek wbity w ciasto wyjdzie czysty, a jabłka będą miękkie.","tip":"Jako spokojne zwieńczenie pasuje dobrze do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), choć fokus zostaje wyraźnie przy samej szarlotce."},{"text":"Ostudź całkowicie przed krojeniem, inaczej spód łatwo się łamie. Opcjonalnie posyp cukrem pudrem i podawaj ciepłe lub w temperaturze pokojowej do herbaty lub kawy.","tip":"Dobrze przykryte ciasto trzyma się dzień lub dwa, a pojedyncze kawałki można też zamrozić i później krótko rozmrozić."}]'::jsonb, 'Szarlotka, jabłkowo-cynamonowy, kruchy z blachy, ciasto do kawy i na niedzielę. Nazwa szarlotka pochodzi od charlotte russe, deseru, który na początku XIX wieku słynny francuski cukiernik Marie-Antoine Carême stworzył dla cara Aleksandra I i nazwał na cześć jego szwagierki, Charlotty Pruskiej. Ta pierwotna charlotte składała się z biszkoptów i kremu bawarskiego i z jabłkami nie miała nic wspólnego. Dopiero w Polsce w ciągu XIX wieku powstało z tego zupełnie inne ciasto: wpływowa autorka książek kucharskich Lucyna Ćwierczakiewiczowa używała w swoich przepisach czerstwego razowego chleba jako podstawy pod nadzienie jabłkowe, z czego z czasem wykształcił się dzisiejszy kruchy placek. Same jabłka są w Polsce znane od VII wieku, sprowadzone przez cystersów, a kraj należy dziś do największych eksporterów jabłek na świecie. Z francuskiego pierwowzoru zostawiła się właściwie tylko nazwa, danie za nią stoi w pełni polskie. Wyraźnie osobno zostają drożdżowe [racuchy z jabłkami](/pl/rezepte/racuchy-jablka), miodowo-korzenny [piernik](/pl/rezepte/piernik), [sernik](/pl/rezepte/sernik) i drożdżowa [babka](/pl/rezepte/babka).
+## Backdaten
 
-## Zakupy i gotowanie
+Die Vorbereitung dauert etwa 25 Minuten. Der Teig kühlt 30 Minuten. Als Richtwert backst du bei 180 °C Ober-/Unterhitze etwa 50–60 Minuten in einer Form von 20 × 30 cm. Danach sollte der Kuchen abkühlen, bis er sich schneiden lässt. Eine feste Minutenzahl für das Abkühlen gibt es nicht, sie hängt von Form und Raumtemperatur ab.
 
-Na spód potrzebujesz mąki, zimnego masła, cukru i jajka, na farsz kwaskowych jabłek, cynamonu i cytryny, opcjonalnie bułki tartej na nadmiar soku. Bazę kupisz w markecie, cynamon i czasem szczególnie aromatyczne jabłka też w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Ciasto drożdżowe z jabłkiem należy do [racuchów](/pl/rezepte/racuchy-jablka), miód i przyprawy korzenne do [piernika](/pl/rezepte/piernik).
+Backzeit und Formgröße sind eine Präzisierung dieses Rezepts. Sie sind für diese Mengen noch nicht nachgebacken.
 
-Kruche ciasto trzeba wyrabiać krótko i na zimno, bo ciepłe i długie wyrabianie robi je gumowate zamiast kruchego. Spód mocno się wciska, a masa jabłkowa nie może być zbyt mokra, inaczej spód rozmięknie, tutaj pomaga bułka tarta lub krótkie podduszenie jabłek wcześniej. To, czy na wierzchu znajdzie się kratka, pokrywa czy kruszonka, zależy wyłącznie od zwyczaju domu. W średniej temperaturze wierzch robi się złoty, a jabłka miękną, za gorący piekarnik zostawia ciemną skórkę i twarde jabłka w środku. Przed krojeniem ciasto musi całkowicie ostygnąć, inaczej spód pęka.
+## Szarlotka selber machen
 
-Szarlotka to ciasto jabłkowe, które niemieccy goście od razu rozumieją, a polscy dziadkowie uznają za właściwe, gdy ciasto jest kruche, a jabłka przyjemnie kwaśne. Jedna blacha starcza na cały tydzień, a pojedyncze kawałki chętnie trafiają do zamrażarki na wypadek nieplanowanych gości. Specjalne formy nie są potrzebne, wystarczy tortownica lub zwykła blacha. W [sklepie polskim](/pl/blog/sklep-polski-zakupy) i pod [zamiennikami składników](/pl/blog/zamienniki-skladnikow) znajdziesz w razie potrzeby dodatkowe wskazówki zakupowe.
+Gib Mehl, 80 g Zucker und Salz in eine Schüssel. Schneide die kalte Butter in kleine Würfel und gib sie zusammen mit dem Ei dazu. Verarbeite die Zutaten zügig zu einem zusammenhängenden Teig, nur so lange, bis sie sich verbunden haben. Zu langes Kneten kann die mürbe Konsistenz beeinträchtigen. Teile etwa zwei Drittel für den Boden und ein Drittel für die obere Schicht ab. Stelle beide Teile abgedeckt etwa 30 Minuten kalt. Den kleineren Teil kannst du bei Bedarf kurz ins Gefrierfach geben, damit er sich später leichter raspeln lässt.
 
-## Przy stole
+Schäle die Äpfel, viertle sie und entferne die Kerngehäuse. Rasple sie grob oder schneide sie in kleine, dünne Stücke. Menge sie mit 40 g Zucker, Zimt und Zitronensaft. Wenn die Äpfel sehr saftig sind, lass überschüssigen Saft etwas abtropfen. Die Füllung soll saftig bleiben, aber nicht in Flüssigkeit schwimmen.
 
-W kawałkach, często z cukrem pudrem, do herbaty lub kawy, chętnie jako spokojne zwieńczenie po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Wyraźnie osobno zostają drożdżowe [racuchy](/pl/rezepte/racuchy-jablka), korzenny [piernik](/pl/rezepte/piernik) i [sernik](/pl/rezepte/sernik). Dobrze przykryta trzyma się dzień lub dwa, a pojedyncze kawałki można też zamrozić.
+Heize den Backofen auf 180 °C Ober-/Unterhitze vor. Lege eine rechteckige Form von etwa 20 × 30 cm mit Backpapier aus. Verteile den größeren Teigteil gleichmäßig auf dem Boden und drücke ihn mit den Fingern an. Stich den Teig mehrfach mit einer Gabel ein.
 
-Mylenie szarlotki z drożdżowymi [racuchami](/pl/rezepte/racuchy-jablka) prowadzi do błędnego oczekiwania patelni zamiast pieczenia w piekarniku. Zbyt ciepłe wyrabianie kruchego ciasta robi je gumowatym, zbyt słodkie jabłka bez odrobiny kwasu spłaszczają smak, a mokry spód pojawia się, gdy sok z jabłek nie zostanie związany. Zbyt wczesne krojenie łamie jeszcze ciepły spód.
+Bei sehr feuchten Äpfeln bestreue den Boden dünn mit Semmelbröseln. Verteile die Apfelmasse gleichmäßig darauf und streiche sie leicht glatt.
 
-Z kruszonką, z kratką, z pokrywą albo z większą ilością cynamonu, w środku wciąż zostaje tą samą szarlotką. Kto szuka drożdżowego placka na patelni, znajdzie go w [racuchach](/pl/rezepte/racuchy-jablka), korzennego ciasta w [pierniku](/pl/rezepte/piernik), sernika w [serniku](/pl/rezepte/sernik), a drożdżowej formy w [babce](/pl/rezepte/babka). Kto woli ciasto francuskie z kremem, znajdzie je w [napoleonce](/pl/rezepte/napoleonka), do kultury dnia pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny), a typowe specjały kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).', 'Szarlotka przepis | Ciasto jabłkowe | Alemniam', 'Szarlotka: polskie ciasto jabłkowe z blachy na kruchym cieście. Dwujęzycznie, jasno osobno od racuchów, piernika i sernika.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Rasple den restlichen gekühlten Teig grob über die Äpfel und bedecke die Füllung möglichst vollständig, aber locker. Drücke die Teigraspel nicht fest an. So kann die Oberfläche beim Backen mürbe bleiben.
+
+Stelle die Form auf die mittlere Schiene. Backe als vorläufigen Richtwert etwa 50–60 Minuten bei 180 °C Ober-/Unterhitze. Die Oberfläche sollte goldbraun sein und der Mürbeteig durchgebacken, besonders der Boden am Rand der Form. Weil die Apfelfüllung feucht bleibt, ist eine Stäbchenprobe allein kein zuverlässiges Zeichen.
+
+Nimm den Kuchen aus dem Ofen und lass ihn zuerst in der Form abkühlen. Für saubere Stücke warte, bis die Füllung schnittfest ist. Nach Wunsch mit etwas Puderzucker bestäuben. Szarlotka schmeckt pur, mit einer Tasse Kaffee oder leicht erwärmt mit Vanilleeis.
+
+## Welche Äpfel eignen sich?
+
+Für Szarlotka werden gern säuerliche Äpfel verwendet, weil sie einen Kontrast zum süßen Mürbeteig bilden. Boskoop ist kräftig säuerlich und aromatisch. Elstar ist aromatisch und süß-säuerlich. Granny Smith ist deutlich säuerlich und relativ fest. In Polen sind auch Szara Reneta und Antonówka beliebte Sorten für Apfelkuchen.
+
+## Tipps
+
+Kalte Butter erleichtert bei dieser Teigmethode die Verarbeitung und hilft, die mürbe Struktur zu erhalten.
+
+Wenn die Äpfel sehr viel Saft verlieren, lass sie kurz abtropfen und streue bei Bedarf Semmelbrösel auf den Teigboden. Bei besonders feuchten Äpfeln kann es sinnvoll sein, einen Teil der Flüssigkeit vor dem Backen abzutrennen.
+
+Statt geraspeltem Teig kann auch eine ausgerollte Teigdecke oder ein Gitter verwendet werden. Dabei können sich Backverhalten und Bräunung verändern. Dieses Rezept beschreibt die geraspelte Decke.
+
+Die warme Apfelfüllung ist zunächst weich. Während des Abkühlens wird sie fester, sodass sich der Kuchen leichter in gleichmäßige Stücke schneiden lässt.
+
+Den vollständig abgekühlten Kuchen abgedeckt lagern. Für eine mehrtägige Aufbewahrung empfiehlt sich der Kühlschrank. Portionen lassen sich einfrieren. Gut verpacken, im Kühlschrank auftauen und bei Bedarf kurz im Ofen erwärmen.
+
+## Häufige Fragen
+
+### Was ist der Unterschied zwischen Szarlotka und Apfelkuchen?
+
+Szarlotka ist eine polnische Apfelkuchen-Tradition. Typisch sind eine großzügige Apfelfüllung und häufig Mürbeteig. Der deutsche Begriff Apfelkuchen umfasst dagegen zahlreiche Teigarten und Varianten.
+
+### Kann man Szarlotka ohne Backpulver backen?
+
+Ja. Dieses Rezept verwendet einen klassischen Mürbeteig ohne Backpulver. Andere polnische Rezepte enthalten Backpulver für eine etwas andere Teigstruktur.
+
+### Muss man Äpfel für Szarlotka vorher kochen?
+
+Nein. Dünn geschnittene oder geraspelte Äpfel können direkt verwendet werden. Manche Rezepte dünsten die Äpfel vorher, damit weniger Flüssigkeit während des Backens austritt.
+
+### Kann ich Weizenmehl Type 550 statt Type 405 verwenden?
+
+Ja. Beide Mehlsorten können für diesen Mürbeteig verwendet werden. Je nach Mehl und Eigröße kann sich die Teigkonsistenz etwas unterscheiden.
+
+### Warum wird der Boden von Szarlotka manchmal weich?
+
+Zu viel Apfelsaft, ein sehr dicker Belag oder unzureichendes Durchbacken können den Boden weich machen. Die Feuchtigkeit der Füllung und die Formgröße spielen dabei eine wichtige Rolle.', 'Szarlotka Rezept – Polnischer Apfelkuchen', 'Szarlotka Rezept: Polnischer Apfelkuchen mit knusprigem Mürbeteig, saftigen Äpfeln und Zimt. Mit Backtemperatur, Backzeit und einfachen Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-szarlotka', 'pl', 'Szarlotka – tradycyjny placek z jabłkami na kruchym cieście', 'szarlotka', 'Przygotowanie około 25 minut, ciasto 30 minut w chłodzie. Pieczenie orientacyjnie 50–60 minut w 180 °C, góra–dół, forma 20 × 30 cm. Tych danych jeszcze nie sprawdzono wypiekiem próbnym.', '[{"text":"Do miski wsyp mąkę, 80 g cukru i szczyptę soli. Dodaj zimne masło pokrojone w kostkę oraz jajko. Zagnieć składniki szybko, tylko do jednolitego ciasta. Podziel je na około dwie trzecie na spód i jedną trzecią na wierzch. Obie części włóż na około 30 minut do lodówki. Mniejszą możesz na krótko przełożyć do zamrażalnika.","tip":"Zimne masło i krótkie zagniatanie zostawiają ciasto kruche. Co znaczą typy 405 i 550, opisuje tekst o [typach mąki](/pl/blog/typy-maki-w-niemczech)."},{"text":"Jabłka obierz, przekrój na ćwiartki i usuń gniazda nasienne. Zetrzyj na tarce o dużych oczkach albo pokrój w drobne, cienkie kawałki. Wymieszaj z 40 g cukru, cynamonem i sokiem z cytryny. Jeśli puszczą bardzo dużo soku, odsącz część płynu.","tip":"Kwaśniejsze odmiany, na przykład Boskoop albo Elstar, pasują do słodszego ciasta. Cynamon często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Rozgrzej piekarnik do 180 °C z grzaniem góra–dół. Formę około 20 × 30 cm wyłóż papierem do pieczenia. Większą częścią ciasta wylep dno, dociśnij palcami i nakłuj widelcem.","tip":"180 °C i forma 20 × 30 cm to punkt odniesienia dla tych ilości. Nie są jeszcze sprawdzone wypiekiem próbnym."},{"text":"Jeśli jabłka są bardzo soczyste, posyp spód cienką warstwą bułki tartej. Rozłóż nadzienie równomiernie i lekko je wyrównaj."},{"text":"Mniejszą część zimnego ciasta zetrzyj na tarce o dużych oczkach na jabłka. Przykryj nadzienie możliwie równomiernie i nie dociskaj startego ciasta."},{"text":"Wstaw formę na środkowy poziom. Piecz około 50–60 minut w 180 °C, aż wierzch będzie rumiany, a spód przy brzegu dopieczony.","tip":"Jabłka zostają wilgotne. Sama próba suchego patyczka nie pokazuje, czy szarlotka jest gotowa."},{"text":"Zostaw ciasto w formie, aż nadzienie będzie zwarte i da się je pokroić. Przed podaniem możesz oprószyć je cukrem pudrem.","tip":"Przykryte trzyma się kilka dni w lodówce. Porcje można zamrozić, rozmrozić w lodówce i krótko podgrzać. Pasuje do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny) albo na [imieniny](/pl/blog/menu-imieniny)."}]'::jsonb, '## Szarlotka, klasyczne polskie ciasto z jabłkami
+
+Szarlotka to jedno z najbardziej lubianych ciast w polskiej kuchni domowej. Łączy delikatne, kruche ciasto z dużą ilością aromatycznych jabłek i cynamonem.
+
+Najczęściej podaje się ją do kawy lub herbaty, podczas rodzinnych spotkań i niedzielnych podwieczorków. Istnieje wiele domowych odmian: z kruszonką, tartym ciastem, kratką albo pełną warstwą kruchego ciasta na wierzchu. W tej wersji przygotujesz szarlotkę z tartym ciastem, kwaśniejszymi jabłkami i cynamonem. Pasuje do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny) i na [imieniny](/pl/blog/menu-imieniny).
+
+## Składniki
+
+Na formę około 20 × 30 cm, około 12 kawałków.
+
+Kruche ciasto: 350 g mąki pszennej, na przykład niemiecki typ 405 lub 550, 200 g zimnego masła, 80 g cukru, 1 jajko rozmiar M i 1 szczypta soli. Co znaczą te typy mąki, opisuje tekst o [typach mąki w Niemczech](/pl/blog/typy-maki-w-niemczech).
+
+Nadzienie: 1,2 kg kwaśniejszych jabłek, na przykład Boskoop albo Elstar, waga przed obraniem, 40 g cukru, 1½ łyżeczki mielonego cynamonu, 2 łyżki soku z cytryny i w razie potrzeby 3 łyżki bułki tartej. Razem zostaje 120 g cukru, tylko wyraźnie podzielone między ciasto i jabłka. Cynamon często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Do posypania możesz użyć cukru pudru. Stałej ilości na liście zakupów nie ma.
+
+## Pieczenie
+
+Przygotowanie zajmuje około 25 minut. Ciasto chłodzi się 30 minut. Jako punkt odniesienia pieczesz w 180 °C z grzaniem góra–dół przez około 50–60 minut, w formie 20 × 30 cm. Potem ciasto powinno ostygnąć, aż da się je pokroić. Stałej liczby minut na studzenie nie ma, zależy od formy i temperatury w kuchni.
+
+Czas pieczenia i rozmiar formy są doprecyzowaniem tego przepisu. Przy tych proporcjach nie są jeszcze sprawdzone wypiekiem próbnym.
+
+## Jak zrobić szarlotkę?
+
+Do miski wsyp mąkę, 80 g cukru i szczyptę soli. Dodaj zimne masło pokrojone w kostkę oraz jajko. Zagnieć składniki szybko, tylko do jednolitego ciasta. Nie wyrabiaj go zbyt długo. Podziel ciasto na większą część, około dwóch trzecich, na spód i mniejszą na wierzch. Włóż obie części do lodówki na około 30 minut. Mniejszą możesz na krótko przełożyć do zamrażalnika, żeby łatwiej zetrzeć ją na tarce.
+
+Jabłka obierz, przekrój na ćwiartki i usuń gniazda nasienne. Zetrzyj na tarce o dużych oczkach albo pokrój w drobne, cienkie kawałki. Dodaj 40 g cukru, cynamon i sok z cytryny. Jeśli jabłka puszczą bardzo dużo soku, odsącz część płynu. Nadzienie ma zostać soczyste, ale nie pływać w soku.
+
+Rozgrzej piekarnik do 180 °C z grzaniem góra–dół. Formę około 20 × 30 cm wyłóż papierem do pieczenia. Większą częścią schłodzonego ciasta wylep równomiernie dno. Nakłuj je w kilku miejscach widelcem.
+
+Jeśli jabłka są bardzo soczyste, posyp spód cienką warstwą bułki tartej. Rozłóż jabłka równomiernie i lekko wyrównaj powierzchnię.
+
+Mniejszą część zimnego ciasta zetrzyj na tarce o dużych oczkach bezpośrednio na jabłka. Przykryj nadzienie możliwie równomiernie. Nie dociskaj startego ciasta do jabłek.
+
+Wstaw formę na środkowy poziom. Piecz około 50–60 minut w 180 °C. Ciasto powinno być rumiane, a spód dopieczony, szczególnie przy brzegu formy. Przy wilgotnych jabłkach sama próba suchego patyczka nie wystarcza.
+
+Wyjmij szarlotkę z piekarnika i zostaw ją w formie do przestudzenia. Najłatwiej pokroić ją, gdy nadzienie jest bardziej zwarte. Przed podaniem możesz oprószyć ciasto cukrem pudrem. Smakuje sama, do kawy albo lekko podgrzana z lodami waniliowymi.
+
+## Jakie jabłka?
+
+Najlepiej sprawdzają się odmiany o wyraźnym, lekko kwaśnym smaku. W Polsce popularne są szara reneta i antonówka. W Niemczech możesz wykorzystać też Boskoop, Elstar albo Granny Smith. Wybieraj jędrne owoce o wyrazistym smaku, które nie są nadmiernie wodniste.
+
+## Jak uniknąć mokrego spodu?
+
+Bardzo soczyste jabłka mogą puścić sporo płynu jeszcze przed pieczeniem. Warto wtedy delikatnie je odsączyć. Cienka warstwa bułki tartej może wchłonąć część wilgoci w trakcie pieczenia. W bardzo dużej formie warstwy ciasta i jabłek będą cieńsze, a czas pieczenia i konsystencja mogą się zmienić. Ciepła masa jabłkowa jest miękka. Po wystudzeniu szarlotkę łatwiej pokroić na równe kawałki.
+
+## Przechowywanie
+
+Po całkowitym wystudzeniu ciasto można przykryć i trzymać w lodówce przez kilka dni. Szarlotka nadaje się też do mrożenia. Pokrój ją na porcje, szczelnie zapakuj i rozmrażaj w lodówce. W razie potrzeby krótko podgrzej kawałek w piekarniku.
+
+## Najczęstsze pytania
+
+### Czy szarlotkę można zrobić bez proszku do pieczenia?
+
+Tak. W tym przepisie kruche ciasto przygotowujesz bez proszku do pieczenia. W innych domowych wersjach dodaje się go, aby uzyskać nieco inną strukturę.
+
+### Czy jabłka trzeba wcześniej podsmażyć?
+
+Nie. Drobno pokrojone albo starte jabłka można wykorzystać na surowo. Jeśli są bardzo soczyste, warto odsączyć nadmiar płynu.
+
+### Czy mogę użyć mąki typu 550?
+
+Tak. Niemiecka mąka pszenna typu 550 nadaje się do tego ciasta. Konsystencja może nieco różnić się od ciasta z mąki typu 405.
+
+### Dlaczego kruche ciasto jest twarde?
+
+Jedną z przyczyn może być zbyt długie wyrabianie. Kruche ciasto należy łączyć możliwie szybko i nie zagniatać dłużej, niż jest to potrzebne.
+
+### Czy szarlotkę można zamrozić?
+
+Tak. Po wystudzeniu pokrój ciasto na porcje, dobrze zabezpiecz przed wysychaniem i włóż do zamrażarki.', 'Szarlotka – tradycyjny przepis z jabłkami', 'Szarlotka na kruchym cieście z jabłkami i cynamonem. Sprawdź składniki, temperaturę i czas pieczenia oraz wskazówki, jak uniknąć mokrego spodu.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-szarlotka';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 0, 350, 'g', 'g', 'Mehl Type 405/550', 'Mąka typ 405/550', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 0, 350, 'g', 'g', 'Weizenmehl, Type 405 oder 550', 'Mąka pszenna, typ 405 lub 550', 'pantry', 'Type 405 oder 550.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 1, 200, 'g', 'g', 'Kalte Butter', 'Zimne masło', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 2, 120, 'g', 'g', 'Zucker (Teig + Äpfel)', 'Cukier (ciasto + jabłka)', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 3, 1, 'Stück', 'szt.', 'Ei', 'Jajko', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 4, 1.2, 'kg', 'kg', 'Äpfel (säuerlich, z. B. Boskoop/Elstar)', 'Jabłka (kwaśniejsze, np. Boskoop/Elstar)', 'produce', 'Supermarkt, säuerliche Sorten bevorzugen', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 5, 1.5, 'TL', 'łyżeczki', 'Zimt', 'Cynamon', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 6, 2, 'EL', 'łyżki', 'Zitronensaft', 'Sok z cytryny', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 7, 3, 'EL', 'łyżki', 'Semmelbrösel (optional, gegen Saft)', 'Bułka tarta (opcjonalnie, na sok)', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 8, 1, 'Prise', 'szczypta', 'Prise Salz', 'Szczypta soli', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 2, 80, 'g', 'g', 'Zucker für den Teig', 'Cukier do ciasta', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 3, 1, 'Stück', 'szt.', 'Ei, Größe M', 'Jajko, rozmiar M', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 4, 1, 'Prise', 'szczypta', 'Salz', 'Sól', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 5, 1.2, 'kg', 'kg', 'Säuerliche Äpfel', 'Kwaśniejsze jabłka', 'produce', 'Gewicht vor dem Schälen. Zum Beispiel Boskoop oder Elstar.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 6, 40, 'g', 'g', 'Zucker für die Äpfel', 'Cukier do jabłek', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 7, 1.5, 'TL', 'łyżeczki', 'Gemahlener Zimt', 'Cynamon mielony', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 8, 2, 'EL', 'łyżki', 'Zitronensaft', 'Sok z cytryny', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-szarlotka', 9, 3, 'EL', 'łyżki', 'Semmelbrösel', 'Bułka tarta', 'pantry', 'Nur bei sehr saftigen Äpfeln, zum Binden von Saft.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-szarlotka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-szarlotka', 'occasion-niedziela'), ('recipe-szarlotka', 'category-suess'), ('recipe-szarlotka', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-mazurek
@@ -3351,50 +4195,206 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-kluski-kladzione';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kluski-kladzione', 'occasion-niedziela'), ('recipe-kluski-kladzione', 'technique-teig'), ('recipe-kluski-kladzione', 'category-hauptgerichte'), ('recipe-kluski-kladzione', 'category-vegetarisch'), ('recipe-kluski-kladzione', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-krupnik
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-krupnik', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-krupnik/d71fb2f2-23ab-4055-a851-2042de77b343.webp', 20, 55, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-sonntagsessen', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'de', 'Krupnik', 'krupnik', 'Eine wärmende polnische Suppe aus Perlgerste und Wurzelgemüse, wahlweise mit zartem Hühnerfleisch, ganz anders als die Erbsensuppe Grochówka oder die dunkle Pilzsuppe Zupa grzybowa.', '[{"text":"Die Perlgerste in einem Sieb gründlich abspülen. Zwiebel, Karotte, Sellerie und Petersilienwurzel würfeln und, falls verwendet, das Hühnerfleisch in Stücke schneiden. Die Zwiebel in Butter oder Öl glasig dünsten und die Gerste kurz mitrösten, bis sie leicht nussig duftet.","tip":"Krupnik lebt von der Gerste, nicht von Erbsen wie bei der [Grochówka](/de/rezepte/grochowka). Einen Überblick über die ganze Suppenfamilie gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen)."},{"text":"Mit Wasser oder einer leichten Hühner- oder Gemüsebrühe auffüllen und Lorbeerblatt, Pfeffer sowie das restliche Wurzelgemüse hinzufügen. Die Suppe 35 bis 45 Minuten ruhig köcheln lassen, bis die Gerste weich ist und der Topf von selbst leicht bindet. Nicht pürieren, denn Krupnik soll nach Körnern schmecken und nicht nach Brei.","tip":"Wie du eine klare, kräftige Brühe hinbekommst, zeigt die [Rosół-Technik](/de/blog/rosol-technik). Gute Perlgerste findest du oft günstiger im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Die Hühnerstücke, falls verwendet, im Topf mitgaren oder bereits gegartes Fleisch erst gegen Ende zugeben, damit es nicht trocken wird. Mit Salz abschmecken und nur sparsam mit Säure arbeiten, denn Krupnik soll rund und getreidewarm schmecken, nicht sauer. Zum Schluss frischen Dill oder Petersilie einrühren.","tip":"Die Suppe bleibt hell und getreidig, ganz anders als der dunkle Trockenpilzsud der [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Als Alltagsgericht passt sie gut in den Rahmen des [polnischen Sonntagsessens](/de/blog/sonntagsessen-polnisch)."},{"text":"Heiß in tiefen Tellern servieren, dazu passt frisches Brot. Reste halten sich gut im Kühlschrank und schmecken am zweiten Tag oft sogar runder, weil sich die Aromen setzen. Da die Gerste weiter Flüssigkeit zieht, beim Aufwärmen einfach etwas Brühe oder Wasser nachgießen.","tip":"Fehlt dir Perlgerste, findest du ehrliche Alternativen bei den [Ersatzprodukten](/de/blog/ersatzprodukte-de). Am Charakter ändert das nichts, es bleibt eine Gerstensuppe und keine Erbsensuppe."}]'::jsonb, 'Krupnik, getreidewarm, nach Gerste und Wurzelgemüse, Alltag und Sonntagstopf. Der Name Krupnik kommt vom altpolnischen Wort krupy, das schlicht Grütze oder Graupen bedeutet, und die Suppe reicht bis ins Mittelalter zurück. Ursprünglich war sie eine schlichte, oft fastentaugliche Grützsuppe für Bauern und Landarbeiter, erst ab dem 18. Jahrhundert fand sie den Weg auf bürgerliche und adlige Tische, unter anderem in Lucyna Ćwierczakiewiczowas berühmtes Kochbuch „365 obiadów za 5 złotych“ aus dem 19. Jahrhundert. Je nach Region unterscheidet sich Krupnik bis heute: In den Bergen der Podhale kommt traditionell mehr Wurzelgemüse hinein, in Masowien wird die Suppe deutlich fleischiger gekocht. Krupnik ist dabei weder die dicke Erbsensuppe [Grochówka](/de/rezepte/grochowka) noch die klare Festtagsbrühe [Rosół](/de/rezepte/rosol) noch die Sauerkrautsuppe [Kapuśniak](/de/rezepte/kapusniak). Einen Überblick über die ganze Suppenlandschaft gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-krupnik', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-krupnik/d71fb2f2-23ab-4055-a851-2042de77b343.webp', 20, 0, 4, null, null, '{}'::jsonb, '', array['post-polnische-suppen', 'post-sonntagsessen', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'de', 'Krupnik – Polnische Graupensuppe mit Gemüse', 'krupnik', 'Polnische Graupensuppe mit kleinen Graupen, Kartoffeln, Karotten und fertiger Brühe. Köcheln etwa 35–45 Minuten. Gegartes Huhn ist optional.', '[{"text":"Kartoffeln, Karotten, Petersilienwurzel und Knollensellerie schälen. Die Kartoffeln in etwa 1,5 cm große Würfel schneiden, das Wurzelgemüse etwas feiner. Die Zwiebel schälen und fein hacken.","tip":"Petersilienwurzel und Knollensellerie sind zwei Zutaten. Kleine Graupen stehen oft im Getreideregal oder im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Butter oder Rapsöl in einem großen Topf bei mittlerer Hitze erwärmen. Die Zwiebel etwa 3 Minuten glasig dünsten. Karotten, Petersilienwurzel und Sellerie dazugeben und weitere 2–3 Minuten anschwitzen, ohne sie stark zu bräunen."},{"text":"Die kleinen Graupen nach Packungsangabe vorbereiten und bei Bedarf kalt abspülen. Mit 1,8 l Brühe, dem Lorbeerblatt und den Pimentkörnern in den Topf geben. Aufkochen, dann etwa 15 Minuten sanft köcheln lassen, am besten mit halb aufgelegtem Deckel.","tip":"Die Zeit gilt für kleine Perlgraupen. Grober Pęczak braucht länger und oft mehr Flüssigkeit. Die Packung entscheidet."},{"text":"Die Kartoffelwürfel dazugeben und weitere 15–25 Minuten köcheln lassen, bis Kartoffeln und Graupen weich sind. Zwischendurch umrühren, damit nichts ansetzt. Wird die Suppe zu dick, heißes Wasser oder Brühe angießen."},{"text":"Lorbeer und Piment entfernen. Mit ¼ TL Pfeffer und nach Bedarf Salz abschmecken, je nachdem wie salzig die Brühe schon ist. Petersilie und optional Dill unterrühren. Bereits vollständig gegartes Hühnerfleisch erst jetzt klein schneiden und in der heißen Suppe durchwärmen.","tip":"Rohes Huhn gehört nicht in diese schnelle Version. Dafür wäre zuerst eine eigene Brühe nötig."},{"text":"Heiß in tiefen Tellern servieren, nach Wunsch mit etwas Petersilie. Roggenbrot passt dazu. Reste zügig abkühlen, abgedeckt im Kühlschrank aufbewahren und innerhalb von zwei bis drei Tagen verbrauchen. Beim Aufwärmen gründlich erhitzen und bei Bedarf Flüssigkeit ergänzen."}]'::jsonb, '## Was ist Krupnik?
 
-## Einkaufen und kochen
+Krupnik ist eine traditionelle polnische Suppe aus Gerste, Gemüse und Brühe. Besonders typisch sind Gerstengrütze oder kleine Gerstengraupen, Kartoffeln, Karotten, Petersilienwurzel und frische Kräuter.
 
-Perlgerste ist der Charakterträger von Krupnik und liegt oft im [Polenladen](/de/blog/polenladen-einkaufen) griffbereit, genauso gut findest du sie aber auch im Getreideregal jedes Supermarkts. Dazu kommen Wurzelgemüse, Zwiebel, Lorbeer und Dill vom Markt, optional etwas Hühnerfleisch aus der Kühltheke. Fehlt eine bestimmte Gerstensorte, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter, ohne dass daraus eine Erbsensuppe wird. Getrocknete Erbsen oder ein Fond aus Trockenpilzen gehören nicht in den Topf, sonst landest du bei der [Grochówka](/de/rezepte/grochowka) oder der [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Wie du eine klare Brühe als Basis kochst, zeigt die [Rosół-Technik](/de/blog/rosol-technik).
+Die Suppe schmeckt mild, herzhaft und leicht getreidig. Während des Kochens nimmt die Gerste Flüssigkeit auf und sorgt für eine angenehm sämige Konsistenz.
 
-Die Gerste zunächst abspülen und kurz mitrösten, dann ruhig köcheln lassen, denn zu starkes Sprudeln macht den Topf trüb und gart die Körner ungleichmäßig. Fleisch und spätere Zutaten so timen, dass nichts zerkocht, während die Gerste selbst gerne etwas länger ziehen darf. Ein teilweises Pürieren ist möglich, aber selten nötig, denn Krupnik soll Biss haben und nicht zu Babybrei werden wie eine dicke [Grochówka](/de/rezepte/grochowka). Salz gestaffelt zugeben und mit Säure sparsam bleiben, denn diese Suppe lebt von der Wärme des Getreides und nicht von einem Waldpilzaroma wie die [Zupa grzybowa](/de/rezepte/zupa-grzybowa). Für die Klarheit der Brühe lohnt sich ein Blick in die [Rosół-Technik](/de/blog/rosol-technik).
+In Polen wird Krupnik sowohl mit Fleischbrühe als auch ohne Fleisch gekocht. Diese Version verwendet bereits fertige Gemüse- oder Hühnerbrühe und lässt sich dadurch unkompliziert im Alltag zubereiten. Einen Überblick über weitere polnische Suppen gibt [Polnische Suppen](/de/blog/polnische-suppen).
 
-Krupnik passt gut in den Alltag der Diaspora, weil ein Topf reicht: Gerste aus dem Vorrat, Gemüse aus dem Supermarkt, fertig. Du kannst gut für zwei Tage vorkochen, solltest beim Aufwärmen aber etwas Brühe nachgießen, weil die Gerste weiter Flüssigkeit zieht. Kinder dürfen die Gerste abmessen und Gemüse waschen, am heißen Topf übernehmen Erwachsene. Guten Vorrat an Gerste findest du im [Polenladen](/de/blog/polenladen-einkaufen), während die Kultur rund um den Sonntagstisch im [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch) beschrieben ist.
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 4 Portionen, je nach Tellergröße auch 5:
 
-Serviere Krupnik heiß mit reichlich Dill und frischem Brot dazu, als sättigender Starter oder als ganzes Mittagessen im Alltag, so wie es auch beim [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) üblich ist. Wer lieber Erbsen mag, findet sein Gericht bei der [Grochówka](/de/rezepte/grochowka), wer eine klare Festtagsbrühe sucht, bei [Rosół](/de/rezepte/rosol). Einen Überblick über die ganze Suppenfamilie liefert der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), gute Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen).
+- 100 g kleine Gerstengraupen, keine besonders groben ganzen Gerstenkörner
+- 400 g Kartoffeln
+- 2 mittelgroße Karotten, etwa 200 g
+- 1 Petersilienwurzel, etwa 80–100 g
+- 1 kleines Stück Knollensellerie, etwa 80 g
+- 1 Zwiebel
+- 1,8 Liter Gemüse- oder Hühnerbrühe
+- 1 EL Butter oder Rapsöl
+- 1 Lorbeerblatt
+- 2 Pimentkörner
+- ¼ TL gemahlener schwarzer Pfeffer
+- Salz nach Geschmack, abhängig vom Salzgehalt der Brühe
+- 2 EL frisch gehackte Petersilie
+- Optional: 1 EL frisch gehackter Dill
+- Optional: 250 g bereits vollständig gegartes Hühnerfleisch, ohne Haut und Knochen
 
-Krupnik wird gelegentlich mit der Erbsensuppe [Grochówka](/de/rezepte/grochowka) oder der Pilzsuppe [Zupa grzybowa](/de/rezepte/zupa-grzybowa) verwechselt, dabei ist die Gerste der eigentliche Charakterträger. Zu starkes Pürieren macht aus der Suppe Brei, und ungewaschene Gerste trübt den Topf unnötig. Auch zu frühes Zugeben von bereits gegartem Fleisch lässt es beim Nachkochen austrocknen, deshalb kommt es besser erst gegen Ende in den Topf.
+Vorbereitung etwa 15–20 Minuten. Köcheln etwa 35–45 Minuten, abhängig von den Graupen. Zusammen etwa 50–65 Minuten. Die Garzeit gilt für kleine Graupen beziehungsweise passende geschälte Gerstengrütze. Grobe Graupen oder ganze Gerstenkörner können länger brauchen. Die Packungsangabe beachten. Diese Zeiten sind für die vorliegenden Mengen noch nicht in einer eigenen Kochprobe bestätigt.
 
-Mit mehr Hühnerfleisch wird Krupnik deutlich sättigender, in der vegetarischen Version bleibt das Fleisch ganz weg und wird im Titel ehrlich benannt. Getrocknete Pilze dürfen als leiser Unterton mitkochen, sollten die Suppe aber nicht zur [Zupa grzybowa](/de/rezepte/zupa-grzybowa) machen, denn der Fokus bleibt bei der Gerste. Passende Suppen-Nachbarn sind die [Grochówka](/de/rezepte/grochowka), der [Kapuśniak](/de/rezepte/kapusniak) und der [Rosół](/de/rezepte/rosol), einen Überblick über alle gibt der Beitrag zu [polnischen Suppen](/de/blog/polnische-suppen), und für den Sonntagstisch passt der [Sonntagsessen-Guide](/de/blog/sonntagsessen-polnisch).', 'Krupnik Rezept | Polnische Gerstensuppe | Alemniam', 'Krupnik: polnische Gerstensuppe mit Wurzelgemüse, anders als Grochówka und Zupa grzybowa. Bilingual mit Diaspora-Einkaufstipps für Deutschland.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'pl', 'Krupnik', 'krupnik', 'Rozgrzewająca polska zupa z kaszy jęczmiennej i warzyw korzeniowych, opcjonalnie z delikatnym kurczakiem, zupełnie inna niż grochówka czy zupa grzybowa.', '[{"text":"Kaszę jęczmienną dokładnie przepłucz na sitku. Cebulę, marchew, seler i pietruszkę pokrój w kostkę, a jeśli używasz kurczaka, potnij go na kawałki. Cebulę zeszklij na maśle lub oleju, a potem krótko podsmaż kaszę, aż zacznie pachnieć orzechowo.","tip":"Krupnik zawdzięcza charakter kaszy, nie grochowi jak [grochówka](/pl/rezepte/grochowka). Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy)."},{"text":"Zalej wodą lub lekkim bulionem drobiowym albo warzywnym, dodaj liść laurowy, pieprz i resztę warzyw korzeniowych. Gotuj spokojnie 35 do 45 minut, aż kasza zmięknie, a zupa sama lekko zgęstnieje. Nie blenduj jej, bo krupnik ma smakować ziarnami, a nie papką.","tip":"Jak ugotować klarowny, mocny bulion, pokazuje [technika rosołu](/pl/blog/jak-ugotowac-rosol). Dobrą kaszę jęczmienną często taniej kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Kurczaka, jeśli go używasz, dogotuj razem z zupą, a już ugotowane mięso dodaj dopiero pod koniec, żeby się nie wysuszyło. Dopraw solą i sięgaj po kwas oszczędnie, bo krupnik ma być łagodny i zbożowy, a nie kwaśny. Na koniec wmieszaj świeży koperek lub natkę pietruszki.","tip":"Zupa zostaje jasna i zbożowa, zupełnie inna niż ciemny wywar z suszonych grzybów w [zupie grzybowej](/pl/rezepte/zupa-grzybowa). Jako danie na co dzień pasuje dobrze w duchu [obiadu niedzielnego](/pl/blog/obiad-niedzielny)."},{"text":"Podawaj gorącą w głębokich talerzach, z chlebem obok. Resztki dobrze się przechowują i nazajutrz często smakują jeszcze lepiej, bo smaki się przegryzają. Kasza dalej wchłania płyn, więc przy odgrzewaniu po prostu dolej trochę bulionu lub wody.","tip":"Jeśli brakuje ci kaszy jęczmiennej, uczciwe zamienniki znajdziesz w artykule o [zamiennikach składników](/pl/blog/zamienniki-skladnikow). Charakter zupy się nie zmienia, to nadal zupa jęczmienna, a nie grochowa."}]'::jsonb, 'Krupnik, zbożowy, od kaszy jęczmiennej i włoszczyzny, codzienność i niedziela. Nazwa krupnik pochodzi od staropolskiego słowa krupy, czyli kasza, a sama zupa sięga korzeniami średniowiecza. Początkowo była to prosta, często postna polewka z kaszą, jedzona przez chłopów i robotników rolnych, dopiero od XVIII wieku trafiła też na stoły mieszczańskie i szlacheckie, między innymi do słynnej książki kucharskiej Lucyny Ćwierczakiewiczowej „365 obiadów za 5 złotych” z XIX wieku. Do dziś krupnik różni się w zależności od regionu: na Podhalu dodaje się więcej warzyw korzeniowych, na Mazowszu zupa bywa bardziej mięsna. To ani gęsta [grochówka](/pl/rezepte/grochowka), ani klarowny [rosół](/pl/rezepte/rosol), ani kiszony [kapuśniak](/pl/rezepte/kapusniak). Przegląd całej rodziny zup znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy).
+## Krupnik zubereiten
 
-## Zakupy i gotowanie
+Kartoffeln, Karotten, Petersilienwurzel und Sellerie schälen. Die Kartoffeln in etwa 1,5 cm große Würfel schneiden. Karotten, Petersilienwurzel und Sellerie etwas feiner würfeln. Die Zwiebel schälen und fein hacken.
 
-Kasza jęczmienna niesie cały charakter krupniku i często czeka gotowa w [sklepie polskim](/pl/blog/sklep-polski-zakupy), ale równie dobrze znajdziesz ją w dziale zbożowym każdego marketu. Do tego warzywa korzeniowe, cebula, liść laurowy i koperek z targu, opcjonalnie trochę kurczaka z lady chłodniczej. Gdy brakuje konkretnej kaszy, pomogą uczciwe [zamienniki składników](/pl/blog/zamienniki-skladnikow), bez zamiany zupy w grochową. Suszony groch albo wywar z suszonych grzybów nie pasują do tego garnka, bo wtedy wychodzi [grochówka](/pl/rezepte/grochowka) albo [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Jak ugotować klarowny bulion jako bazę, pokazuje [technika rosołu](/pl/blog/jak-ugotowac-rosol).
+Butter oder Öl in einem großen Suppentopf bei mittlerer Temperatur erhitzen. Die Zwiebel darin etwa 3 Minuten glasig dünsten. Karotten, Petersilienwurzel und Sellerie hinzufügen und unter Rühren weitere 2–3 Minuten anschwitzen. Das Gemüse soll sein Aroma entfalten, aber nicht stark bräunen.
 
-Kaszę najpierw przepłucz i krótko podsmaż, a potem gotuj spokojnie, bo mocne bulgotanie mąci zupę i nierówno gotuje ziarna. Mięso i późniejsze dodatki dodawaj w takim momencie, żeby nic się nie rozgotowało, a sama kasza spokojnie może pociągnąć dłużej. Częściowe zblendowanie jest możliwe, ale rzadko potrzebne, bo krupnik ma mieć wyczuwalne ziarna, a nie zamieniać się w papkę jak gęsta [grochówka](/pl/rezepte/grochowka). Sól dodawaj etapami, a z kwasem obchodź się oszczędnie, bo ta zupa żyje ciepłem zboża, a nie aromatem leśnych grzybów jak [zupa grzybowa](/pl/rezepte/zupa-grzybowa). Klarowność bulionu opisuje bliżej [technika rosołu](/pl/blog/jak-ugotowac-rosol).
+Die Graupen nach Packungsangabe vorbereiten und bei Bedarf in einem Sieb mit kaltem Wasser abspülen. Zusammen mit der Brühe, dem Lorbeerblatt und den Pimentkörnern in den Topf geben. Alles aufkochen, dann die Hitze reduzieren. Die Suppe bei niedriger bis mittlerer Hitze etwa 15 Minuten sanft köcheln lassen, am besten mit halb aufgelegtem Deckel.
 
-Krupnik dobrze wpisuje się w codzienność diaspory, bo wystarczy jeden garnek: kasza ze spiżarni, warzywa z marketu i gotowe. Można spokojnie ugotować zapas na dwa dni, tylko przy odgrzewaniu warto dolać trochę bulionu, bo kasza dalej wchłania płyn. Dzieci mogą odmierzyć kaszę i umyć warzywa, przy gorącym garnku pomagają dorośli. Dobry zapas kaszy znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a o kulturze niedzielnego stołu opowiada [obiad niedzielny](/pl/blog/obiad-niedzielny).
+Die Kartoffelwürfel dazugeben und weitere 15–25 Minuten köcheln lassen, bis Kartoffeln und Graupen weich sind. Zwischendurch vorsichtig umrühren, damit sich die Graupen nicht am Topfboden festsetzen. Bei Bedarf etwas heißes Wasser oder Brühe ergänzen.
 
-## Przy stole
+Lorbeerblatt und Pimentkörner entfernen. Mit Pfeffer und nach Bedarf Salz abschmecken. Petersilie und optional Dill einrühren. Wer bereits vollständig gegartes Hühnerfleisch verwenden möchte, schneidet es klein und erhitzt es jetzt in der heißen Suppe vollständig durch. Rohes Huhn gehört nicht in diese schnelle Grundversion. Dafür wäre zuerst eine eigene Brühe nötig, und die Garzeit wäre deutlich länger.
 
-Podawaj krupnik gorący, z dużą ilością koperku i świeżym chlebem obok, jako sycącą przystawkę albo cały obiad na co dzień, podobnie jak przy [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Kto woli groch, znajdzie swoje danie w [grochówce](/pl/rezepte/grochowka), a kto szuka klarownego wywaru świątecznego, w [rosole](/pl/rezepte/rosol). Przegląd całej rodziny zup daje artykuł o [polskich zupach](/pl/blog/polskie-zupy), a dobre składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+Heiß in tiefen Tellern anrichten und nach Wunsch mit etwas Petersilie bestreuen. Krupnik passt zu frischem Roggenbrot und ist durch Kartoffeln und Graupen auch ohne weitere Beilage sättigend. Als Alltagssuppe passt er gut zu einem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch).
 
-Krupnik bywa mylony z grochową [grochówką](/pl/rezepte/grochowka) albo z [zupą grzybową](/pl/rezepte/zupa-grzybowa), a przecież to kasza jęczmienna nadaje mu charakter. Zbyt mocne blendowanie zamienia zupę w papkę, a nieprzepłukana kasza niepotrzebnie mąci wywar. Zbyt wczesne dodanie już ugotowanego mięsa sprawia, że podczas dalszego gotowania wysycha, dlatego lepiej wrzucić je dopiero pod koniec.
+## Welche Graupen?
 
-Z większą ilością kurczaka krupnik robi się dużo bardziej sycący, a w wersji wegetariańskiej mięso po prostu znika i jest to uczciwie napisane w tytule. Suszone grzyby mogą dorzucić cichy podton, ale nie powinny zamieniać zupy w [zupę grzybową](/pl/rezepte/zupa-grzybowa), bo fokus zostaje przy kaszy. Pasującymi sąsiadami są [grochówka](/pl/rezepte/grochowka), [kapuśniak](/pl/rezepte/kapusniak) i [rosół](/pl/rezepte/rosol), ich przegląd znajdziesz w artykule o [polskich zupach](/pl/blog/polskie-zupy), a do niedzielnego stołu pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny).', 'Krupnik przepis | Zupa jęczmienna | Alemniam', 'Krupnik: zupa z kaszy jęczmiennej i warzyw, inna niż grochówka i zupa grzybowa. Dwujęzycznie, z poradami zakupowymi w Niemczech.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+In polnischen Rezepten stehen oft kasza jęczmienna perłowa, kasza mazurska oder kasza jęczmienna wiejska. Diese Produkte unterscheiden sich in Korngröße, Verarbeitung und Kochzeit. Im deutschen Supermarkt heißen vergleichbare Produkte meist Graupen, Perlgraupen oder Gerstengraupen. Im [Polenladen](/de/blog/polenladen-einkaufen) steht die Körnung oft auf der Packung.
+
+Kleine Perlgraupen garen relativ gleichmäßig und passen zu dieser schnellen Suppe. Größere Körner brauchen häufig mehr Zeit und bleiben fester. Polnischer Pęczak bezeichnet gröbere Gerstenkörner und ist nicht dasselbe wie jede feine deutsche Perlgraupe. Bei Pęczak müssen Kochdauer und Flüssigkeitsmenge angepasst werden.
+
+## Krupnik mit Hühnerfleisch
+
+Für eine einfache Fleischvariante etwa 250 g bereits vollständig gegartes Hühnerfleisch ohne Haut und Knochen klein schneiden und kurz vor dem Ende in der heißen Suppe durchwärmen. Die Grundsuppe selbst bleibt mit Gemüsebrühe ohne Fleisch möglich. Wer mit rohem Huhn beginnen möchte, kocht zuerst eine eigene Hühnerbrühe und gart das Fleisch darin vollständig. Das ist eine längere Zubereitung und nicht Teil dieser schnellen Version.
+
+## Tipps
+
+Die Körner sollen weich sein, aber nicht vollständig zerfallen. Die genaue Kochzeit hängt von Größe und Verarbeitung ab. Graupen binden auch nach dem Kochen noch Flüssigkeit, deshalb wird Krupnik beim Abkühlen oft deutlich dicker. Frische Petersilie und Dill erst kurz vor dem Servieren unterrühren. Für eine dünnere Suppe am Ende heiße Brühe oder Wasser ergänzen.
+
+## Aufbewahren
+
+Krupnik nach dem Kochen zügig abkühlen lassen und portionsweise in geeignete Behälter füllen. Abgedeckt im Kühlschrank aufbewahren und innerhalb von zwei bis drei Tagen verbrauchen. Beim erneuten Erwärmen gründlich durcherhitzen. Bei Bedarf Wasser oder Brühe ergänzen, weil die Graupen weiter Flüssigkeit aufnehmen.
+
+## Häufige Fragen
+
+### Kann ich Krupnik ohne Fleisch kochen?
+
+Ja. Mit Gemüsebrühe und Pflanzenöl ist die Suppe vegan, sofern alle verwendeten Zutaten pflanzlich sind.
+
+### Ist Krupnik dasselbe wie deutsche Graupensuppe?
+
+Die Gerichte sind verwandt, weil beide Gerste verwenden. Der polnische Krupnik hat eigene Gewürz- und Gemüsekombinationen, hier mit Petersilienwurzel, Sellerie, Lorbeer und Piment.
+
+### Muss man Graupen einweichen?
+
+Kleine Perlgraupen brauchen meist kein vorheriges Einweichen. Bei gröberen Gerstenprodukten die Packungsanleitung beachten.
+
+### Warum wird Krupnik über Nacht dick?
+
+Die Graupen nehmen weiter Flüssigkeit auf, während die Suppe abkühlt. Beim Aufwärmen stellt zusätzliche Brühe die gewünschte Konsistenz wieder her.
+
+### Kann man Krupnik mit Buchweizen kochen?
+
+Andere polnische Gerichte nutzen Buchweizen, zum Beispiel [Kasza gryczana](/de/rezepte/kasza-gryczana). Klassischer Krupnik wird mit Gerste zubereitet. Mit Buchweizen ändern sich Geschmack und Konsistenz deutlich.
+
+### Enthält Krupnik Gluten?
+
+Ja. Gerste enthält Gluten. Klassischer Krupnik mit Gerstengraupen ist nicht für Menschen mit Zöliakie geeignet.
+
+### Kann man Krupnik einfrieren?
+
+Ja. Die abgekühlte Suppe kann portionsweise eingefroren werden. Beim Auftauen können Graupen und Kartoffeln etwas weicher werden.
+', 'Krupnik Rezept – Polnische Graupensuppe', 'Krupnik Rezept: Polnische Graupensuppe mit Kartoffeln, Karotten und Gemüsebrühe. Mit Garzeiten, Tipps zur Gerstensorte und Hähnchenvariante.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-krupnik', 'pl', 'Krupnik – tradycyjna polska zupa z kaszą jęczmienną', 'krupnik', 'Zupa z drobnej kaszy jęczmiennej, ziemniaków, marchwi i gotowego bulionu. Gotowanie około 35–45 minut. Ugotowany kurczak jest opcjonalny.', '[{"text":"Ziemniaki, marchew, pietruszkę i seler korzeniowy obierz. Ziemniaki pokrój w kostkę o boku około 1,5 cm, warzywa korzeniowe nieco drobniej. Cebulę drobno posiekaj.","tip":"Pietruszka i seler to dwa osobne składniki. Drobną kaszę perłową znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo w dziale kasz."},{"text":"W dużym garnku rozgrzej masło lub olej rzepakowy. Cebulę smaż około 3 minut, aż się zeszkli. Dodaj marchew, pietruszkę i seler i podsmażaj jeszcze 2–3 minuty, bez mocnego rumienienia."},{"text":"Kaszę przygotuj według opakowania i w razie potrzeby przepłucz. Wsyp ją do garnka, wlej 1,8 l bulionu, dodaj liść laurowy i ziele angielskie. Zagotuj, potem gotuj około 15 minut pod częściowym przykryciem.","tip":"Czas dotyczy drobnej kaszy perłowej. Grubszy pęczak potrzebuje dłużej i często więcej płynu."},{"text":"Dodaj ziemniaki i gotuj jeszcze około 15–25 minut, aż ziemniaki i kasza będą miękkie. Od czasu do czasu zamieszaj. Jeśli zupa zgęstnieje, dolej gorącej wody lub bulionu."},{"text":"Wyjmij liść laurowy i ziarna ziela angielskiego. Dodaj pieprz, natkę pietruszki i opcjonalnie koperek. Dopraw solą zależnie od bulionu. Wcześniej ugotowanego kurczaka pokrój dopiero teraz i dokładnie podgrzej w zupie.","tip":"Surowy kurczak nie należy do tej szybkiej wersji. Wymaga osobnego wywaru i dłuższego gotowania."},{"text":"Podawaj gorący krupnik w głębokich talerzach, w razie potrzeby z natką pietruszki i chlebem żytnim. Resztki szybko ostudź, trzymaj pod przykryciem w lodówce i zjedz w ciągu dwóch do trzech dni. Przy odgrzewaniu dokładnie podgrzej i w razie potrzeby dolej płynu."}]'::jsonb, '## Czym jest krupnik?
+
+Krupnik to jedna z klasycznych zup polskiej kuchni domowej. Przygotowuje się go z kaszy jęczmiennej, warzyw korzeniowych, ziemniaków oraz wywaru warzywnego lub mięsnego.
+
+Kasza nadaje zupie charakterystyczny smak i lekko zagęszcza wywar podczas gotowania. W wielu polskich domach krupnik gotuje się na kurczaku, indyku albo żeberkach. Istnieją jednak również wersje bez mięsa.
+
+W tym przepisie wykorzystujemy gotowy bulion, dzięki czemu przygotowanie jest prostsze i szybsze. Przegląd innych polskich zup znajdziesz w artykule [Polskie zupy](/pl/blog/polskie-zupy).
+
+## Składniki i czas
+
+Na około 4 porcje, przy głębszych talerzach także 5:
+
+- 100 g drobnej kaszy jęczmiennej perłowej
+- 400 g ziemniaków
+- 2 średnie marchewki, około 200 g
+- 1 korzeń pietruszki, około 80–100 g
+- Kawałek selera korzeniowego, około 80 g
+- 1 cebula
+- 1,8 litra bulionu warzywnego lub drobiowego
+- 1 łyżka masła lub oleju rzepakowego
+- 1 liść laurowy
+- 2 ziarna ziela angielskiego
+- ¼ łyżeczki mielonego czarnego pieprzu
+- Sól do smaku, zależnie od rodzaju bulionu
+- 2 łyżki posiekanej natki pietruszki
+- Opcjonalnie: 1 łyżka posiekanego koperku
+- Opcjonalnie: 250 g wcześniej ugotowanego mięsa z kurczaka, bez skóry i kości
+
+Przygotowanie około 15–20 minut. Gotowanie około 35–45 minut, zależnie od kaszy. Razem około 50–65 minut. Podany czas dotyczy drobnej kaszy jęczmiennej. Grubsze ziarna mogą wymagać dłuższego gotowania. Te proporcje nie zostały jeszcze sprawdzone w osobnej próbie kulinarnej.
+
+## Jak ugotować krupnik?
+
+Ziemniaki, marchew, pietruszkę i seler obierz. Ziemniaki pokrój w kostkę o boku około 1,5 cm. Marchew, pietruszkę i seler pokrój w mniejszą kostkę. Cebulę drobno posiekaj.
+
+W dużym garnku rozgrzej masło lub olej. Dodaj cebulę i smaż na średnim ogniu przez około 3 minuty, aż się zeszkli. Dodaj marchew, pietruszkę oraz seler. Mieszając, podsmażaj jeszcze 2–3 minuty. Warzywa nie powinny się mocno zrumienić.
+
+Kaszę przygotuj zgodnie z opakowaniem i w razie potrzeby przepłucz na sitku. Wsyp ją do garnka, wlej bulion i dodaj liść laurowy oraz ziele angielskie. Zagotuj, zmniejsz ogień i gotuj pod częściowym przykryciem około 15 minut.
+
+Dodaj ziemniaki i gotuj jeszcze około 15–25 minut, aż ziemniaki i kasza będą miękkie. Od czasu do czasu zamieszaj, aby kasza nie przywierała do dna. Jeśli zupa zrobi się zbyt gęsta, dolej odrobinę gorącego bulionu lub wody.
+
+Wyjmij liść laurowy i ziarna ziela angielskiego. Dodaj pieprz, natkę pietruszki i opcjonalnie koperek. Spróbuj zupy i w razie potrzeby dopraw solą. Wcześniej ugotowanego kurczaka pokrój i dokładnie podgrzej w gorącej zupie. Surowy kurczak nie należy do tej szybkiej wersji. Wymaga osobnego wywaru i wyraźnie dłuższego gotowania.
+
+Gotowy krupnik nalewaj do głębokich talerzy. Możesz posypać każdą porcję natką pietruszki. Zupę podawaj samodzielnie lub ze świeżym chlebem żytnim. Dobrze pasuje też do [obiadu niedzielnego](/pl/blog/obiad-niedzielny).
+
+## Jaka kasza?
+
+Najczęściej wykorzystuje się kaszę jęczmienną, ale rodzaj ziarna zmienia konsystencję i czas gotowania. Drobna kasza perłowa dobrze sprawdza się w codziennym krupniku i zwykle gotuje się stosunkowo szybko. Kasza jęczmienna wiejska to kolejny popularny wybór i zależnie od rozdrobnienia może wymagać innego czasu.
+
+Pęczak ma większe ziarna niż wiele drobnych kasz perłowych. Nadaje zupie wyraźniejszą strukturę, ale może wymagać dłuższego gotowania i więcej płynu. Zawsze sprawdzaj zalecenia producenta. Dobrą kaszę znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) albo w dziale kasz w markecie.
+
+## Krupnik z kurczakiem
+
+Jeśli chcesz bardziej sycącą wersję, dodaj około 250 g wcześniej ugotowanego mięsa z kurczaka, bez skóry i kości. Pokrój je w niewielkie kawałki i podgrzej pod koniec gotowania. Sama zupa może zostać bez mięsa, na bulionie warzywnym. Krupnik na surowym kurczaku wymaga osobnego wywaru i dłuższego gotowania mięsa.
+
+## Jak uniknąć zbyt gęstej zupy?
+
+Kasza jęczmienna chłonie wodę i zagęszcza zupę. Jeśli potrzeba, pod koniec gotowania dolej trochę gorącego bulionu. Zbyt długie gotowanie może sprawić, że ziarna stracą strukturę. Ziemniaki dodawaj dopiero wtedy, gdy kasza ma już za sobą pierwsze 15 minut, żeby kostka nie rozpadła się za wcześnie. Natkę pietruszki i koperek dodaj na końcu, wtedy aromat zostaje wyraźniejszy.
+
+## Przechowywanie
+
+Po ugotowaniu szybko ostudź pozostałą zupę i przechowuj w zamkniętym pojemniku w lodówce. Najlepiej spożyć ją w ciągu dwóch do trzech dni. Podczas ponownego podgrzewania dodaj trochę wody lub bulionu, jeśli kasza wchłonęła dużo płynu, i dokładnie podgrzej całość.
+
+## Najczęstsze pytania
+
+### Czy krupnik można ugotować bez mięsa?
+
+Tak. Wystarczy bulion warzywny oraz olej zamiast masła, jeśli zależy ci na wersji wegańskiej i wszystkie składniki są roślinne.
+
+### Czy do krupniku dodaje się ziemniaki?
+
+Bardzo często tak. Ziemniaki sprawiają, że zupa jest bardziej sycąca. Istnieją też warianty bez nich. W tym przepisie ziemniaki są częścią podstawy.
+
+### Czy kaszę jęczmienną trzeba moczyć?
+
+Drobna kasza perłowa zwykle nie wymaga wcześniejszego moczenia. W przypadku grubszego pęczaku sprawdź informacje na opakowaniu.
+
+### Dlaczego krupnik gęstnieje po ostudzeniu?
+
+Kasza nadal wchłania płyn. Podczas odgrzewania można dodać odrobinę wody lub bulionu.
+
+### Czy krupnik można ugotować z gryką?
+
+Inne polskie dania wykorzystują grykę, na przykład [kaszę gryczaną](/pl/rezepte/kasza-gryczana). Klasyczny krupnik przygotowuje się z jęczmienia. Z gryką zmieniają się smak i konsystencja.
+
+### Czy krupnik jest bezglutenowy?
+
+Nie. Kasza jęczmienna zawiera gluten, więc tradycyjny krupnik nie nadaje się dla osób z celiakią.
+
+### Czy krupnik można zamrozić?
+
+Tak. Po rozmrożeniu konsystencja kaszy i ziemniaków może być nieco bardziej miękka.
+', 'Krupnik – przepis na zupę z kaszą jęczmienną', 'Krupnik z kaszą jęczmienną, ziemniakami i warzywami. Poznaj tradycyjny domowy przepis, proporcje składników i wskazówki dotyczące gotowania.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-krupnik';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 0, 150, 'g', 'g', 'Perlgerste (kasza jęczmienna)', 'Kasza jęczmienna (pęczak)', 'pantry', 'Polenladen oder Supermarkt, im Regal für Getreide und Hülsenfrüchte', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 1, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 2, 2, 'Stück', 'szt.', 'Karotte', 'Marchew', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 3, 1, 'Stück', 'szt.', 'Sellerie / Petersilienwurzel', 'Seler / pietruszka', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 4, 300, 'g', 'g', 'Hühnerfleisch (optional)', 'Kurczak (opcjonalnie)', 'other', null, 'Für die vegetarische Version einfach weglassen und im Titel ehrlich benennen', 'W wersji wegetariańskiej po prostu pominąć i uczciwie napisać o tym w tytule');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 5, 1.5, 'l', 'l', 'Wasser oder leichte Brühe', 'Woda lub lekki bulion', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 6, 2, 'EL', 'łyżki', 'Butter oder Öl', 'Masło lub olej', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 7, 1, 'nach Geschmack', 'do smaku', 'Lorbeer, Salz, Pfeffer, Dill', 'Liść laurowy, sól, pieprz, koperek', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 0, 100, 'g', 'g', 'Kleine Gerstengraupen', 'Drobna kasza jęczmienna perłowa', 'pantry', 'Kleine Perlgraupen oder feine Gerstengrütze. Grober Pęczak braucht länger.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 1, 400, 'g', 'g', 'Kartoffeln', 'Ziemniaki', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 2, 200, 'g', 'g', 'Karotten, etwa 2 mittelgroße', 'Marchew, około 2 średnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 3, 100, 'g', 'g', 'Petersilienwurzel', 'Korzeń pietruszki', 'produce', 'Eine Wurzel, etwa 80–100 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 4, 80, 'g', 'g', 'Knollensellerie', 'Seler korzeniowy', 'produce', 'Ein kleines Stück, etwa 80 g.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 5, 1, 'Stück', 'szt.', 'Zwiebel', 'Cebula', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 6, 1.8, 'l', 'l', 'Gemüse- oder Hühnerbrühe', 'Bulion warzywny lub drobiowy', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 7, 1, 'EL', 'łyżka', 'Butter oder Rapsöl', 'Masło lub olej rzepakowy', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 8, 1, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 9, 2, 'Stück', 'ziarna', 'Pimentkörner', 'Ziele angielskie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 10, 0.25, 'TL', 'łyżeczki', 'Schwarzer Pfeffer, gemahlen', 'Czarny pieprz mielony', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 11, 2, 'EL', 'łyżki', 'Frische Petersilie', 'Natka pietruszki', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 12, 1, 'EL', 'łyżka', 'Frischer Dill, optional', 'Świeży koperek, opcjonalnie', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-krupnik', 13, 250, 'g', 'g', 'Bereits gegartes Hühnerfleisch, optional', 'Ugotowane mięso z kurczaka, opcjonalnie', 'other', 'Nur vollständig gegart, ohne Haut und Knochen. Nicht roh.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-krupnik';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-krupnik', 'occasion-niedziela'), ('recipe-krupnik', 'technique-bulion'), ('recipe-krupnik', 'category-suppen') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-szczawiowa
@@ -3445,50 +4445,199 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-szczawiowa';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-szczawiowa', 'occasion-niedziela'), ('recipe-szczawiowa', 'technique-bulion'), ('recipe-szczawiowa', 'category-suppen'), ('recipe-szczawiowa', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-kutia
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kutia', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kutia/0088aa6b-0eb5-4e7f-af68-56c011688e28.webp', 25, 90, 8, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-makowiec-technik', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kutia', 'de', 'Kutia', 'kutia', 'Die klassische Wigilia-Kutia aus ganzen Weizenkörnern, Mohn, Honig und Nüssen ist ein süßes Getreide-Dessert für den Heiligabendtisch, ganz anders als die Mohnnudeln Makaron z makiem oder die Hefe-Mohnrolle Makowiec.', '[{"text":"Die geschälten Weizenkörner waschen und in reichlich Wasser weich kochen, bis sie bissfest weich sind, das dauert oft 60 bis 90 Minuten. Wenn du Zeit hast, weiche sie am Vortag ein, das verkürzt die Kochzeit deutlich. Danach abgießen und abkühlen lassen.","tip":"In der Schüssel liegen später ganze Körner, keine Nudeln wie bei [Makaron z makiem](/de/rezepte/makaron-z-makiem). Den Rahmen für den ganzen Heiligabend liefert der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan)."},{"text":"Blauen Mohn mit heißem Wasser oder Milch aufquellen lassen, abtropfen und möglichst fein mahlen oder zerreiben. Mit Honig oder Zucker, gehackten Walnüssen oder Mandeln, Rosinen und optional etwas Vanille oder Zitronenschale zu einer bindenden Masse verrühren, die nicht trocken bröckelt.","tip":"Gute Mohnqualität für den Festtagseinkauf findest du oft im [Polenladen](/de/blog/polenladen-einkaufen). Das Mahlgefühl ähnelt der [Makowiec-Technik](/de/blog/makowiec-technik), auch wenn hier Getreide und Mohn im Mittelpunkt stehen und keine Hefe-Rolle."},{"text":"Den Weizen mit der Mohn-Nuss-Masse vermengen und bei Bedarf etwas Milch oder Honig für Glanz und Bindung unterrühren. Am Ende sollte Kutia süß, mohnig und nussig schmecken, aber weder bitter noch sandig-trocken.","tip":"Ein Getränk gehört hier nicht hinein, dafür bleibt der [Kompot z suszu](/de/rezepte/kompot-z-suszu) zuständig. Fehlt eine Zutat, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter."},{"text":"Kutia kühl stellen, sie schmeckt oft nach ein paar Stunden Ziehzeit noch runder. In Schalen oder einer großen Schüssel servieren, optional mit ein paar zusätzlichen Nüssen oder etwas Honig obenauf. Reste abgedeckt im Kühlschrank aufbewahren.","tip":"Wer die Süße lieber über mehrere Tage verteilt genießt, kann kleine Portionen einfrieren und vor dem Servieren nur kurz auftauen lassen."}]'::jsonb, 'Kutia, süß mohnig, körnig nussig, wigilijny und ruhig in der Schüssel. Kutia ist eines der ältesten Gerichte der Wigilia und reicht bis in vorchristliche slawische Bräuche zurück, die mit der Wintersonnenwende zu tun hatten. Der Name geht wohl auf das griechische kókkos für Korn zurück, eine volkstümliche Deutung verbindet ihn mit dem slawischen Wort kut für Ecke, weil die Schüssel früher in der Zimmerecke stand. Symbolisch stehen die Weizenkörner für das Leben, das im Frühling wieder keimt, während der Mohn schon in der Antike mit dem Totenreich verbunden wurde, weshalb Kutia traditionell auch bei Totengedenken und nach Beerdigungen gegessen wurde. Heute ist das Dessert vor allem in Ostpolen verbreitet, in der Podlasie, der Lubelszczyzna und den früheren Ostgebieten, und deshalb bei Nachfahren dieser Regionen in der Diaspora besonders stark verwurzelt. Kutia ist dabei bewusst keine Nudelplatte wie [Makaron z makiem](/de/rezepte/makaron-z-makiem) und keine Hefe-Mohnrolle wie [Makowiec](/de/rezepte/makowiec), Fragen rund um den Mohn beantwortet die [Makowiec-Technik](/de/blog/makowiec-technik). Den Menürahmen für den ganzen Abend liefert der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kutia', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kutia/0088aa6b-0eb5-4e7f-af68-56c011688e28.webp', 25, 0, 8, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-makowiec-technik', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kutia', 'de', 'Kutia Rezept – Polnisches Weihnachtsdessert mit Weizen und Mohn', 'kutia', 'Weihnachtsdessert aus 300 g Weizen, gemahlenem Mohn, Honig, Walnüssen und Rosinen. Weizen 8–12 Stunden einweichen.', '[{"text":"300 g enthülzte Weizenkörner abspülen, mit reichlich kaltem Wasser bedecken und abgedeckt 8–12 Stunden im Kühlschrank einweichen. Das Einweichwasser abgießen. Wenn die Packung etwas anderes sagt, gilt die Packung.","tip":"Im [Polenladen](/de/blog/polenladen-einkaufen) steht oft pszenica na kutię auf der Packung."},{"text":"Den Weizen mit reichlich frischem Wasser und 1 Prise Salz aufkochen. Sanft köcheln, bis die Körner vollständig weich und angenehm zu kauen sind. Je nach Produkt etwa 35–90 Minuten oder länger. Bei Bedarf heißes Wasser nachgießen, dann abgießen und abkühlen lassen."},{"text":"150 g trockenen, bereits gemahlenen Mohn mit 200 ml Wasser langsam erhitzen, kurz aufkochen und wenige Minuten ziehen lassen. Abtropfen, bis der Mohn feucht, aber nicht wässrig ist.","tip":"Ganzen Mohn nicht in diesem Schritt noch einmal mahlen. Er braucht eine eigene Vorbereitung. Mehr zum Einkauf im Beitrag [Mohn](/de/blog/mohn-deutschland)."},{"text":"60 g Rosinen bei Bedarf kurz in warmem Wasser einweichen und abgießen. 100 g Walnüsse grob hacken und ein paar Stücke zum Bestreuen zurücklegen."},{"text":"Den Mohn mit 4 EL Honig, den Nüssen, den Rosinen und nach Wunsch 1 TL Zitronenschale oder etwas Vanille verrühren."},{"text":"Die abgekühlten Weizenkörner unterheben. Wirkt die Masse zu trocken, löffelweise abgekochtes, abgekühltes Wasser dazugeben. Erst dann bei Bedarf mehr Honig nehmen."},{"text":"Abdecken und nach Wunsch etwa 2 Stunden kalt stellen.","tip":"Zum Abend mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan)."},{"text":"In einer Schüssel oder in kleinen Schalen servieren und mit den zurückgelegten Nüssen bestreuen. Abgedeckt im Kühlschrank innerhalb von zwei bis drei Tagen essen."}]'::jsonb, '## Was ist Kutia?
 
-## Einkaufen und kochen
+Kutia ist ein traditionelles süßes Gericht, das in vielen polnischen Familien zu Wigilia, dem Weihnachtsabend am 24. Dezember, auf den Tisch kommt. Den Ablauf des Abends ordnet der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
 
-Geschälte Weizenkörner und blauer Mohn tragen den ganzen Charakter von Kutia, am besten frisch gemahlen, und beides findest du oft besser sortiert im [Polenladen](/de/blog/polenladen-einkaufen) als im normalen Supermarkt. Dazu kommen Honig, Walnüsse oder Mandeln, Rosinen und etwas Milch. Fehlt gemahlener Mohn, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter, wichtig ist dabei die Funktion und nicht nur das Etikett, Kakao als Mohn-Ersatz oder Nudeln als Weizen-Ersatz funktionieren jedenfalls nicht. Perlgerste darfst du nur ehrlich als Ersatz kennzeichnen, klassisch bleibt Weizen. Hefe und Rollteig gehören nicht hinein, sonst landest du beim [Makowiec](/de/rezepte/makowiec).
+Die wichtigsten Zutaten sind gekochte Weizenkörner, Mohn, Honig, Nüsse und Trockenfrüchte. Kutia wird meist gekühlt oder bei Zimmertemperatur gegessen, in einer großen Schüssel oder in einzelnen Schalen.
 
-Den Weizen weich, aber mit Biss kochen, denn zu hart bleibt er sandig und zu lange gekocht wird er breiig. Den Mohn aufquellen lassen, fein mahlen und mit Honig und Nüssen binden, bis die Masse glänzt und streichfähig ist, statt zu tropfen oder mehlig-trocken zu wirken. Warm oder lauwarm vermengen und danach kühlen, so rundet sich der Geschmack über einige Stunden ab. Bitterkeit kommt meistens von altem Mohn, deshalb lohnt sich ein Blick auf die Frische. Das Mahlgefühl kann sich an der [Makowiec-Technik](/de/blog/makowiec-technik) orientieren, auch wenn hier weder Nudelwasser noch ein Ofenschritt nötig sind.
+Dieses Rezept verwendet enthülzten Weizen, bereits gemahlenen Mohn, Walnüsse und Rosinen. Eine Mohnmühle brauchst du dafür nicht. Weizen und Mohn für den Festtag findest du oft im [Polenladen](/de/blog/polenladen-einkaufen). Worauf bei Mohn in Deutschland zu achten ist, steht im Beitrag [Mohn](/de/blog/mohn-deutschland).
 
-In deutschen Küchen rettet Kutia oft den Mohn-Platz am Heiligabend, wenn niemand Hefeteig führen und niemand noch Nudeln mit Masse verrühren möchte: ein Topf Weizen, eine Schüssel Masse, ab in den Kühlschrank. Mohn und Weizen halten sich gut aus dem [Polenladen](/de/blog/polenladen-einkaufen), Kinder dürfen Nüsse hacken und streuen, am heißen Kochtopf übernehmen Erwachsene. Gute Körner und frischer Mohn reichen völlig aus, mehr braucht dieses Gericht nicht. Technisch verwandt bleibt die [Makowiec-Technik](/de/blog/makowiec-technik).
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 8 kleine Dessertportionen:
 
-Kutia gehört in Schalen oder eine gemeinsame Schüssel, oft kalt oder zimmerwarm, als süßer Gang neben Fisch und Kompot am [Wigilia-Tisch](/de/blog/wigilia-speiseplan). Auf dem Tisch bleibt klar getrennt: Nudeln mit Mohn sind [Makaron z makiem](/de/rezepte/makaron-z-makiem), die Rolle mit Spirale ist [Makowiec](/de/rezepte/makowiec), und das Glas mit Trockenobst bleibt [Kompot z suszu](/de/rezepte/kompot-z-suszu). Reste hältst du abgedeckt im Kühlschrank, vor dem Servieren einmal umrühren und bei Bedarf etwas Honig nachziehen.
+- 300 g enthülzte Weizenkörner, zum Beispiel „Weizen für Kutia“
+- 150 g trockener, bereits gemahlener blauer Mohn, ohne Zuckerzusatz
+- 4 EL flüssiger Honig, etwa 80 g, nach Geschmack
+- 100 g Walnusskerne
+- 60 g Rosinen
+- 200 ml Wasser für den Mohn
+- reichlich weiteres Wasser zum Einweichen und Kochen des Weizens
+- 1 Prise Salz für das Kochwasser
 
-Kutia wird gern mit [Makaron z makiem](/de/rezepte/makaron-z-makiem) verwechselt, weil beide Mohn enthalten, dabei stehen hier ganze Weizenkörner statt Nudeln im Mittelpunkt. Mit [Makowiec](/de/rezepte/makowiec) hat sie außer dem Mohn ebenfalls wenig zu tun, denn Kutia bleibt eine Schüssel und keine gebackene Rolle. Eine zu trockene, sandige Masse entsteht meist durch zu wenig Honig oder Milch, während bitterer Geschmack fast immer von altem Mohn kommt.
+Optional: 1 TL fein abgeriebene Zitronenschale, deren Schale zum Verzehr geeignet ist, oder etwas Vanille.
 
-Mit mehr Honig wird Kutia runder im Geschmack, mit Orangenschale statt Zitrone bekommt sie eine wärmere Note, und mit mehr Nüssen wird sie kräftiger. Kalt als Restespeise schmeckt sie am nächsten Tag oft noch besser, weil sich alle Aromen gesetzt haben. Passende Nachbarn am Wigilia-Tisch sind [Makaron z makiem](/de/rezepte/makaron-z-makiem) und [Makowiec](/de/rezepte/makowiec), zum Anlass passt der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan), zur Mohntechnik die [Makowiec-Technik](/de/blog/makowiec-technik), und im [Polenladen](/de/blog/polenladen-einkaufen) findest du die passenden Zutaten dafür.', 'Kutia Rezept | Weizen Mohn Wigilia | Alemniam', 'Kutia: Weizenkörner mit Mohn, Honig und Nüssen für die Wigilia, klar getrennt von Makaron z makiem und Makowiec. Bilingual mit Diaspora-Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kutia', 'pl', 'Kutia', 'kutia', 'Klasyczna wigilijna kutia z ziaren pszenicy, maku, miodu i orzechów to słodki deser zbożowy na wieczerzę wigilijną, zupełnie inny niż makaron z makiem czy makowiec.', '[{"text":"Opłucz obrane ziarna pszenicy i gotuj je w dużej ilości wody do miękkości z lekkim gryzieniem, co zwykle zajmuje 60 do 90 minut. Jeśli masz czas, namocz ziarna dzień wcześniej, to wyraźnie skróci gotowanie. Potem odcedź i ostudź.","tip":"W misce mają się znaleźć całe ziarna, a nie makaron jak w [makaronie z makiem](/pl/rezepte/makaron-z-makiem). Ramę całej wieczerzy daje [menu wigilijne](/pl/blog/menu-wigilijne)."},{"text":"Mak niebieski zalej gorącą wodą lub mlekiem, odsącz i jak najdrobniej zmiel lub rozetrzyj. Wymieszaj z miodem lub cukrem, posiekanymi orzechami włoskimi lub migdałami, rodzynkami oraz opcjonalnie odrobiną wanilii lub skórki cytryny, aż powstanie wiążąca, niesucha masa.","tip":"Dobry mak na święta często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Wyczucie mielenia przypomina [technikę makowca](/pl/blog/makowiec-technika), choć tu w centrum jest zboże i mak, a nie drożdżowa rolada."},{"text":"Wymieszaj pszenicę z masą makowo-orzechową, w razie potrzeby dodaj odrobinę mleka lub miodu dla połysku i lepszego wiązania. Na koniec kutia powinna być słodka, makowa i orzechowa, bez goryczy i bez piaszczystej suchości.","tip":"Napój do tego dania to osobna sprawa, o niego dba [kompot z suszu](/pl/rezepte/kompot-z-suszu). Gdy brakuje składnika, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow)."},{"text":"Schłodź kutię, po kilku godzinach w lodówce często smakuje jeszcze lepiej. Podawaj w miseczkach albo w jednej wspólnej misie, opcjonalnie z dodatkowymi orzechami lub odrobiną miodu na wierzchu. Resztki trzymaj przykryte w lodówce.","tip":"Jeśli wolisz rozłożyć słodycz na kilka dni, możesz zamrozić małe porcje i przed podaniem tylko krótko je rozmrozić."}]'::jsonb, 'Kutia, słodko makowy, ziarnisto orzechowy, wigilijny i spokojny w misce. Kutia to jedno z najstarszych dań wieczerzy wigilijnej, sięgające przedchrześcijańskich zwyczajów słowiańskich związanych z przesileniem zimowym. Nazwa prawdopodobnie pochodzi od greckiego kókkos, czyli ziarno, choć ludowa etymologia łączy ją też ze słowem kut, czyli kąt, bo miska stała dawniej w kącie izby. Symbolicznie ziarna pszenicy oznaczają życie, które wiosną znów wykiełkuje, a mak już w starożytności kojarzono z zaświatami, dlatego kutię jadano też na stypach i w dni zaduszne. Dziś deser jest najsilniej zakorzeniony we wschodniej Polsce, na Podlasiu, Lubelszczyźnie i dawnych Kresach, a przez to szczególnie żywy w diasporze wywodzącej się z tych regionów. Kutia świadomie nie jest talerzem makaronu jak [makaron z makiem](/pl/rezepte/makaron-z-makiem) ani drożdżową roladą jak [makowiec](/pl/rezepte/makowiec), technikę mielenia maku opisuje [technika makowca](/pl/blog/makowiec-technika). Ramę całego wieczoru daje [menu wigilijne](/pl/blog/menu-wigilijne).
+Aktive Vorbereitung etwa 25–30 Minuten. Die Weizenkörner am besten 8–12 Stunden abgedeckt im Kühlschrank einweichen. Kochen je nach Produkt ungefähr 35–90 Minuten, bei gröberen Körnern auch länger. Den gemahlenen Mohn etwa 5–10 Minuten erhitzen und abtropfen lassen. Kühlen nach Wunsch etwa 2 Stunden. Die Packungsangabe hat Vorrang vor diesen Spannen.
 
-## Zakupy i gotowanie
+Die 200 ml Wasser gehören nur zum Mohn. Sie decken das Einweichen und Kochen des Weizens nicht ab.
 
-Obrana pszenica i mak niebieski niosą cały charakter kutii, najlepiej świeżo mielony, i oba składniki często lepiej znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy) niż w zwykłym markecie. Do tego miód, orzechy włoskie lub migdały, rodzynki i odrobina mleka. Gdy brakuje mielonego maku, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow), liczy się jednak funkcja, a nie samo słowo na etykiecie, kakao jako zamiennik maku czy makaron jako zamiennik pszenicy nie zadziałają. Pęczak można oznaczyć tylko uczciwie jako zamiennik, klasyczna wersja zostaje przy pszenicy. Drożdże i ciasto na roladę tu nie pasują, bo wtedy wychodzi [makowiec](/pl/rezepte/makowiec).
+## Kutia selber machen
 
-Pszenicę ugotuj miękko, ale z lekkim gryzieniem, bo za twarda zostaje piaszczysta, a za długo gotowana robi się papkowata. Mak namocz, dokładnie zmiel i zwiąż miodem oraz orzechami, tak żeby masa błyszczała i dała się smarować, a nie ciekła albo była sucha jak mąka. Mieszaj na ciepło lub letnio, a potem schłodź, dzięki temu smak zbiera się przez kilka godzin. Gorycz najczęściej bierze się ze starego maku, dlatego warto sprawdzić jego świeżość. Wyczucie mielenia można oprzeć na [technice makowca](/pl/blog/makowiec-technika), choć tutaj nie potrzeba ani wody z makaronu, ani pieczenia.
+Die Weizenkörner in einem Sieb gründlich abspülen, in eine große Schüssel geben und mit reichlich kaltem Wasser bedecken. Abgedeckt etwa 8–12 Stunden im Kühlschrank einweichen. Danach das Einweichwasser abgießen. Wenn die Packung eine andere Vorbereitung nennt, gilt diese.
 
-W niemieckich kuchniach kutia często ratuje wigilijny slot makowy, gdy nikt nie chce prowadzić drożdży ani mieszać kolejnego makaronu z masą: jeden garnek pszenicy, jedna miska masy, lodówka. Mak i pszenicę dobrze kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), dzieci mogą siekać i sypać orzechy, przy gorącym garnku pomagają dorośli. Dobre ziarna i świeży mak w zupełności wystarczą, nic więcej nie jest tu potrzebne. Technicznie blisko jest do [techniki makowca](/pl/blog/makowiec-technika).
+Den eingeweichten Weizen mit reichlich frischem Wasser und einer Prise Salz aufkochen. Bei niedriger bis mittlerer Hitze sanft köcheln, bis die Körner vollständig weich und angenehm zu kauen sind. Je nach Produkt dauert das etwa 35–90 Minuten oder länger. Fehlt Wasser, heißes Wasser nachgießen. Abgießen und abkühlen lassen.
 
-## Przy stole
+150 g trockenen, bereits gemahlenen Mohn mit 200 ml Wasser langsam erhitzen, kurz aufkochen und bei niedriger Hitze wenige Minuten ziehen lassen. Etwas abkühlen lassen und bei Bedarf in einem sehr feinen Sieb oder einem geeigneten Tuch abtropfen. Der Mohn soll feucht sein, aber nicht wässrig. Diese Methode gilt für trockenen, bereits gemahlenen Mohn. Ganzer Mohn braucht eine eigene Vorbehandlung und muss danach gemahlen werden. Fertige süße Mohnfüllung ist kein Ersatz im gleichen Verhältnis, weil sie oft schon Zucker und weitere Zutaten enthält.
 
-Kutię podajesz w miseczkach lub jednej wspólnej misie, często na zimno lub w temperaturze pokojowej, jako słodki element wieczerzy obok ryby i kompotu w [menu wigilijnym](/pl/blog/menu-wigilijne). Na stole zostaje jasny podział: makaron z makiem to [makaron z makiem](/pl/rezepte/makaron-z-makiem), rolada ze spiralą to [makowiec](/pl/rezepte/makowiec), a szklanka z suszem to [kompot z suszu](/pl/rezepte/kompot-z-suszu). Resztki trzymaj przykryte w lodówce, przed podaniem wymieszaj i ewentualnie dolej trochę miodu.
+Harte Rosinen einige Minuten in warmem Wasser einweichen, dann abgießen. Die Walnüsse grob hacken und ein paar Stücke für die Oberfläche zurücklegen.
 
-Kutię łatwo pomylić z [makaronem z makiem](/pl/rezepte/makaron-z-makiem), bo oba dania mają mak, ale tu w centrum są całe ziarna pszenicy, a nie makaron. Z [makowcem](/pl/rezepte/makowiec) łączy ją tylko mak, bo kutia zostaje w misce, a nie zamienia się w pieczoną roladę. Zbyt sucha, piaszczysta masa zwykle wynika z za małej ilości miodu lub mleka, a gorzki smak niemal zawsze pochodzi ze starego maku.
+Den Mohn mit Honig, Walnüssen, Rosinen und nach Wunsch Zitronenschale oder Vanille verrühren. Die Masse soll feucht verbunden sein und nicht in Flüssigkeit stehen.
 
-Z większą ilością miodu kutia smakuje łagodniej, ze skórką pomarańczy zamiast cytryny zyskuje cieplejszą nutę, a z większą ilością orzechów robi się bardziej wyrazista. Na zimno jako resztka następnego dnia często smakuje jeszcze lepiej, bo smaki się przegryzły. Do wigilijnego stołu pasują [makaron z makiem](/pl/rezepte/makaron-z-makiem) i [makowiec](/pl/rezepte/makowiec), do okazji [menu wigilijne](/pl/blog/menu-wigilijne), do techniki maku [technika makowca](/pl/blog/makowiec-technika), a składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).', 'Kutia przepis | Pszenica mak Wigilia | Alemniam', 'Kutia: pszenica z makiem, miodem i orzechami na Wigilię, jasno osobno od makaronu z makiem i makowca. Dwujęzycznie, z poradami dla diaspory.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Die abgekühlten Weizenkörner unterheben. Wirkt die Kutia zu trocken, esslöffelweise abgekochtes und abgekühltes Wasser dazugeben. Abschmecken und nur bei Bedarf mehr Honig nehmen.
+
+Abdecken und nach Wunsch etwa zwei Stunden kalt stellen, damit die Aromen zusammenfinden. In einer Schüssel oder in kleinen Schalen servieren und mit den zurückgelegten Nüssen bestreuen. Gekühlt oder leicht temperiert.
+
+## Weizen, Graupen und Mohn
+
+Für die klassische Fassung brauchst du ganze, zum Verzehr geeignete, üblicherweise enthülzte Weizenkörner. Im polnischen Laden steht oft „pszenica na kutię“ auf der Packung. Nicht jedes Produkt ist gleich vorbehandelt. Deshalb können Einweichen und Kochen stark abweichen.
+
+Geschälte Gerstengraupen, auf Polnisch pęczak, sind eine bekannte Alternative. Geschmack und Biss sind anders als bei Weizen. Graupen nach ihrer eigenen Packung kochen. Weizen und Gerste enthalten Gluten. Eine Hirsevariante ist ein anderes Gericht und hat hier keine eigene Seite. Kutia ist auch kein Nudelgericht: dafür gibt es [Makaron z makiem](/de/rezepte/makaron-z-makiem).
+
+Bereits gemahlener, ungesüßter Mohn spart die Mühle. Ganzer blauer Mohn wird nach der jeweiligen Methode erhitzt oder eingeweicht, abgetropft und dann fein gemahlen. Gezuckerte Fertigfüllungen enthalten oft Zucker, Honig oder Rosinen. Dann müssen die übrigen Mengen angepasst werden.
+
+## Süße und Konsistenz
+
+Vier Esslöffel Honig sind der Ausgang. Rosinen bringen eigene Süße mit. Deshalb die Masse erst probieren. Familienrezepte unterscheiden sich hier deutlich.
+
+Weizen und Mohn nehmen Flüssigkeit auf. Wirkt die Kutia zu kompakt, hilft wenig Wasser, löffelweise. Sie soll saftig sein, nicht suppig.
+
+## Aufbewahren
+
+Kutia lässt sich am Vortag vorbereiten. Die gekochten Zutaten ausreichend abkühlen lassen und die fertige Masse abgedeckt in den Kühlschrank stellen. Möglichst innerhalb von zwei bis drei Tagen essen. Nur so viel herausnehmen, wie serviert wird. Gekochten Weizen nicht viele Stunden bei Zimmertemperatur stehen lassen.
+
+## Häufige Fragen
+
+### Ist Kutia ein Kuchen?
+
+Nein. Kutia wird nicht gebacken. Sie ist ein süßes Gericht aus gekochtem Getreide, Mohn, Honig und weiteren Zutaten.
+
+### Muss der Weizen über Nacht einweichen?
+
+Für viele klassische Produkte ist das sinnvoll. Manche vorverarbeiteten Körner brauchen weniger Zeit. Die Packung entscheidet.
+
+### Kann ich fertig gemahlenen Mohn verwenden?
+
+Ja. Nimm möglichst frischen, ungesüßten Mohn und erhitze ihn wie beschrieben.
+
+### Kann ich fertige Mohnmasse verwenden?
+
+Nur mit angepassten Mengen. Sie enthält häufig schon Zucker, Honig, Rosinen oder andere Zutaten.
+
+### Ist Kutia glutenfrei?
+
+Die klassische Variante mit Weizen enthält Gluten. Gerstengraupen ebenfalls.
+
+### Kann man Kutia ohne Milch machen?
+
+Ja. Dieses Rezept verwendet Wasser.
+
+### Was ist der Unterschied zu Makaron z makiem?
+
+Kutia enthält gekochte Weizenkörner. Makaron z makiem wird mit Nudeln und einer süßen Mohnmischung zubereitet.
+', 'Kutia Rezept – Polnisches Dessert mit Mohn', 'Kutia Rezept für Weihnachten: Polnisches Dessert mit Weizen, Mohn, Honig, Walnüssen und Rosinen. Mit Einweichzeit, Kochanleitung und praktischen Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kutia', 'pl', 'Kutia wigilijna – tradycyjny przepis z pszenicą i makiem', 'kutia', 'Deser wigilijny z 300 g pszenicy, mielonego maku, miodu, orzechów i rodzynek. Pszenicę mocz 8–12 godzin.', '[{"text":"300 g łuskanej pszenicy opłucz, zalej sporą ilością zimnej wody i odstaw pod przykryciem na 8–12 godzin do lodówki. Wodę odlej. Jeśli opakowanie podaje inny sposób, trzymaj się opakowania.","tip":"W [sklepie polskim](/pl/blog/sklep-polski-zakupy) często stoi na paczce pszenica na kutię."},{"text":"Zalej pszenicę świeżą wodą, dodaj 1 szczyptę soli i zagotuj. Gotuj, aż ziarna będą całkowicie miękkie. Zwykle około 35–90 minut albo dłużej. W razie potrzeby dolewaj gorącą wodę, potem odcedź i ostudź."},{"text":"150 g suchego, mielonego maku zalej 200 ml wody. Krótko zagotuj i potrzymaj kilka minut na małym ogniu. Odsącz, aż mak będzie wilgotny, ale nie wodnisty.","tip":"Całego maku nie mielisz w tym kroku. On wymaga osobnego przygotowania. Zakup opisuje artykuł [mak](/pl/blog/mak-w-niemczech)."},{"text":"60 g rodzynek w razie potrzeby krótko namocz i odcedź. 100 g orzechów włoskich grubo posiekaj i część odłóż do posypania."},{"text":"Mak wymieszaj z 4 łyżkami miodu, orzechami, rodzynkami i opcjonalnie 1 łyżeczką skórki cytryny albo odrobiną wanilii."},{"text":"Wsyp ostudzoną pszenicę. Jeśli masa jest zbyt sucha, dodawaj po łyżce przegotowanej, ostudzonej wody. Dopiero potem, w razie potrzeby, dołóż miodu."},{"text":"Przykryj i według uznania schładzaj około 2 godzin.","tip":"Plan wieczoru opisuje [menu wigilijne](/pl/blog/menu-wigilijne)."},{"text":"Podawaj w misie albo w salaterkach i posyp odłożonymi orzechami. Przykrytą kutię zjedz w ciągu dwóch do trzech dni."}]'::jsonb, '## Kutia – tradycyjna potrawa wigilijna
+
+Kutia to słodka potrawa przygotowywana w wielu polskich domach na Wigilię. Podstawą są ugotowane ziarna pszenicy, mak, miód i bakalie. Plan wieczoru porządkuje [menu wigilijne](/pl/blog/menu-wigilijne).
+
+Podajesz ją najczęściej schłodzoną albo w temperaturze pokojowej, w jednej misie albo w małych salaterkach.
+
+W tym przepisie są pszenica na kutię i suchy mak mielony, więc nie mielisz całych ziaren. Pszenicę i mak kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Na co uważać przy maku w Niemczech, opisuje artykuł [mak](/pl/blog/mak-w-niemczech).
+
+## Składniki i czas
+
+Na około 8 niewielkich porcji:
+
+- 300 g łuskanej pszenicy na kutię
+- 150 g suchego, mielonego maku niebieskiego, bez cukru
+- 4 łyżki płynnego miodu, około 80 g, do smaku
+- 100 g orzechów włoskich
+- 60 g rodzynek
+- 200 ml wody do maku
+- dodatkowo obficie wody do moczenia i gotowania pszenicy
+- 1 szczypta soli do gotowania
+
+Opcjonalnie: 1 łyżeczka startej skórki z cytryny, której skórka nadaje się do jedzenia, albo odrobina wanilii.
+
+Aktywne przygotowanie około 25–30 minut. Moczenie pszenicy najlepiej 8–12 godzin w lodówce. Gotowanie zwykle 35–90 minut, czasem dłużej. Mak mielony około 5–10 minut, razem z odsączaniem. Chłodzenie według uznania około 2 godzin. Wskazówki na opakowaniu są ważniejsze od tych widełek.
+
+200 ml wody jest tylko do maku. Nie starcza na moczenie i gotowanie pszenicy.
+
+## Jak zrobić kutię?
+
+Pszenicę opłucz, przełóż do dużej miski i zalej sporą ilością zimnej wody. Odstaw pod przykryciem na 8–12 godzin do lodówki. Potem wodę odlej. Jeśli producent podaje inny sposób, trzymaj się opakowania.
+
+Namoczoną pszenicę zalej świeżą wodą, dodaj szczyptę soli i zagotuj. Gotuj na małym albo średnim ogniu, aż ziarna będą całkowicie miękkie i przyjemne do jedzenia, a nadal będą trzymać kształt. To może zająć około 35–90 minut albo więcej. W razie potrzeby dolewaj gorącą wodę. Odcedź i ostudź.
+
+150 g suchego, mielonego maku zalej 200 ml wody. Powoli podgrzewaj, krótko zagotuj i potrzymaj jeszcze kilka minut na małym ogniu. Lekko przestudź. Nadmiar wody odsącz na bardzo drobnym sitku albo przez odpowiednią ściereczkę. Mak ma być wilgotny, nie wodnisty. Ta metoda jest dla suchego, już mielonego maku. Cały mak wymaga osobnego przygotowania i zmielenia. Słodzona gotowa masa makowa nie wchodzi w tym samym stosunku, bo często ma już cukier i bakalie.
+
+Twarde rodzynki zalej na kilka minut ciepłą wodą, odcedź i osusz. Orzechy grubo posiekaj. Część odłóż do posypania.
+
+Mak wymieszaj z miodem, orzechami, rodzynkami i opcjonalnie skórką albo wanilią. Masa ma się łączyć, ale nie stać w płynie.
+
+Wsyp ostudzoną pszenicę. Jeśli kutia jest zbyt sucha, dodawaj po łyżce przegotowanej, ostudzonej wody. Spróbuj i tylko w razie potrzeby dołóż miodu.
+
+Przykryj i według uznania wstaw na około dwie godziny do lodówki. Podawaj w salaterkach albo w jednej misie, posyp odłożonymi orzechami. Schłodzona albo lekko ogrzana do temperatury pokojowej.
+
+## Pszenica, pęczak i mak
+
+Do klasycznej kutii bierz całe, jadalne, zwykle łuskane ziarna. Na opakowaniu często stoi „pszenica na kutię“. Produkty różnią się obróbką, więc moczenie i gotowanie też.
+
+Pęczak jest znanym zamiennikiem, gdy pszenicy na kutię nie ma. To kasza jęczmienna, smak i struktura są inne. Gotuj go według własnej instrukcji. Pszenica i jęczmień zawierają gluten. Wersja z kaszą jaglaną jest osobnym daniem i nie ma tu własnej strony. Kutia nie jest też daniem z makaronu: do tego jest [makaron z makiem](/pl/rezepte/makaron-z-makiem).
+
+Suchy mak mielony oszczędza mielenie. Cały mak najpierw przygotowujesz według osobnej metody, odsączasz i mielisz. Gotowa słodzona masa często zawiera cukier, miód albo rodzynki. Wtedy zmieniasz pozostałe ilości.
+
+## Słodycz i konsystencja
+
+Cztery łyżki miodu to punkt wyjścia. Rodzynki też słodzą, więc spróbuj masy, zanim dołożysz miodu. Rodzinne przepisy różnią się tu wyraźnie.
+
+Pszenica i mak chłoną płyn. Gdy masa jest zbyt zbita, dodawaj wodę po łyżce. Kutia ma być soczysta, nie rzadka jak zupa.
+
+## Przechowywanie
+
+Kutię możesz zrobić dzień wcześniej. Ugotowane składniki ostudź, a gotową masę trzymaj pod przykryciem w lodówce. Najlepiej zjedz ją w ciągu dwóch do trzech dni. Wyjmuj tylko tyle, ile podajesz. Ugotowanej pszenicy nie zostawiaj wiele godzin w temperaturze pokojowej.
+
+## Najczęstsze pytania
+
+### Czy kutię można zrobić dzień przed Wigilią?
+
+Tak. Gotową kutię trzymaj w lodówce.
+
+### Czy pszenicę trzeba moczyć?
+
+Przy wielu produktach warto moczyć ją kilka godzin albo przez noc. Dokładny czas zależy od rodzaju pszenicy.
+
+### Czy można użyć gotowego maku mielonego?
+
+Tak. Wybierz suchy, niesłodzony mak i przygotuj go jak w przepisie.
+
+### Czy kutia jest bezglutenowa?
+
+Nie. Tradycyjna kutia z pszenicą zawiera gluten. Pęczak również.
+
+### Czy można zrobić kutię bez mleka?
+
+Tak. W tym przepisie jest woda.
+
+### Czym różni się kutia od makaronu z makiem?
+
+Kutia zawiera ugotowane ziarna pszenicy. Makaron z makiem powstaje z makaronu i słodkiej masy makowej.
+
+### Czy można dodać inne bakalie?
+
+Tak. Często dokłada się migdały, suszone morele, żurawinę albo kandyzowaną skórkę pomarańczową. To dodatki, nie zamiana podstawy.
+', 'Kutia wigilijna – tradycyjny przepis', 'Kutia wigilijna z pszenicą, makiem, miodem, orzechami i rodzynkami. Sprawdź, jak ugotować pszenicę, przygotować mak i uzyskać odpowiednią konsystencję.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kutia';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 0, 300, 'g', 'g', 'Weizenkörner (geschält / Weizenbeeren)', 'Pszenica (obrana / ziarna)', 'polish', 'Im Polenladen als geschälte Weizenbeeren oder pszenica erhältlich', 'Perlgerste funktioniert als Ersatz, ist dann aber ehrlich keine klassische Weizen-Kutia mehr', 'Pęczak nadaje się jako zamiennik, ale wtedy uczciwie nie jest to już klasyczna kutia z pszenicy');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 1, 150, 'g', 'g', 'Blauer Mohn, gemahlen', 'Mak niebieski, mielony', 'polish', 'Im Polenladen ist frisch gemahlener Mohn oft die bessere Wahl', 'Ganze Mohnsamen selbst mahlen und das im Rezept ehrlich vermerken', 'Całe ziarna maku zmielić samodzielnie i uczciwie to zaznaczyć');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 2, 4, 'EL', 'łyżki', 'Honig', 'Miód', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 3, 100, 'g', 'g', 'Walnüsse oder Mandeln, gehackt', 'Orzechy włoskie lub migdały, posiekane', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 0, 300, 'g', 'g', 'Enthülzte Weizenkörner für Kutia', 'Łuskana pszenica na kutię', 'polish', 'Oft als pszenica na kutię. Die Packung hat Vorrang.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 1, 150, 'g', 'g', 'Trockener gemahlener blauer Mohn, ohne Zucker', 'Suchy mielony mak niebieski, bez cukru', 'polish', 'Bereits gemahlen. Nicht noch einmal mahlen. Keine süße Fertigfüllung.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 2, 4, 'EL', 'łyżki', 'Flüssiger Honig', 'Płynny miód', 'pantry', 'Etwa 80 g. Erst die Masse kosten.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 3, 100, 'g', 'g', 'Walnusskerne', 'Orzechy włoskie', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 4, 60, 'g', 'g', 'Rosinen', 'Rodzynki', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 5, 200, 'ml', 'ml', 'Milch oder Wasser (zum Aufquellen / Binden)', 'Mleko lub woda (do namoczenia / wiązania)', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 6, 1, 'TL', 'łyżeczka', 'Vanille oder Zitronenschale (optional)', 'Wanilia lub skórka cytryny (opcjonalnie)', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 7, 1, 'Prise', 'szczypta', 'Prise Salz (Kochwasser)', 'Szczypta soli (woda)', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 5, 200, 'ml', 'ml', 'Wasser für den Mohn', 'Woda do maku', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 6, 1, 'reichlich', 'obficie', 'Wasser zum Einweichen und Kochen des Weizens', 'Woda do moczenia i gotowania pszenicy', 'pantry', 'Nicht die 200 ml für den Mohn. Die Körner müssen bedeckt sein.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 7, 1, 'Prise', 'szczypta', 'Salz für das Kochwasser', 'Sól do wody', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kutia', 8, 1, 'TL', 'łyżeczka', 'Zitronenschale oder Vanille, optional', 'Skórka cytryny lub wanilia, opcjonalnie', 'spices', 'Schale nur, wenn sie zum Verzehr geeignet ist.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kutia';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kutia', 'occasion-wigilia'), ('recipe-kutia', 'category-suess'), ('recipe-kutia', 'category-vegetarisch'), ('recipe-kutia', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-napoleonka
@@ -3635,96 +4784,371 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-pasztet';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-pasztet', 'occasion-wielkanoc'), ('recipe-pasztet', 'occasion-niedziela'), ('recipe-pasztet', 'category-hauptgerichte') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-biala-kielbasa
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-biala-kielbasa', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-biala-kielbasa/6f6f246e-9e55-42ae-99a6-94384e3bdd66.webp', 10, 35, 4, null, null, '{}'::jsonb, '', array['post-kielbasa-arten', 'post-wielkanoc', 'post-zakwas-zurek', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'de', 'Biała kiełbasa', 'biala-kielbasa', 'Helle, frische Weißwurst schonend gegart, klassisch zu Ostern mit Meerrettich und Senf oder in Scheiben als Einlage für Żurek serviert.', '[{"text":"Die Biała kiełbasa aus dem Kühlschrank nehmen. Die Hülle prüfen, sie sollte frisch, blassrosa bis grauweiß sein und nicht stark geräuchert oder dunkelbraun wirken. Bei Bedarf in Portionen teilen, ohne die Hülle unnötig aufzuschlitzen.","tip":"Einkauf und Qualitätslesen erklärt der Beitrag zum [Polenladen](/de/blog/polenladen-einkaufen). Welche Wurst wofür geeignet ist, steht ausführlich im [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), hier geht es nur ums Kochen."},{"text":"Einen Topf mit Wasser oder leichter Brühe aufsetzen und knapp unter den Siedepunkt erhitzen, ohne dass es sprudelnd kocht. Optional ein Lorbeerblatt und ein paar Pfefferkörner mitgeben."},{"text":"Die Wurst einlegen und 20 bis 30 Minuten bei kleiner Hitze gar ziehen lassen, bis sie durch ist. Zu starkes Kochen lässt die Hülle platzen und das Fleisch trocken werden.","tip":"Als Żurek-Einlage die Wurst separat gar ziehen oder erst spät in die Suppe geben, mehr dazu im Rezept für [Żurek](/de/rezepte/zurek). Die Zakwas-Basis dafür erklärt der [Zakwas-Guide](/de/blog/zakwas-zurek)."},{"text":"Für die Ofen-Variante die Wurst bei 180 Grad 15 bis 20 Minuten backen, bis die Oberfläche leicht Farbe annimmt, aber hell bleibt, ganz ohne den Grill-Char einer dunklen Rauchwurst."},{"text":"Heiß mit Meerrettich, Senf und Brot servieren, oder in Scheiben zu [Żurek](/de/rezepte/zurek) geben.","tip":"Für den Osterrahmen bleibt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan) der eigentliche Menü-Artikel, hier geht es nur um das Kochen der Wurst selbst."}]'::jsonb, 'Biała kiełbasa, mild, fleischig, nach Majoran und frischer Wurst, hell und festlich. Der Legende nach erfand der Münchner Wirt Sepp Moser die Weißwurst 1857 aus der Not heraus, weil ihm für die geplanten Kalbsbratwürste die dünnen Schafsdärme ausgingen und er auf dickere Schweinedärme ausweichen musste. Weil er befürchtete, diese würden beim Braten platzen, brühte er die Würste stattdessen nur in heißem Wasser, ein Zufall, der zum bayerischen Klassiker wurde. Die polnische Biała kiełbasa geht auf diese deutsche Idee zurück, entwickelte aber schon im 17. Jahrhundert in Wielkopolska, also Großpolen, eine eigene, kräftigere Linie mit Knoblauch, Majoran und Pfeffer, erstmals schriftlich belegt in Maria Śleżańskas Kochbuch von 1904 und erwähnt in der Kronika Miasta Poznania, wo sie zum feierlichen Osterfrühstück des ausgehenden 19. Jahrhunderts gehörte, dort sogar mit Zwiebeln und Wacholder überbacken. Sie ist keine Blutwurst wie [Kaszanka](/de/rezepte/kaszanka) und keine dunkle Rauch- oder Grillwurst, sondern eine helle, milde Frischwurst, die vor allem zu Ostern gegessen wird, oft als Einlage in [Żurek](/de/rezepte/zurek). Arten und Qualitätsmerkmale von Wurst insgesamt bündelt das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-biala-kielbasa', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-biala-kielbasa/6f6f246e-9e55-42ae-99a6-94384e3bdd66.webp', 10, 0, 4, null, null, '{}'::jsonb, '', array['post-kielbasa-arten', 'post-wielkanoc', 'post-zakwas-zurek', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'de', 'Biała kiełbasa – Polnische Weißwurst richtig zubereiten', 'biala-kielbasa', 'Rohe polnische Weißwurst bei etwa 80–85 °C schonend brühen. Richtwert 20–30 Minuten, je nach Dicke. Im Inneren mindestens 70 °C für 2 Minuten.', '[{"text":"Verwende rohe, ungeräucherte Biała kiełbasa, die zum Brühen vorgesehen ist. Prüfe Verpackung, Verbrauchsdatum und Kühlkette. Die Farbe allein ist kein Frischenachweis. Bis zur Zubereitung bleibt die Wurst gekühlt.","tip":"Einkauf im [Polenladen](/de/blog/polenladen-einkaufen). Helle und geräucherte Wurst unterscheidet das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten)."},{"text":"Gib 1,5 Liter Wasser oder leichte, möglichst salzarme Brühe in einen großen Topf. Füge 1 Lorbeerblatt, 6 schwarze Pfefferkörner und nach Wunsch 2 Pimentkörner hinzu. Erhitze die Flüssigkeit auf ungefähr 80–85 °C. Sie soll heiß sein, aber nicht sprudelnd kochen."},{"text":"Lege die rohen Würste vorsichtig hinein. Sie müssen vollständig bedeckt sein. Halte die Flüssigkeit mit geringer Hitze bei etwa 80–85 °C. Als Richtwert etwa 20–30 Minuten gar ziehen lassen. Die Zeit hängt von Dicke und Ausgangstemperatur ab. Stich die Hüllen nicht unnötig ein."},{"text":"Miss die Temperatur im Inneren einer möglichst dicken Wurst mit einem Lebensmittelthermometer. Rohe Wurst muss an allen Stellen mindestens 70 °C für 2 Minuten erreichen. Ist das noch nicht der Fall, weiter garen und erneut messen. Farbe und Uhrzeit allein reichen nicht."},{"text":"Nimm die Würste vorsichtig heraus und lass sie kurz abtropfen. Die Hülle soll möglichst unbeschädigt bleiben."},{"text":"Serviere die Biała kiełbasa heiß mit Meerrettich oder Senf und Bauernbrot oder Roggenbrot. Dazu passen gekochte Eier und weitere Ostergerichte.","tip":"Zum Osterfrühstück passt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). In [Żurek](/de/rezepte/zurek) muss rohe Wurst vollständig durchgaren, separat oder in der Suppe."}]'::jsonb, '## Was ist Biała kiełbasa?
 
-## Einkaufen und kochen
+Biała kiełbasa ist eine traditionelle polnische Weißwurst, die besonders zu Ostern auf den Tisch kommt. Sie besteht typischerweise aus Schweinefleisch und ist mit Knoblauch, Majoran, Salz und Pfeffer gewürzt. Anders als viele geräucherte polnische Wurstsorten bleibt sie hell. Der Geschmack ist mild-würzig und passt zu Meerrettich, Senf und frischem Brot.
 
-Frische Biała kiełbasa erkennst du im [Polenladen](/de/blog/polenladen-einkaufen) an der blassrosa bis grauweißen Farbe, einer kurzen Zutatenliste und lückenloser Kühlkette, ohne stechenden Kunstrauchgeruch. Dunkle Grill- oder Rauchwurst ist für dieses Rezept die falsche Wahl. Meerrettich, Senf und Brot bekommst du im Supermarkt. Welche Wurstsorten wofür stehen, erklärt weiter das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), für ein ganzes Żurek-Wochenende brauchst du zusätzlich Zakwas laut [Zakwas-Guide](/de/blog/zakwas-zurek).
+In Polen gibt es rohe und vorgebrühte Ware. Für die Zubereitung zählt, welche Wurst du gekauft hast. Dieses Rezept zeigt, wie du rohe Biała kiełbasa schonend im heißen Wasser garst, ohne sie sprudelnd zu kochen. Den Rahmen für das Osterfrühstück setzt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). Welche helle Wurst sich von geräucherter Grillwurst unterscheidet, steht im [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten).
 
-Die Wurst unter dem Siedepunkt gar ziehen lassen, so bleibt die Hülle ganz und das Innere saftig, während sprudelndes Kochen sie platzen und austrocknen lässt. Im Ofen reicht ein leichtes Anfärben, die Wurst soll hell bleiben und keinen Smokehouse-Char bekommen. Als Einlage für [Żurek](/de/rezepte/zurek) entweder separat garen oder erst spät in die Suppe geben, damit sie nicht zerfällt. Rohe Ware immer vollständig durchgaren und Schneidebretter danach von anderen Zutaten trennen. Die eigentliche Suppentechnik und der Ansatz bleiben bei Żurek und dem [Zakwas-Guide](/de/blog/zakwas-zurek).
+## Zutaten
 
-In Deutschland wird Biała kiełbasa oft zum Muss-Einkauf vor Ostern, weil die Regale im [Polenladen](/de/blog/polenladen-einkaufen) rechtzeitig vor dem Feiertag knapp werden. Kinder dürfen Senf und Meerrettich aussuchen, am heißen Topf übernehmen Erwachsene. Wer parallel [Żurek](/de/rezepte/zurek) plant, sollte den Speiseplan nicht überladen, den zeitlichen Rahmen dafür setzt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). Fragen zu Wurstsorten beantwortet weiterhin das Lexikon, nicht dieses Rezept.
+Für 4 Portionen: 800 g rohe polnische Weißwurst, etwa 4 bis 6 Würste, 1,5 Liter Wasser oder leichte, möglichst salzarme Brühe, 1 Lorbeerblatt, 6 schwarze Pfefferkörner und nach Wunsch 2 Pimentkörner. Zum Servieren 4 EL Meerrettich oder Senf und 4 Scheiben Bauernbrot oder Roggenbrot.
 
-## Am Tisch
+Die Wurst bekommst du im [Polenladen](/de/blog/polenladen-einkaufen). Achte auf eine unbeschädigte Verpackung, das Verbrauchsdatum und eine eingehaltene Kühlkette. Die Farbe allein ist kein Frischenachweis.
 
-Klassisch mit Meerrettich, Senf und Brot, oder in Scheiben im Teller [Żurek](/de/rezepte/zurek). Am Osterbuffet passt sie laut [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan), der als eigener Menü-Artikel den Rahmen liefert, während hier nur das Kochen der Wurst behandelt wird. Verwechsle sie nicht mit der gebratenen [Kaszanka](/de/rezepte/kaszanka). Reste kühl stellen und am nächsten Tag entweder in der Suppe oder kurz erwärmt mit Brot verwenden.
+Du brauchst einen Topf und ein Lebensmittelthermometer, am besten mit dünnem Einstichfühler.
 
-Dunkle Grillwurst als „biała“ zu verkaufen führt in die Irre, denn die echte Version bleibt hell und mild. Zu starkes, sprudelndes Kochen lässt die Hülle platzen. Die Wurst wird gelegentlich mit der [Kaszanka](/de/rezepte/kaszanka) oder mit den Arten aus dem [Kiełbasa-Lexikon](/de/blog/kielbasa-arten) verwechselt, dabei behandelt dieses Rezept nur das Garen der hellen Frischwurst.
+## Garzeit und Temperatur
 
-Du kannst nur im Topf, nur im Ofen oder in Kombination garen, also kurz gar ziehen lassen und danach leicht nachbacken, gerne auch mit Zwiebeln im Ofen, ganz wie es die Poznańer Osterküche des 19. Jahrhunderts schon kannte. Die Einlage-Variante bleibt eng an [Żurek](/de/rezepte/zurek) gekoppelt, ihr dunkler Nachbar ist die [Kaszanka](/de/rezepte/kaszanka). Sorten und Qualitätsmerkmale beschreibt das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), zum Anlass passt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan), zum Ansatz der [Zakwas-Guide](/de/blog/zakwas-zurek).', 'Biała kiełbasa Rezept | Weiße Wurst polnisch | Alemniam', 'Biała kiełbasa kochen oder backen: hell und schonend gegart, bilingual erklärt, als Ergänzung zum Kiełbasa-Arten-Lexikon.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'pl', 'Biała kiełbasa', 'biala-kielbasa', 'Świeża biała kiełbasa delikatnie ugotowana, klasycznie na wielkanocnym talerzu z chrzanem i musztardą albo w plastrach jako dodatek do żurku.', '[{"text":"Wyjmij białą kiełbasę z lodówki. Sprawdź osłonkę, powinna być świeża, bladoróżowa do szarobiałej, a nie mocno wędzona ani ciemnobrązowa. W razie potrzeby podziel na porcje, bez zbędnego nacinania osłonki.","tip":"O zakupach i jakości opowiada wpis o [sklepie polskim](/pl/blog/sklep-polski-zakupy). Która kiełbasa do czego pasuje, znajdziesz w [leksykonie rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), tu chodzi tylko o gotowanie."},{"text":"Zagotuj wodę lub lekki bulion prawie do wrzenia, bez gwałtownego bulgotania. Opcjonalnie dodaj liść laurowy i kilka ziaren pieprzu."},{"text":"Włóż kiełbasę i gotuj 20 do 30 minut na małym ogniu, aż będzie gotowa. Zbyt mocne gotowanie pęka osłonkę i suszy mięso.","tip":"Jako dodatek do żurku gotuj kiełbasę osobno albo włóż ją późno do zupy, więcej w przepisie na [żurek](/pl/rezepte/zurek). Zakwas do niego opisuje [przewodnik po zakwasie](/pl/blog/zakwas-na-zurek)."},{"text":"W wersji piekarnikowej piecz kiełbasę w 180 stopniach przez 15 do 20 minut, aż powierzchnia lekko się zarumieni, ale zostanie jasna, bez grillowego przypalenia jak przy ciemnej wędzonce."},{"text":"Podawaj gorącą z chrzanem, musztardą i chlebem, albo w plastrach do [żurku](/pl/rezepte/zurek).","tip":"Kontekst świąteczny opisuje osobno [menu wielkanocne](/pl/blog/menu-wielkanocne), tu w centrum zostaje tylko gotowanie samej kiełbasy."}]'::jsonb, 'Biała kiełbasa, łagodna, mięsna, z majerankiem i świeżą kiełbasą, jasna i świąteczna. Według legendy monachijski karczmarz Sepp Moser wynalazł białą kiełbasę w 1857 roku z konieczności, bo zabrakło mu cienkich jelit baranich do planowanych kiełbasek cielęcych i musiał sięgnąć po grubsze jelita wieprzowe. Obawiając się, że pękną podczas pieczenia, zaparzył je zamiast tego we wrzątku, przypadek, który stał się bawarskim klasykiem. Polska biała kiełbasa nawiązuje do tego niemieckiego pomysłu, ale już w XVII wieku w Wielkopolsce wykształciła własną, bardziej wyrazistą linię z czosnkiem, majerankiem i pieprzem, po raz pierwszy spisaną w książce kucharskiej Marii Śleżańskiej z 1904 roku i wspomnianą w Kronice Miasta Poznania, gdzie należała do uroczystego śniadania wielkanocnego końca XIX wieku, tam nawet zapiekana z cebulą i jałowcem. To nie kaszanka, [kaszanka](/pl/rezepte/kaszanka), i nie ciemna wędzona lub grillowa kiełbasa, lecz jasna, łagodna kiełbasa świeża, jedzona przede wszystkim na Wielkanoc, często jako dodatek do [żurku](/pl/rezepte/zurek). Rodzaje i cechy jakościowe wędlin opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy).
+Die Vorbereitung dauert etwa 10 Minuten. Die Flüssigkeit soll ungefähr 80–85 °C heiß sein und nicht sprudelnd kochen. Als Richtwert ziehen die Würste etwa 20–30 Minuten. Die Zeit hängt von Dicke und Ausgangstemperatur ab.
 
-## Zakupy i gotowanie
+Entscheidend ist die Temperatur im Inneren: mindestens 70 °C an allen Stellen für 2 Minuten. Diese Angabe folgt der Empfehlung des Bundesinstituts für Risikobewertung für ausreichend erhitzte Speisen. Eine Uhrzeit allein zeigt nicht, dass die Wurst durch ist.
 
-Świeżą białą kiełbasę w [sklepie polskim](/pl/blog/sklep-polski-zakupy) poznasz po bladoróżowej do szarobiałej barwie, krótkim składzie i nieprzerwanym łańcuchu chłodniczym, bez ostrego zapachu sztucznego dymu. Ciemna grillowa lub wędzona kiełbasa to zła linia pod ten przepis. Chrzan, musztardę i chleb kupisz w markecie. Które rodzaje do czego pasują, wyjaśnia [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), a na cały żurkowy weekend potrzebny będzie jeszcze zakwas według [przewodnika po zakwasie](/pl/blog/zakwas-na-zurek).
+## Biała kiełbasa zubereiten
 
-Kiełbasę gotuj poniżej wrzenia, wtedy osłonka zostaje cała, a środek soczysty, podczas gdy gwałtowne gotowanie ją pęka i suszy mięso. W piekarniku wystarczy lekkie zarumienienie, kiełbasa ma zostać jasna, bez efektu wędzarni. Jako dodatek do [żurku](/pl/rezepte/zurek) gotuj ją osobno albo dodaj późno do zupy, żeby się nie rozpadła. Surową kiełbasę zawsze dogotuj do końca, a deski po niej oddziel od innych składników. Sama technika zupy i zakwasu zostaje przy żurku i [przewodniku po zakwasie](/pl/blog/zakwas-na-zurek).
+Verwende rohe, ungeräucherte Biała kiełbasa, die zum Brühen vorgesehen ist. Bis zur Zubereitung bleibt sie gekühlt.
 
-W Niemczech biała kiełbasa to często zakup obowiązkowy przed Wielkanocą, bo półki w [sklepie polskim](/pl/blog/sklep-polski-zakupy) pustoszeją wcześnie przed świętem. Dzieci mogą wybierać musztardę i chrzan, przy gorącym garnku pomagają dorośli. Kto planuje równolegle [żurek](/pl/rezepte/zurek), niech nie przeciąża menu, ramy czasowe daje [menu wielkanocne](/pl/blog/menu-wielkanocne). Pytania o rodzaje kiełbasy wciąż należą do leksykonu, nie do tego przepisu.
+Gib Wasser oder leichte Brühe in einen ausreichend großen Topf. Füge Lorbeerblatt, Pfefferkörner und nach Wunsch Piment hinzu. Erhitze die Flüssigkeit auf ungefähr 80–85 °C.
 
-## Przy stole
+Lege die rohen Würste vorsichtig hinein. Sie müssen vollständig bedeckt sein. Halte die Temperatur mit geringer Wärmezufuhr. Stich die Hüllen nicht unnötig ein, damit möglichst wenig Fleischsaft austritt.
 
-Klasycznie z chrzanem, musztardą i chlebem, albo w plastrach w [żurku](/pl/rezepte/zurek). Na wielkanocnym stole pasuje według [menu wielkanocnego](/pl/blog/menu-wielkanocne), które jako osobny artykuł daje ramę święta, tu w centrum zostaje tylko gotowanie samej kiełbasy. Nie myl jej ze smażoną [kaszanką](/pl/rezepte/kaszanka). Resztki schłodź, a nazajutrz wykorzystaj w zupie albo krótko podgrzej z chlebem.
+Miss die Temperatur im Inneren einer möglichst dicken Wurst. Ist 70 °C für zwei Minuten noch nicht erreicht, lass sie weiter im heißen Wasser ziehen und miss erneut. Verlasse dich nicht auf die Farbe und nicht allein auf die bisher verstrichene Zeit.
 
-Sprzedawanie ciemnej kiełbasy grillowej jako białej wprowadza w błąd, bo prawdziwa wersja pozostaje jasna i łagodna. Zbyt mocne, gwałtowne gotowanie pęka osłonkę. Kiełbasę czasem myli się z [kaszanką](/pl/rezepte/kaszanka) albo z rodzajami z [leksykonu kiełbasy](/pl/blog/rodzaje-kielbasy), choć ten przepis dotyczy wyłącznie gotowania jasnej kiełbasy świeżej.
+Nimm die Würste vorsichtig heraus und lass sie kurz abtropfen. Serviere sie heiß mit Meerrettich, Senf und Brot. Dazu passen gekochte Eier und weitere Ostergerichte.
 
-Możesz gotować tylko w garnku, tylko w piekarniku, albo połączyć oba sposoby, czyli krótko ugotować i potem lekko dopiec, chętnie z cebulą w piekarniku, tak jak robiono to już w poznańskiej kuchni wielkanocnej XIX wieku. Wariant dodatkowy zostaje ściśle powiązany z [żurkiem](/pl/rezepte/zurek), jej ciemnym sąsiadem jest [kaszanka](/pl/rezepte/kaszanka). Rodzaje i jakość opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), do okazji pasuje [menu wielkanocne](/pl/blog/menu-wielkanocne), do zakwasu [przewodnik po zakwasie](/pl/blog/zakwas-na-zurek).', 'Biała kiełbasa przepis | Gotowanie i pieczenie | Alemniam', 'Biała kiełbasa: gotowanie lub pieczenie, jasna i delikatna. Dwujęzycznie, jako uzupełnienie leksykonu rodzajów kiełbasy.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+## Rohe oder vorgebrühte Weißwurst
+
+Rohe Biała kiełbasa enthält Fleisch, das noch nicht durchgegart ist. Sie muss vor dem Verzehr vollständig erhitzt werden. Dieses Rezept gilt für diese Variante.
+
+Vorgebrühte Weißwurst wurde schon bei der Herstellung erhitzt. Ob sie verzehrfertig ist oder noch erhitzt werden muss, steht auf der Verpackung. Die Anleitung für rohe Wurst solltest du nicht ungeprüft auf jedes vorgebrühte Produkt übertragen.
+
+## Warum nicht sprudelnd kochen?
+
+In stark kochendem Wasser kann sich die Hülle zusammenziehen oder platzen. Fleischsaft und Fett treten dann aus. Schonendes Erhitzen gart gleichmäßiger. Trotzdem muss auch das Innere heiß genug werden.
+
+## Was passt dazu?
+
+Frisch geriebener Meerrettich, mittelscharfer oder körniger Senf, Roggenbrot oder Bauernbrot und gekochte Eier. [Ćwikła](/de/rezepte/cwikla) ist Rote Bete mit Meerrettich. In [Żurek](/de/rezepte/zurek) ist die Weißwurst eine beliebte Einlage. Rohe Wurst muss dabei vollständig durchgaren. Du kannst sie separat garen und in Scheiben in die Suppe geben.
+
+## Im Ofen
+
+Biała kiełbasa mit Zwiebeln und Majoran wird oft im Ofen gegart. Das ist eine andere Zubereitung, mit eigener Form, eigener Flüssigkeit und eigener Garzeit. Diese Seite beschreibt sie nicht. Auch im Ofen muss rohe Wurst im Inneren ausreichend durchgaren. Eine pauschale kurze Backzeit ohne Thermometer ist dafür kein Garmerkmal.
+
+## Aufbewahren
+
+Rohe Weißwurst lagerst du nach Verbrauchsdatum und Kühlhinweis auf der Verpackung. Gegarte Reste schnell abkühlen, abgedeckt in den Kühlschrank und innerhalb von zwei bis drei Tagen verbrauchen. Beim erneuten Servieren wieder ausreichend erhitzen.
+
+Einfrieren geht, sofern die Verpackung nichts anderes sagt. Möglichst frisch und gut verpackt einfrieren, im Kühlschrank auftauen und danach ausreichend erhitzen.
+
+## Häufige Fragen
+
+### Wie lange muss rohe Biała kiełbasa garen?
+
+Je nach Dicke etwa 20–30 Minuten im heißen Wasser. Entscheidend ist, dass das Innere mindestens 70 °C für zwei Minuten erreicht.
+
+### Ist Biała kiełbasa dasselbe wie Münchner Weißwurst?
+
+Nein. Beide sind helle Würste. Fleisch, Gewürze, Herstellung und Tradition unterscheiden sich. Eine direkte Abstammung der polnischen Wurst von der Münchner Weißwurst lässt sich hier nicht belegen und wird nicht behauptet.
+
+### Kann ich Biała kiełbasa in Żurek geben?
+
+Ja. Rohe Wurst muss in der Suppe vollständig durchgaren. Oder du garst sie separat und gibst sie danach in Scheiben dazu.
+
+### Warum platzt die Hülle?
+
+Stark kochendes Wasser, eine beschädigte Hülle oder Druck von innen können dazu beitragen. Schonendes Erhitzen verringert das Risiko. Es garantiert keine heile Hülle.
+
+### Muss man die rohe Wurst vor dem Brühen einstechen?
+
+Nicht grundsätzlich. Manche Rezepte stechen fein ein, andere lassen die Hülle ganz, damit weniger Saft austritt. Hier bleibt die Hülle möglichst unbeschädigt.
+
+### Kann man Biała kiełbasa einfrieren?
+
+Ja, wenn der Hersteller nichts anderes angibt. Im Kühlschrank auftauen und vor dem Essen ausreichend erhitzen.
+', 'Biała kiełbasa – Polnische Weißwurst zubereiten', 'Biała kiełbasa richtig zubereiten: Polnische Weißwurst schonend brühen, mit Meerrettich und Senf servieren. Mit Temperatur, Garzeit und Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'pl', 'Biała kiełbasa parzona – jak ugotować ją, żeby była soczysta?', 'biala-kielbasa', 'Surową białą kiełbasę parz w wodzie około 80–85 °C. Orientacyjnie 20–30 minut, zależnie od grubości. W środku minimum 70 °C przez 2 minuty.', '[{"text":"Do tego przepisu wybierz surową, niewędzoną białą kiełbasę przeznaczoną do parzenia. Sprawdź termin przydatności, opakowanie i chłodzenie. Do czasu przygotowania trzymaj kiełbasę w lodówce. Sam kolor nie potwierdza świeżości.","tip":"Zakupy w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Czym jasna kiełbasa różni się od wędzonej, opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy)."},{"text":"Do dużego garnka wlej 1,5 litra wody lub lekkiego wywaru. Dodaj 1 liść laurowy, 6 ziaren czarnego pieprzu i opcjonalnie 2 ziarna ziela angielskiego. Podgrzej płyn do około 80–85 °C. Woda ma być gorąca, ale nie może gwałtownie wrzeć."},{"text":"Ostrożnie włóż surową kiełbasę do garnka. Wszystkie pętka mają być całkowicie zanurzone. Utrzymuj około 80–85 °C, regulując moc palnika. Orientacyjnie parz 20–30 minut. Czas zależy od grubości i temperatury początkowej. Nie nakłuwaj osłonek bez wyraźnej potrzeby."},{"text":"Termometrem kuchennym zmierz temperaturę w najgrubszej części. Surowa kiełbasa ma w środku osiągnąć minimum 70 °C przez 2 minuty, we wszystkich miejscach. Jeśli tak nie jest, parz dalej i zmierz ponownie. Nie oceniaj gotowości wyłącznie po kolorze albo po czasie."},{"text":"Gotową kiełbasę wyjmij ostrożnie i odsącz. Podczas wyjmowania nie przekłuwaj osłonki."},{"text":"Podawaj białą kiełbasę na gorąco z chrzanem lub musztardą i chlebem żytnim albo wiejskim. Pasuje też do jajek na twardo i tradycyjnych potraw wielkanocnych.","tip":"Ramy stołu opisuje [menu wielkanocne](/pl/blog/menu-wielkanocne). Do [żurku](/pl/rezepte/zurek) surowa kiełbasa musi być całkowicie ugotowana, osobno albo w zupie."}]'::jsonb, '## Biała kiełbasa, tradycyjny polski przysmak
+
+Biała kiełbasa to jedna z najbardziej charakterystycznych potraw polskiej kuchni wielkanocnej. Przygotowuje się ją najczęściej z mięsa wieprzowego, czosnku, majeranku, soli i pieprzu. W odróżnieniu od kiełbas wędzonych ma jasny kolor i delikatniejszy, wyrazisty smak z czosnkiem i majerankiem.
+
+Najczęściej podaje się ją z chrzanem, musztardą i pieczywem. Jest też popularnym dodatkiem do [żurku](/pl/rezepte/zurek). Ramy świątecznego stołu opisuje [menu wielkanocne](/pl/blog/menu-wielkanocne).
+
+W sklepach jest biała kiełbasa surowa i parzona. Ten przepis dotyczy wersji surowej, która wymaga pełnej obróbki cieplnej. Słowo parzenie oznacza tu łagodne trzymanie kiełbasy w gorącej wodzie, a nie mocne gotowanie.
+
+## Składniki
+
+Na 4 porcje: 800 g surowej białej kiełbasy, około 4–6 pętek, 1,5 litra wody lub lekkiego wywaru, 1 liść laurowy, 6 ziaren czarnego pieprzu i opcjonalnie 2 ziarna ziela angielskiego. Do podania 4 łyżki chrzanu lub musztardy oraz 4 kromki chleba żytniego albo wiejskiego.
+
+Kiełbasę kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Sprawdź termin przydatności, opakowanie i chłodzenie. Sam kolor nie potwierdza świeżości. Do czasu przygotowania trzymaj kiełbasę w lodówce. Czym jasna kiełbasa różni się od wędzonej, opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy).
+
+## Czas i temperatura
+
+Przygotowanie zajmuje około 10 minut. Wodę podgrzej do około 80–85 °C. Nie może gwałtownie wrzeć. Orientacyjny czas parzenia to około 20–30 minut. Zależy od grubości kiełbasy i od tego, jak zimna była na początku.
+
+Surowa kiełbasa ma w środku osiągnąć minimum 70 °C i utrzymać tę temperaturę przez 2 minuty we wszystkich miejscach. Tę wartość przyjmujemy za kryterium pełnego ugotowania. Sam czas albo kolor tego nie zastępuje.
+
+## Jak parzyć białą kiełbasę
+
+Do przepisu wybierz surową, niewędzoną białą kiełbasę przeznaczoną do parzenia.
+
+Do dużego garnka wlej wodę lub lekki wywar. Dodaj liść laurowy, pieprz i opcjonalnie ziele angielskie. Podgrzej płyn do około 80–85 °C.
+
+Ostrożnie włóż kiełbasę. Wszystkie pętka mają być całkowicie zanurzone. Utrzymuj temperaturę, regulując moc palnika. Nie nakłuwaj osłonek bez wyraźnej potrzeby.
+
+Termometrem kuchennym zmierz temperaturę w najgrubszej części. Jeśli jest niższa niż 70 °C albo nie utrzymuje się przez dwie minuty, parz dalej i zmierz ponownie.
+
+Gotową kiełbasę wyjmij ostrożnie i odsącz. Podawaj na gorąco z chrzanem, musztardą i pieczywem. Pasuje też do jajek na twardo.
+
+## Surowa a parzona
+
+Biała kiełbasa surowa nie przeszła pełnej obróbki cieplnej. Przed jedzeniem trzeba ją ugotować albo upiec tak, aby środek był wystarczająco gorący.
+
+Biała kiełbasa parzona została podgrzana już przy produkcji. Dalsze przygotowanie zależy od opakowania i zaleceń producenta. Sposobu dla kiełbasy surowej nie przenoś bez sprawdzenia na każdy produkt parzony.
+
+## Dlaczego nie gotować we wrzątku?
+
+Gwałtowne gotowanie może pękać osłonki i wypuszczać soki. Parzenie w kontrolowanej temperaturze ogrzewa mięso delikatniej. Nie zwalnia to ze sprawdzenia, czy surowa kiełbasa jest w środku ugotowana.
+
+## Z czym podawać?
+
+Chrzan tarty, musztarda, chleb żytni, jajka na twardo i [ćwikła](/pl/rezepte/cwikla). Do żurku na zakwasie biała kiełbasa pasuje, jeśli surowa sztuka zostanie w zupie całkowicie ugotowana albo wcześniej osobno doparzona i pokrojona.
+
+## Czy można upiec?
+
+Biała kiełbasa pieczona z cebulą, majerankiem i musztardą to osobne danie. Potrzebuje własnych proporcji i własnego opisu pieczenia. Ta strona go nie podaje. Również w piekarniku surowa kiełbasa musi osiągnąć bezpieczną temperaturę w środku. Krótki czas bez termometru nie jest znakiem, że jest gotowa.
+
+## Przechowywanie
+
+Surową kiełbasę trzymaj według terminu i zaleceń na opakowaniu. Po ugotowaniu szybko schłodź resztki, przykryj i włóż do lodówki. Najlepiej zużyj je w ciągu dwóch do trzech dni. Przed ponownym podaniem dokładnie podgrzej.
+
+Mrożenie jest możliwe, jeśli producent nie podaje innego zalecenia. Rozmrażaj w lodówce, a przed podaniem ugotuj.
+
+## Najczęstsze pytania
+
+### Ile czasu parzyć surową białą kiełbasę?
+
+Orientacyjnie około 20–30 minut. Liczy się temperatura w środku, bo czas zależy od grubości.
+
+### W jakiej temperaturze parzyć?
+
+Do łagodnego parzenia użyj wody około 80–85 °C. W środku surowej kiełbasy ma być minimum 70 °C przez 2 minuty.
+
+### Czy surową białą kiełbasę można dać od razu do żurku?
+
+Tak, jeśli w zupie zostanie całkowicie ugotowana. Możesz też ugotować ją osobno, pokroić i dodać do gotowej zupy.
+
+### Czy biała kiełbasa i niemiecka Weißwurst to to samo?
+
+Nie. Obie są jasne, ale różnią się tradycją, mięsem i przyprawami. Polska biała kiełbasa często ma wyraźny majeranek i czosnek. Nie twierdzimy tu, że jedna wywodzi się wprost z drugiej.
+
+### Czy można zamrozić surową białą kiełbasę?
+
+Tak, jeśli producent nie pisze inaczej. Rozmrażaj w lodówce i przed podaniem dokładnie ugotuj.
+', 'Biała kiełbasa – jak prawidłowo ją parzyć?', 'Biała kiełbasa parzona krok po kroku. Sprawdź temperaturę wody, czas parzenia surowej kiełbasy i sposoby podawania z chrzanem oraz musztardą.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-biala-kielbasa';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 0, 800, 'g', 'g', 'Biała kiełbasa (frische Weißwurst, ungeräuchert)', 'Biała kiełbasa (świeża, niewędzona)', 'polish', 'Im Polenladen auf blasse Farbe, Frische und Kühlkette achten, keine dunkle Grill- oder Rauchwurst', 'Eine gute frische, helle deutsche Bratwurst funktioniert auch, dann aber ehrlich als solche benennen, der Charakter kann milder sein', 'Dobra świeża jasna kiełbasa niemiecka też się nada, ale trzeba to uczciwie nazwać, smak może być łagodniejszy');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 1, 1.5, 'l', 'l', 'Wasser oder leichte Brühe zum Garziehen', 'Woda lub lekki bulion do gotowania', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 2, 1, 'Stück', 'szt.', 'Lorbeerblatt (optional)', 'Liść laurowy (opcjonalnie)', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 3, 6, 'Körner', 'ziaren', 'Pfeffer ganz (optional)', 'Pieprz ziarnisty (opcjonalnie)', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 4, 4, 'EL', 'łyżki', 'Meerrettich oder Senf zum Servieren', 'Chrzan lub musztarda do podania', 'pantry', 'Chrzan im Polenladen oder Meerrettich im Supermarkt erhältlich', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 5, 4, 'Scheiben', 'kromki', 'Brot zum Servieren', 'Chleb do podania', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 0, 800, 'g', 'g', 'Rohe polnische Weißwurst (Biała kiełbasa surowa)', 'Surowa biała kiełbasa', 'polish', 'Rohe, ungeräucherte Ware zum Brühen. Verpackung, Datum und Kühlkette prüfen. Farbe allein ist kein Frischenachweis.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 1, 1.5, 'l', 'l', 'Wasser oder leichte, möglichst salzarme Brühe', 'Woda lub lekki wywar', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 2, 1, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 3, 6, 'Körner', 'ziaren', 'Schwarze Pfefferkörner', 'Ziarna czarnego pieprzu', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 4, 2, 'Körner', 'ziarna', 'Pimentkörner, optional', 'Ziele angielskie, opcjonalnie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 5, 4, 'EL', 'łyżki', 'Meerrettich oder Senf zum Servieren', 'Chrzan lub musztarda do podania', 'pantry', 'Chrzan im Polenladen oder Meerrettich im Supermarkt erhältlich', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 6, 4, 'Scheiben', 'kromki', 'Bauernbrot oder Roggenbrot', 'Chleb żytni lub wiejski', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-biala-kielbasa';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-biala-kielbasa', 'occasion-wielkanoc'), ('recipe-biala-kielbasa', 'occasion-niedziela'), ('recipe-biala-kielbasa', 'category-hauptgerichte'), ('recipe-biala-kielbasa', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-wuzetka
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-wuzetka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-wuzetka/af352ac0-8bba-44dd-a4d2-8bb8d02e6865.webp', 45, 35, 12, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-ersatzprodukte-de', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-wuzetka', 'de', 'Wuzetka', 'wuzetka', 'Polnische Schoko-Sahne-Torte aus dunklem Kakao-Biskuit, dicker Sahnefüllung und glänzender Schoko-Glasur, ein Warschauer Bäckerei-Klassiker, klar zu unterscheiden von der Blätterteig-Napoleonka sowie von Sernik und Szarlotka.', '[{"text":"Für den Kakao-Biskuit Eier mit Zucker schaumig schlagen, Mehl und Kakao vorsichtig unterheben. In eine gefettete Rechteckform (ca. 20×30 cm) geben und bei 180 °C etwa 25–30 Minuten backen, bis der Spieß trocken kommt. Auskühlen lassen, horizontal einmal durchschneiden.","tip":"Das ist dunkler Kakao-Biskuit und kein Blätterteig, [Napoleonka](/de/rezepte/napoleonka) bleibt ein ganz anderes Rezept. Gutes Kakaopulver und Vanille bekommst du oft günstiger im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Sahne sehr kalt steif schlagen, leicht süßen (Puderzucker) und optional mit etwas Gelatine oder Speisestärke stabilisieren. Untere Biskuithälfte leicht mit Kaffee oder Kakao-Milch bepinseln, dicke Sahne-Schicht gleichmäßig streichen, zweite Hälfte daraufsetzen. Fest andrücken.","tip":"Zwischen Blätterteig gehört Vanillecreme, das wäre [Napoleonka](/de/rezepte/napoleonka), und mit Quark hätte die Torte eher etwas von [Sernik](/de/rezepte/sernik)."},{"text":"Für die Glasur Kuvertüre oder dunkle Schokolade mit etwas Butter oder Sahne schmelzen, über die kalte Torte gießen und glatt streichen. Mindestens 2–3 Stunden kühlen, besser über Nacht, bis der Schnitt sauber ist.","tip":"Apfelkuchen vom Blech bleibt bei [Szarlotka](/de/rezepte/szarlotka). Zum Kaffee nach dem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) passt die Wuzetka besonders gut."},{"text":"Mit einem scharfen Messer in Rechtecke schneiden und kalt servieren, klassisch mit einem optionalen Sahnetupfer obendrauf. Reste halten sich gekühlt zwei bis drei Tage, vor dem Servieren die Glasur bei Bedarf kurz glattstreichen.","tip":"Falls gute Sahne oder Kakao fehlen, findest du ehrliche Alternativen unter [Ersatzprodukte DE](/de/blog/ersatzprodukte-de), ohne dass die Torte ihren Charakter verliert."}]'::jsonb, 'Wuzetka, dunkel-schokoladig, sahnig-kalt, ein Bäckerei-Schnitt aus Kakao-Biskuit und Sahne, kein Blätterteig. Wuzetka ist eines der wenigen polnischen Gebäcke mit einem exakt dokumentierten Geburtsdatum: Ende der 1940er Jahre schrieb die Warschauer Zunft der Lebensmittelhandwerker (Cech Rzemiosł Spożywczych) einen Wettbewerb für ein neues Konditoreistück aus, das zum süßen Symbol der Hauptstadt werden sollte. Die Warschauer Zakłady Ciastkarskie gewannen mit genau diesem Schnitt aus Kakao-Biskuit, Sahnefüllung und Schokoglasur und verkauften ihn zunächst exklusiv in den Cafés der Kette Camargo. Woher der Name kommt, ist bis heute umstritten: Die meisten Historiker verbinden ihn mit der Warschauer Ost-West-Trasse, kurz W-Z, die am 22. Juli 1949 eröffnet wurde und in deren Nähe eine der ersten Konditoreien lag, andere leiten ihn vom Kürzel WZC (Warszawskie Zakłady Ciastkarskie) oder von „wypiek z kremem“ ab. Weil das Rezept nie patentiert wurde, verbreitete es sich in den 1970er Jahren über ganz Polen, nachdem ehemalige WZC-Mitarbeiter eigene Betriebe gegründet hatten. Popkulturell unsterblich wurde die Wuzetka durch Stanisław Barejas Kultfilm „Miś“ von 1980, in dem der Satz fällt, Kaffee und Wuzetka seien für jeden Pflicht. Heute steht sie auf der Liste der traditionellen Warschauer Produkte. Wer stattdessen Blätterteig mit Vanillecreme sucht, findet [Napoleonka](/de/rezepte/napoleonka); Quarkkuchen bleibt [Sernik](/de/rezepte/sernik), Apfelkuchen [Szarlotka](/de/rezepte/szarlotka).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-wuzetka', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-wuzetka/af352ac0-8bba-44dd-a4d2-8bb8d02e6865.webp', 40, 0, 12, null, null, '{}'::jsonb, '', array['post-sonntagsessen', 'post-ersatzprodukte-de', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-wuzetka', 'de', 'Wuzetka – Polnische Schoko-Sahne-Torte', 'wuzetka', 'Aktive Vorbereitung etwa 40 Minuten. Backen als Richtwert 25–30 Minuten bei 180 °C. Danach auskühlen und mindestens 3–4 Stunden kühlen. Diese Zeiten sind noch nicht nachgebacken.', '[{"text":"Den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Den Boden einer rechteckigen Form von etwa 20 × 30 cm mit Backpapier auslegen. Eier und Zucker sollen nicht eiskalt sein."},{"text":"Die 6 Eier mit 180 g Zucker mehrere Minuten aufschlagen, bis eine helle, deutlich voluminöse und dicklich-schaumige Masse entsteht. Der Biskuit enthält kein Backpulver. Das Volumen kommt von der eingearbeiteten Luft."},{"text":"120 g Mehl Type 405 und 40 g Backkakao vermischen, sieben und portionsweise mit einem Teigschaber unter die Eimasse heben. Nicht kräftig rühren.","tip":"Was Type 405 bedeutet, steht bei den [Mehltypen](/de/blog/mehltypen-deutschland). Kakao findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Den Teig in die Form füllen und auf der mittleren Schiene etwa 25–30 Minuten backen. Gegen Ende soll an einem Holzstäbchen aus der Mitte kein flüssiger Teig hängen. Den Biskuit vollständig auskühlen lassen und waagerecht in zwei möglichst gleich dicke Böden schneiden."},{"text":"500 ml kalte Schlagsahne in eine saubere, möglichst gekühlte Schüssel geben. 40 g Puderzucker mit 2 Päckchen Sahnesteif vermischen und nach Packungsanleitung einarbeiten. Nur so lange schlagen, bis die Creme standfest und glatt ist. Etwa vier bis fünf Esslöffel für die Dekoration abnehmen und sofort kalt stellen."},{"text":"Den unteren Boden auf eine Platte oder zurück in die Form legen und mit etwa der Hälfte von 80 ml abgekühltem, ungesüßtem schwarzem Tee sparsam tränken. Wer die optionale Variante macht, streicht jetzt eine dünne Schicht glattes Pflaumenmus darauf."},{"text":"Die übrige Sahne gleichmäßig verteilen. Den zweiten Boden vorsichtig auflegen, ohne stark zu drücken. Mit dem restlichen Tee leicht tränken. Den Kuchen kalt stellen, während die Glasur entsteht."},{"text":"150 g dunkle Schokolade mit 30 g Butter langsam über einem warmen Wasserbad schmelzen. Kein Wasser in die Schokolade, nicht überhitzen. Glatt rühren, etwas abkühlen lassen, bis die Masse noch fließt, aber nicht mehr heiß ist, und auf den oberen Boden streichen."},{"text":"Die Wuzetka mindestens 3 bis 4 Stunden kühlen, damit die Sahne fester wird und die Glasur sich stabilisiert. Länger kühlen gibt oft ein saubereres Schnittbild."},{"text":"Mit einem scharfen, kurz erwärmten und abgetrockneten Messer etwa 12 Stücke schneiden und die Klinge dazwischen reinigen. Aus der zurückbehaltenen Sahne einen kleinen Tupfer auf jedes Stück spritzen. Gekühlt servieren.","tip":"Zum Kaffee nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch). Blätterteig mit Vanillecreme ist [Napoleonka](/de/rezepte/napoleonka), nicht dieser Kuchen."}]'::jsonb, '## Was ist Wuzetka?
 
-## Einkaufen und kochen
+Wuzetka, auch W-Z genannt, ist ein klassischer polnischer Schoko-Sahne-Kuchen. Zwei Schichten dunkler Kakao-Biskuit, eine helle Sahnefüllung und eine Schokoladenglasur. In Konditoreien gibt es sie meist als rechteckige Stücke, oft mit einem kleinen Sahnetupfer auf der Glasur.
 
-Für Biskuit und Füllung brauchst du Kakao, Mehl, Eier, Zucker, Schlagsahne, dunkle Schokolade oder Kuvertüre und Butter. Die Basis findest du im Supermarkt, gutes Kakaopulver und manchmal bessere Kuvertüre im [Polenladen](/de/blog/polenladen-einkaufen). Fehlt Sahne in guter Qualität oder passendes Kakaopulver, hilft [Ersatzprodukte DE](/de/blog/ersatzprodukte-de) weiter, ohne dass die Torte in Richtung Blätterteig kippt. Fertiger Blätterteig als Basis führt eigentlich zu [Napoleonka](/de/rezepte/napoleonka), ein Quark- oder Apfelkern zu [Sernik](/de/rezepte/sernik) beziehungsweise [Szarlotka](/de/rezepte/szarlotka).
+Der Kuchen gehört zur Warschauer Konditoreitradition. Zur Herkunft des Namens gibt es unterschiedliche Erklärungen. Diese Seite behauptet keine davon als Tatsache.
 
-Der Biskuit muss vollständig auskühlen, bevor er geteilt wird, warm reißt er und saugt die Sahne ungleichmäßig auf. Die Sahne sollte sehr kalt und wirklich steif geschlagen sein, eine leichte Stabilisierung mit Gelatine oder Speisestärke verhindert, dass die Schicht beim Anschneiden wegrutscht. Beim Tränken mit Kaffee oder Kakao-Milch lieber sparsam arbeiten, sonst wird der Boden matschig statt saftig. Die Glasur kommt erst auf die bereits kalte Torte, danach braucht sie mehrere Stunden Kühlzeit, damit der Schnitt sauber bleibt statt zu verschmieren. Zu weiche Sahne oder zu kurze Kühlzeit sind die häufigsten Gründe, warum der charakteristische Schnitt mit dunklen Biskuitstreifen und heller Füllung nicht gelingt. Das unterscheidet die Wuzetka technisch klar vom Blätterteig-Aufbau der [Napoleonka](/de/rezepte/napoleonka) und vom Quarkboden des [Sernik](/de/rezepte/sernik).
+Diese Version ist ohne Alkohol. Zum Kaffee nach dem [Sonntagsessen](/de/blog/sonntagsessen-polnisch) ist das die Form, die hier beschrieben wird.
 
-Wuzetka ist der Bäckerei-Klassiker, den deutsche Gäste einfach als Schoko-Sahne-Schnitt verstehen und polnische Familien sofort erkennen, sobald der dunkle Biskuit und die helle Sahnefüllung im Schnitt sichtbar werden. Ein Blech reicht für den Sonntagskaffee mit Gästen, der Rest hält sich gut bis zum nächsten Tag. Die Kühlzeit ist kein Luxus, sondern nötig, damit der Schnitt beim Servieren nicht zerfließt. Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen unter [Ersatzprodukte DE](/de/blog/ersatzprodukte-de). Der kulturelle Rahmen bleibt beim [Sonntagsessen](/de/blog/sonntagsessen-polnisch).
+## Zutaten
 
-## Am Tisch
+Für eine rechteckige Form von etwa 20 × 30 cm, ungefähr 12 Stücke.
 
-Am besten kalt in Rechtecken, oft mit einem Sahnetupfer obendrauf, zu Kaffee oder Tee. Als süßer Abschluss passt sie gut zum [Sonntagsessen](/de/blog/sonntagsessen-polnisch). Auf dem Kaffeetisch bleibt die Zuordnung einfach: Blätterteig mit Creme ist [Napoleonka](/de/rezepte/napoleonka), Quark ist [Sernik](/de/rezepte/sernik), Apfelkuchen vom Blech ist [Szarlotka](/de/rezepte/szarlotka). Typische Zutaten dafür findest du im [Polenladen](/de/blog/polenladen-einkaufen). Gekühlt hält sie sich zwei bis drei Tage, die Glasur vor dem Servieren bei Bedarf kurz glattstreichen.
+Für den Kakao-Biskuit: 6 Eier Größe M, 180 g Zucker, 120 g Weizenmehl Type 405 und 40 g ungesüßtes Backkakaopulver. Was Type 405 bedeutet, steht bei den [Mehltypen in Deutschland](/de/blog/mehltypen-deutschland). Kakao und Kuvertüre findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
 
-Die Torte mit [Napoleonka](/de/rezepte/napoleonka) zu verwechseln ist der häufigste Fehler, dabei ist Blätterteig ein komplett anderer Teig. Auch die Verwechslung mit [Sernik](/de/rezepte/sernik) oder [Szarlotka](/de/rezepte/szarlotka) kommt vor, beide haben einen anderen Boden. Technisch scheitert die Wuzetka meist an zu weicher Sahne, an einem noch warm geschichteten Biskuit oder an zu kurzer Kühlzeit vor dem Anschneiden.
+Für die Sahnefüllung: 500 ml kalte Schlagsahne mit mindestens 30 % Fett, 40 g Puderzucker und 2 Päckchen Sahnesteif. Jedes Päckchen nach der Herstellerangabe für 250 ml Sahne. Rohe Speisestärke ist hier kein Ersatz.
 
-Mit stärkerer Kaffeetränke wird der Biskuit intensiver, mit einem Hauch Kakao in der Sahne entsteht eine mokka-artige Variante, die man ehrlich benennen sollte, und mit dünnerer Glasur wird der Schnitt insgesamt leichter. Wer lieber Blätterteig mag, findet sein Rezept bei [Napoleonka](/de/rezepte/napoleonka), Quarkfans bei [Sernik](/de/rezepte/sernik) und Apfelkuchen-Liebhaber bei [Szarlotka](/de/rezepte/szarlotka). Zum Menürahmen passt das [Sonntagsessen](/de/blog/sonntagsessen-polnisch), Einkaufshilfen liefern der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte](/de/blog/ersatzprodukte-de).', 'Wuzetka Rezept | Schoko-Sahne-Torte polnisch | Alemniam', 'Wuzetka backen: Kakao-Biskuit, Sahnefüllung, Schoko-Glasur. Bilingual, klar unterschieden von Napoleonka, Sernik und Szarlotka.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-wuzetka', 'pl', 'Wuzetka', 'wuzetka', 'Polski tort czekoladowo-śmietankowy z ciemnego biszkoptu kakaowego, gęstej śmietany i błyszczącej polewy, warszawski klasyk cukierniczy, wyraźnie inny niż napoleonka z ciasta francuskiego oraz niż sernik i szarlotka.', '[{"text":"Na biszkopt kakaowy ubij jajka z cukrem na puszysto, delikatnie wmieszaj mąkę i kakao. Przełóż do natłuszczonej formy prostokątnej (ok. 20×30 cm) i piecz w 180 °C ok. 25–30 min, aż patyczek będzie suchy. Ostudź, przekrój poziomo na pół.","tip":"To ciemny biszkopt kakaowy, a nie ciasto francuskie, [napoleonka](/pl/rezepte/napoleonka) to zupełnie inny przepis. Dobre kakao i wanilię kupisz często taniej w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Bardzo zimną śmietankę ubij na sztywno, lekko osłodź (cukier puder) i opcjonalnie ustabilizuj żelatyną lub skrobią. Dolną połowę biszkoptu lekko skrop kawą lub kakao z mlekiem, nałóż grubą warstwę śmietany, przykryj drugą połową. Dociskaj równo.","tip":"Między płatami ciasta francuskiego jest krem waniliowy, to byłaby [napoleonka](/pl/rezepte/napoleonka), a z twarogiem wyszedłby raczej [sernik](/pl/rezepte/sernik)."},{"text":"Na polewę rozpuść czekoladę z odrobiną masła lub śmietanki, wylej na zimny tort i wygładź. Chłodź co najmniej 2–3 godziny, lepiej przez noc, aż krojenie będzie czyste.","tip":"Jabłecznik z blachy zostaje przy [szarlotce](/pl/rezepte/szarlotka). Do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny) wuzetka pasuje wyjątkowo dobrze."},{"text":"Ostrym nożem kroić w prostokąty i podawać na zimno, klasycznie z opcjonalnym czubkiem śmietany na wierzchu. Resztki trzymają się w chłodzie dwa do trzech dni, przed podaniem polewę w razie potrzeby krótko wygładź.","tip":"Gdy brakuje dobrej śmietanki lub kakao, uczciwe zamienniki znajdziesz pod [zamiennikami składników](/pl/blog/zamienniki-skladnikow), bez utraty charakteru ciasta."}]'::jsonb, 'Wuzetka, ciemno-czekoladowy, śmietankowo-zimny, cukierniczy przekrój z biszkoptu kakaowego i śmietany, nie francuskie. Wuzetka ma coś rzadkiego jak na polskie ciasto: dobrze udokumentowaną metrykę. Pod koniec lat czterdziestych Cech Rzemiosł Spożywczych w Warszawie ogłosił konkurs na nowe ciastko, które miało stać się słodkim symbolem stolicy. Warszawskie Zakłady Ciastkarskie wygrały właśnie tym przekrojem z biszkoptu kakaowego, śmietany i polewy czekoladowej i sprzedawały go najpierw wyłącznie w kawiarniach sieci Camargo. Skąd wzięła się nazwa, do dziś nie wiadomo na pewno: większość badaczy łączy ją z warszawską Trasą W-Z, otwartą 22 lipca 1949 roku, w pobliżu której działała jedna z pierwszych cukierni, inni wywodzą ją od skrótu WZC (Warszawskie Zakłady Ciastkarskie) albo od „wypieku z kremem”. Ponieważ przepisu nigdy nie opatentowano, w latach siedemdziesiątych rozprzestrzenił się po całej Polsce, gdy byli pracownicy WZC zakładali własne cukiernie. Nieśmiertelność popkulturową zapewnił jej kultowy film Stanisława Barei „Miś” z 1980 roku, w którym pada zdanie, że kawa i wuzetka są obowiązkowe dla każdego. Dziś figuruje na liście warszawskich produktów tradycyjnych. Kto szuka ciasta francuskiego z kremem waniliowym, znajdzie [napoleonkę](/pl/rezepte/napoleonka); sernikiem zostaje [sernik](/pl/rezepte/sernik), a jabłecznikiem [szarlotka](/pl/rezepte/szarlotka).
+Für die Glasur: 150 g dunkle Schokolade oder Zartbitterkuvertüre und 30 g Butter. Keine zusätzliche Sahne in der Glasur.
 
-## Zakupy i gotowanie
+Zum Tränken: 80 ml abgekühlter, ungesüßter schwarzer Tee.
 
-Na biszkopt i nadzienie potrzebujesz kakao, mąki, jajek, cukru, śmietanki, gorzkiej czekolady lub couverture i masła. Bazę kupisz w markecie, dobre kakao i czasem lepszą couverture w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Gdy brakuje śmietanki dobrej jakości albo odpowiedniego kakao, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow), bez zbaczania w stronę ciasta francuskiego. Gotowe ciasto francuskie jako baza prowadzi właściwie do [napoleonki](/pl/rezepte/napoleonka), a twaróg lub jabłko do [sernika](/pl/rezepte/sernik) albo [szarlotki](/pl/rezepte/szarlotka).
+Optional 100 bis 150 g glattes Pflaumenmus für eine dünne Fruchtschicht. In der Einkaufsliste steht dafür 100 g, gekennzeichnet als optional. Die Schicht verändert den Geschmack und gehört nicht in jede Wuzetka.
 
-Biszkopt musi całkowicie wystygnąć, zanim go przekroisz, na gorąco się rwie i nierówno wchłania śmietanę. Śmietankę ubij bardzo zimną i naprawdę na sztywno, lekka stabilizacja żelatyną lub skrobią chroni warstwę przed zsuwaniem się podczas krojenia. Przy nasączaniu kawą lub kakao z mlekiem lepiej działać oszczędnie, inaczej spód zrobi się rozmokły zamiast wilgotny. Polewę nakładaj dopiero na zimny tort, potem potrzeba kilku godzin chłodzenia, żeby krojenie zostało czyste, a nie się rozmazywało. Za miękka śmietana albo za krótkie chłodzenie to najczęstsze powody, dla których charakterystyczny przekrój z ciemnymi paskami biszkoptu i jasnym nadzieniem się nie udaje. To odróżnia wuzetkę technicznie od budowy z ciasta francuskiego w [napoleonce](/pl/rezepte/napoleonka) i od spodu twarogowego w [serniku](/pl/rezepte/sernik).
+## Zeiten
 
-Wuzetka to cukierniczy klasyk, który niemieccy goście rozumieją po prostu jako przekrój czekoladowo-śmietankowy, a polskie rodziny rozpoznają od razu, gdy w przekroju widać ciemny biszkopt i jasną śmietanę. Jedna blacha starcza na niedzielną kawę z gośćmi, reszta dobrze trzyma się do następnego dnia. Czas chłodzenia to nie luksus, tylko konieczność, żeby przekrój nie rozjechał się przy podawaniu. Składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zamienniki pod [zamiennikami składników](/pl/blog/zamienniki-skladnikow). Rama kulturowa zostaje przy [obiedzie niedzielnym](/pl/blog/obiad-niedzielny).
+Die aktive Vorbereitung dauert etwa 40 Minuten. Der Biskuit backt als Richtwert etwa 25–30 Minuten bei 180 °C Ober-/Unterhitze. Danach muss er vollständig auskühlen. Nach dem Zusammensetzen braucht der Kuchen mindestens 3 bis 4 Stunden im Kühlschrank. Eine feste Minutenzahl für das Auskühlen des Biskuits gibt es nicht.
 
-## Przy stole
+Backzeit und Standfestigkeit der Schichten sind für diese Mengen noch nicht nachgebacken. Die alte Angabe von 80 Minuten hat Vorbereitung, Backen und Kühlen in eine Zahl gelegt. Das tut diese Seite nicht.
 
-Najlepiej na zimno w prostokątach, często z czubkiem śmietany na wierzchu, do kawy lub herbaty. Jako słodkie zwieńczenie pasuje dobrze do [obiadu niedzielnego](/pl/blog/obiad-niedzielny). Przy stole zapamiętać łatwo: ciasto francuskie z kremem to [napoleonka](/pl/rezepte/napoleonka), twaróg to [sernik](/pl/rezepte/sernik), jabłecznik z blachy to [szarlotka](/pl/rezepte/szarlotka). Typowe składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). W chłodzie trzyma się dwa do trzech dni, polewę przed podaniem w razie potrzeby wygładź.
+## Wuzetka selber machen
 
-Najczęstszy błąd to mylenie wuzetki z [napoleonką](/pl/rezepte/napoleonka), a przecież ciasto francuskie to zupełnie inny wypiek. Zdarza się też mylenie z [sernikiem](/pl/rezepte/sernik) lub [szarlotką](/pl/rezepte/szarlotka), obie mają inny spód. Technicznie wuzetka najczęściej nie wychodzi przez zbyt miękką śmietanę, przekładanie jeszcze ciepłego biszkoptu albo zbyt krótkie chłodzenie przed krojeniem.
+Heize den Ofen auf 180 °C Ober-/Unterhitze vor. Lege den Boden einer Form von etwa 20 × 30 cm mit Backpapier aus. Eier und Zucker sollen nicht eiskalt sein.
 
-Z mocniejszym nasączeniem kawą biszkopt zyskuje intensywność, z odrobiną kakao w śmietanie powstaje wariant mokka, który warto uczciwie nazwać, a z cieńszą polewą całość robi się lżejsza. Kto woli ciasto francuskie, znajdzie swój przepis przy [napoleonce](/pl/rezepte/napoleonka), fani twarogu przy [serniku](/pl/rezepte/sernik), a miłośnicy jabłecznika przy [szarlotce](/pl/rezepte/szarlotka). Do ramy menu pasuje [obiad niedzielny](/pl/blog/obiad-niedzielny), zakupy ułatwią [sklep polski](/pl/blog/sklep-polski-zakupy) i [zamienniki składników](/pl/blog/zamienniki-skladnikow).', 'Wuzetka przepis | Tort czekoladowo-śmietankowy | Alemniam', 'Wuzetka w domu: biszkopt kakaowy, śmietana, polewa. Dwujęzycznie, jasno różna od napoleonki, sernika i szarlotki.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Schlage die Eier mit dem Zucker mehrere Minuten auf, bis eine helle, deutlich voluminöse und dicklich-schaumige Masse entsteht. Der Biskuit enthält kein Backpulver. Das Volumen kommt von der Luft beim Aufschlagen.
+
+Mische Mehl und Kakao und siebe sie. Hebe die Mischung portionsweise mit einem Teigschaber unter. Nicht kräftig rühren.
+
+Fülle den Teig in die Form. Backe auf der mittleren Schiene etwa 25–30 Minuten. Gegen Ende soll an einem Holzstäbchen aus der Mitte kein flüssiger Teig hängen. Lass den Biskuit vollständig auskühlen und schneide ihn waagerecht in zwei möglichst gleich dicke Böden.
+
+Gib die kalte Sahne in eine saubere, möglichst gekühlte Schüssel. Mische Puderzucker mit Sahnesteif und arbeite die Mischung nach Packungsanleitung ein. Schlage nur so lange, bis die Creme standfest und glatt ist. Nimm etwa vier bis fünf Esslöffel für die Dekoration ab und stelle sie sofort kalt. Diese Menge kommt aus denselben 500 ml, es ist keine zusätzliche Sahne.
+
+Lege den unteren Boden auf eine Platte oder zurück in die Form. Tränke ihn mit etwa der Hälfte des Tees, sparsam, damit er nicht zerfällt. Wer Pflaumenmus mag, streicht jetzt eine dünne Schicht auf den unteren Boden.
+
+Verteile die übrige Sahne gleichmäßig. Lege den zweiten Boden vorsichtig auf, ohne stark zu drücken. Tränke ihn leicht mit dem restlichen Tee. Stelle den Kuchen kalt, während du die Glasur machst.
+
+Hacke die Schokolade und schmelze sie mit der Butter langsam über einem warmen Wasserbad. Es darf kein Wasser in die Schokolade gelangen, und sie soll nicht überhitzen. Rühre glatt und lass die Masse etwas abkühlen, bis sie noch fließt, aber nicht mehr heiß ist. Streiche sie auf den oberen Boden.
+
+Kühle die Wuzetka mindestens drei bis vier Stunden. Dann ist die Füllung fester und die Glasur stabiler. Länger kühlen gibt oft ein saubereres Schnittbild.
+
+Tauche ein scharfes Messer kurz in heißes Wasser und trockne es ab. Schneide etwa zwölf Stücke und reinige die Klinge dazwischen. Spritze aus der zurückbehaltenen Sahne einen kleinen Tupfer auf jedes Stück. Serviere gekühlt.
+
+## Warum der Biskuit zusammenfällt
+
+Die Eier waren nicht genug aufgeschlagen, Mehl und Kakao wurden zu kräftig eingerührt, der Ofen ging zu früh auf, oder der Biskuit war nicht durch. Die trockenen Zutaten müssen vorsichtig unter die Eimasse.
+
+## Wie die Sahne standfest bleibt
+
+Kalte Sahne schlägt sich zuverlässiger. Sahnesteif nach der Packung dosieren und mit dem Zucker einarbeiten. Zu langes Schlagen macht die Sahne körnig, am Ende trennt sie sich. Der Kuchen braucht die Kühlzeit. Direkt nach dem Zusammensetzen ist er noch nicht schnittfest.
+
+## Pflaumenmus
+
+Nicht zwingend. Manche Rezepte legen eine dünne Schicht Pflaumenmus oder eine säuerliche Konfitüre unter die Sahne. Andere lassen sie weg. In dieser Grundvariante bleibt das Mus optional. Kirschen oder Halva sind hier keine eigenen Rezepte.
+
+## Aufbewahren
+
+Wegen der frischen Sahne gehört die Wuzetka in den Kühlschrank, abgedeckt, möglichst innerhalb von zwei Tagen. Sie soll nicht lange bei Zimmertemperatur stehen.
+
+## Häufige Fragen
+
+### Was ist der Unterschied zwischen Wuzetka und Napoleonka?
+
+Wuzetka ist Kakao-Biskuit mit Sahne und Schokoladenglasur. [Napoleonka](/de/rezepte/napoleonka) ist Blätterteig mit Vanillecreme.
+
+### Kann ich Wuzetka am Vortag machen?
+
+Ja. Die Kühlzeit spricht dafür. Der Kuchen bleibt durchgehend im Kühlschrank.
+
+### Ist Gelatine nötig?
+
+Nein. Dieses Rezept stabilisiert die Sahne mit Sahnesteif. Gelatine wäre eine andere Methode und bräuchte eine eigene Dosierung.
+
+### Warum wird die Glasur hart?
+
+Schokolade mit Butter wird im Kühlschrank fest. Schneide mit einem leicht erwärmten, trockenen Messer.
+
+### Kann man Wuzetka ohne Alkohol machen?
+
+Ja. Schwarzer Tee tränkt den Biskuit leicht. Alkohol ist dafür nicht nötig.
+
+### Kann ich statt Schlagsahne eine pflanzliche Creme nehmen?
+
+Es gibt aufschlagbare pflanzliche Produkte. Stabilität und Süße hängen vom Produkt ab. Ein Tausch müsste separat probiert werden.
+', 'Wuzetka Rezept – Polnische Schoko-Sahne-Torte', 'Wuzetka Rezept: Polnische Schoko-Sahne-Torte mit Kakao-Biskuit, luftiger Sahnecreme und Schokoglasur. Mit Backzeit, Kühlzeit und Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-wuzetka', 'pl', 'Wuzetka – klasyczne ciasto W-Z z bitą śmietaną', 'wuzetka', 'Aktywne przygotowanie około 40 minut. Pieczenie orientacyjnie 25–30 minut w 180 °C. Potem studzenie i minimum 3–4 godziny w lodówce. Tych czasów jeszcze nie sprawdzono wypiekiem.', '[{"text":"Rozgrzej piekarnik do 180 °C z grzaniem góra–dół. Dno prostokątnej formy około 20 × 30 cm wyłóż papierem do pieczenia."},{"text":"6 jajek ubij z 180 g cukru przez kilka minut, aż masa będzie jasna, gęsta i wyraźnie większa. Biszkopt nie zawiera proszku do pieczenia. Objętość bierze się z powietrza."},{"text":"120 g mąki typu 405 wymieszaj z 40 g kakao, przesiej i dodawaj partiami, delikatnie szpatułką. Nie mieszaj długo.","tip":"Co znaczy typ 405, opisuje tekst o [typach mąki](/pl/blog/typy-maki-w-niemczech). Kakao często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Przelej masę do formy i piecz na środkowym poziomie około 25–30 minut. Patyczek ze środka nie powinien mieć surowego ciasta. Biszkopt całkowicie wystudź i przekrój poziomo na dwa możliwie równe blaty."},{"text":"500 ml zimnej śmietanki wlej do czystej, najlepiej schłodzonej miski. 40 g cukru pudru wymieszaj z 2 opakowaniami stabilizatora i dodaj według opakowania. Ubijaj tylko do gładkiego, sztywnego kremu. Odłóż około czterech do pięciu łyżek do dekoracji i włóż od razu do lodówki."},{"text":"Dolny blat ułóż na paterze albo z powrotem w formie i nasącz go oszczędnie około połową z 80 ml ostudzonej, niesłodzonej czarnej herbaty. Przy wersji z powidłami posmaruj go cienką warstwą."},{"text":"Rozłóż pozostały krem równo. Drugi blat połóż ostrożnie, bez mocnego dociskania. Wierzch skrop resztą herbaty. Na czas polewy trzymaj ciasto w lodówce."},{"text":"150 g gorzkiej czekolady rozpuść powoli z 30 g masła w kąpieli wodnej. Woda nie może wpaść do czekolady, a masa nie może się przegrzać. Wymieszaj, chwilę przestudź, aż polewa płynie, ale nie jest gorąca, i rozprowadź ją na wierzchu."},{"text":"Wstaw wuzetkę do lodówki na minimum 3–4 godziny, aż krem stężeje, a polewa się ustabilizuje. Dłuższe chłodzenie często daje równiejszy przekrój."},{"text":"Pokrój ciasto ostrym, lekko ogrzanym i osuszonym nożem na około 12 kawałków. Między cięciami wyczyść nóż. Z odłożonego kremu wyciśnij mały kleks na każdy kawałek. Podawaj schłodzone.","tip":"Do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny). Ciasto francuskie z kremem waniliowym to [napoleonka](/pl/rezepte/napoleonka), nie to ciasto."}]'::jsonb, '## Wuzetka, tradycyjne warszawskie ciastko
+
+Wuzetka, nazywana też ciastkiem W-Z, to ciasto z dwóch warstw kakaowego biszkoptu, bitej śmietany i polewy czekoladowej. Na wierzchu często siedzi mały kleks śmietany.
+
+Szczególnie kojarzy się z warszawskimi cukierniami. O nazwie krąży kilka wyjaśnień, między innymi związek z Trasą W-Z. To jedna z teorii, nie ustalony fakt.
+
+W tym przepisie jest wersja bez alkoholu. Do kawy po [obiedzie niedzielnym](/pl/blog/obiad-niedzielny) opisujemy właśnie tę formę.
+
+## Składniki
+
+Na formę około 20 × 30 cm, około 12 kawałków.
+
+Biszkopt: 6 jajek rozmiar M, 180 g cukru, 120 g mąki pszennej typu 405 i 40 g gorzkiego kakao bez cukru. Co znaczy niemiecki typ 405, opisuje tekst o [typach mąki w Niemczech](/pl/blog/typy-maki-w-niemczech). Kakao i kuwerturę często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Krem: 500 ml dobrze schłodzonej śmietanki, minimum 30% tłuszczu, 40 g cukru pudru i 2 opakowania stabilizatora do śmietany, każde według instrukcji producenta na 250 ml śmietanki. Surowej skrobi tu nie używamy zamiast stabilizatora.
+
+Polewa: 150 g gorzkiej czekolady lub kuwertury i 30 g masła. Do polewy nie dochodzi dodatkowa śmietanka.
+
+Nasączenie: 80 ml ostudzonej, niesłodzonej czarnej herbaty.
+
+Opcjonalnie 100 do 150 g gładkich powideł śliwkowych. Na liście zakupów jest 100 g z oznaczeniem, że to dodatek. Cienka warstwa zmienia smak i nie należy do każdej wuzetki.
+
+## Czas
+
+Aktywne przygotowanie trwa około 40 minut. Biszkopt piecze się orientacyjnie 25–30 minut w 180 °C, góra–dół. Potem ma całkowicie ostygnąć. Po złożeniu ciasto stoi w lodówce minimum 3–4 godziny. Studzenia biszkoptu nie da się wpisać jako jednej liczby minut.
+
+Czas pieczenia i stabilność warstw nie są jeszcze sprawdzone wypiekiem próbnym przy tych proporcjach. Dawne 80 minut składało przygotowanie, pieczenie i chłodzenie w jedną liczbę. Tu są osobno.
+
+## Jak zrobić wuzetkę
+
+Rozgrzej piekarnik do 180 °C z grzaniem góra–dół. Dno formy około 20 × 30 cm wyłóż papierem do pieczenia.
+
+Ubij jajka z cukrem przez kilka minut, aż masa będzie jasna, gęsta i wyraźnie większa. Biszkopt nie ma proszku do pieczenia. Puszystość bierze się z powietrza.
+
+Wymieszaj mąkę z kakao, przesiej i dodawaj partiami, delikatnie szpatułką. Nie mieszaj długo.
+
+Przelej masę do formy. Piecz na środkowym poziomie około 25–30 minut. Patyczek z środka nie powinien mieć surowego ciasta. Wystudź biszkopt całkowicie i przekrój go poziomo na dwa możliwie równe blaty.
+
+Śmietankę wlej do czystej, najlepiej schłodzonej miski. Cukier puder wymieszaj ze stabilizatorem i dodaj według opakowania. Ubijaj tylko do gładkiego, sztywnego kremu. Odłóż około czterech do pięciu łyżek do dekoracji i włóż od razu do lodówki. To część tych samych 500 ml, nie dodatkowa śmietanka.
+
+Dolny blat ułóż na paterze albo z powrotem w formie. Nasącz go około połową herbaty, oszczędnie, żeby nie rozmoczył się. Przy wersji z powidłami posmaruj go cienką warstwą.
+
+Rozłóż resztę kremu równo. Przykryj drugim blatem ostrożnie, bez mocnego dociskania. Wierzch skrop resztą herbaty. Na czas polewy trzymaj ciasto w lodówce.
+
+Czekoladę posiekaj i rozpuść z masłem powoli w kąpieli wodnej. Woda nie może wpaść do czekolady, a masa nie może się przegrzać. Wymieszaj na gładko i chwilę przestudź, aż polewa płynie, ale nie jest już gorąca. Rozprowadź ją na wierzchu.
+
+Wstaw wuzetkę do lodówki na minimum 3–4 godziny. Krem tężeje, polewa stabilizuje się. Dłuższe chłodzenie często daje równiejszy przekrój.
+
+Pokrój ciasto ostrym nożem na około 12 kawałków. Nóż możesz na chwilę ogrzać i osuszyć, a między cięciami go wyczyścić. Z odłożonego kremu wyciśnij mały kleks na każdy kawałek. Podawaj schłodzone.
+
+## Dlaczego biszkopt opada
+
+Masa jajeczna była za krótko ubita, mąkę z kakao wmieszano zbyt energicznie, piekarnik otwarto za wcześnie albo ciasto nie dopiekło się. Suche składniki mają wejść w pianę delikatnie.
+
+## Jak utrzymać krem
+
+Zimna śmietanka ubija się pewniej. Stabilizator według opakowania, razem z cukrem. Zbyt długie ubijanie zwarza śmietanę. Ciasto trzeba schłodzić przed krojeniem, inaczej krem wypływa.
+
+## Powidła
+
+Nie są obowiązkowe. Niektóre receptury dają cienką warstwę powideł albo kwaśnej konfitury. Inne obywają się bez niej. Wiśnie i chałwa nie są tu osobnymi przepisami.
+
+## Przechowywanie
+
+Przez bitą śmietanę wuzetka zostaje w lodówce, najlepiej przykryta, i najlepiej znika w ciągu dwóch dni. Nie trzymaj jej długo w temperaturze pokojowej.
+
+## Najczęstsze pytania
+
+### Czym wuzetka różni się od napoleonki?
+
+Wuzetka to kakaowy biszkopt, bita śmietana i polewa. [Napoleonka](/pl/rezepte/napoleonka) to ciasto francuskie z kremem waniliowym.
+
+### Czy można zrobić wuzetkę dzień wcześniej?
+
+Tak. Kilka godzin chłodzenia i tak są potrzebne. Ciasto zostaje w lodówce.
+
+### Czy potrzebna jest żelatyna?
+
+Nie. Ten przepis stabilizuje śmietanę stabilizatorem. Żelatyna byłaby inną metodą i wymagałaby własnej dawki.
+
+### Dlaczego polewa pęka przy krojeniu?
+
+Schłodzona czekolada twardnieje. Pomaga ostry, lekko ogrzany i osuszony nóż.
+
+### Czym nasączyć biszkopt?
+
+Niesłodzoną czarną herbatą. Alkohol nie jest tu potrzebny.
+', 'Wuzetka – przepis na klasyczne ciasto W-Z', 'Wuzetka z kakaowym biszkoptem, bitą śmietaną i polewą czekoladową. Sprawdź składniki, czas pieczenia, chłodzenie i porady krok po kroku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-wuzetka';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 0, 6, 'Stück', 'szt.', 'Eier', 'Jajka', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 0, 6, 'Stück', 'szt.', 'Eier, Größe M', 'Jajka, rozmiar M', 'dairy', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 1, 180, 'g', 'g', 'Zucker', 'Cukier', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 2, 120, 'g', 'g', 'Mehl', 'Mąka', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 3, 40, 'g', 'g', 'Kakaopulver (ungesüßt)', 'Kakao (niesłodzone)', 'pantry', 'Gute Qualität findest du oft im Polenladen oder im Backregal', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 4, 500, 'ml', 'ml', 'Schlagsahne (sehr kalt)', 'Śmietanka do ubijania (bardzo zimna)', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 2, 120, 'g', 'g', 'Weizenmehl Type 405', 'Mąka pszenna, typ 405', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 3, 40, 'g', 'g', 'Ungesüßtes Backkakaopulver', 'Gorzkie kakao bez cukru', 'pantry', 'Gute Qualität findest du oft im Polenladen oder im Backregal', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 4, 500, 'ml', 'ml', 'Kalte Schlagsahne, mindestens 30 % Fett', 'Śmietanka kremówka, minimum 30% tłuszczu', 'dairy', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 5, 40, 'g', 'g', 'Puderzucker (für Sahne)', 'Cukier puder (do śmietany)', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 6, 150, 'g', 'g', 'Dunkle Schokolade / Kuvertüre (Glasur)', 'Czekolada gorzka / couverture (polewa)', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 6, 150, 'g', 'g', 'Dunkle Schokolade oder Zartbitterkuvertüre', 'Gorzka czekolada lub kuwertura', 'pantry', null, null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 7, 30, 'g', 'g', 'Butter (für Glasur)', 'Masło (do polewy)', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 8, 80, 'ml', 'ml', 'Kaffee oder Kakao-Milch zum Tränken (optional)', 'Kawa lub kakao z mlekiem do nasączenia (opcjonalnie)', 'other', null, 'Weglassen, dann wird der Biskuit etwas trockener, das im Rezept ehrlich benennen', 'Pominąć, wtedy biszkopt będzie nieco suchszy, warto to uczciwie napisać');
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 8, 2, 'Päckchen', 'opakowania', 'Sahnesteif', 'Stabilizator do śmietany', 'pantry', 'Jedes Päckchen nach Herstellerangabe für 250 ml Sahne. Keine rohe Speisestärke.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 9, 80, 'ml', 'ml', 'Abgekühlter ungesüßter schwarzer Tee', 'Ostudzona niesłodzona czarna herbata', 'other', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-wuzetka', 10, 100, 'g', 'g', 'Glattes Pflaumenmus, optional', 'Gładkie powidła śliwkowe, opcjonalnie', 'pantry', 'Optional, etwa 100–150 g für eine dünne Schicht. Nicht zwingend.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-wuzetka';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-wuzetka', 'occasion-niedziela'), ('recipe-wuzetka', 'technique-teig'), ('recipe-wuzetka', 'category-suess'), ('recipe-wuzetka', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-drozdzowka
@@ -4345,47 +5769,172 @@ insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, u
 delete from public.recipe_clusters where recipe_id = 'recipe-koperkowa';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-koperkowa', 'occasion-niedziela'), ('recipe-koperkowa', 'technique-bulion'), ('recipe-koperkowa', 'category-suppen'), ('recipe-koperkowa', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-kisiel
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kisiel', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kisiel/4907c5d0-2f4e-49d0-b95f-1105eed24779.webp', 10, 15, 4, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'de', 'Kisiel owocowy', 'kisiel', 'Himbeer-Kisiel: eine mit Speisestärke gebundene, halbtransparente Fruchtcreme zum Löffeln, ganz anders als Kompot z suszu oder Kutia.', '[{"text":"Himbeeren, frisch oder aufgetaut, mit 600 ml Wasser und Zucker aufkochen und 5 Minuten köcheln lassen, dann durch ein Sieb streichen, Kerne dabei optional entfernen, sodass ein klarer Fruchtsaft übrig bleibt.","tip":"Das ist eine mit Stärke gebundene Fruchtcreme, kein Trockenobstgetränk wie der [Kompot z suszu](/de/rezepte/kompot-z-suszu). Zum Anlass mehr im [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan)."},{"text":"Speisestärke, Kartoffel- oder Maisstärke, mit 100 ml kaltem Wasser glatt rühren. Den heißen Fruchtsaft wieder leicht köcheln lassen, die Stärkemilch unter Rühren einlaufen lassen, bis der Kisiel innerhalb von 1 bis 3 Minuten dicklich und glänzend bindet.","tip":"Stärke und Beeren findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), Alternativen beschreibt der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de). Nicht zu lange kochen, sonst wird der Kisiel gummiartig."},{"text":"Vom Herd nehmen und abschmecken, Säure mit etwas Zitrone, Süße mit Zucker. Heiß in Gläser oder Schalen füllen, um eine Haut zu vermeiden, entweder Folie direkt auf die Oberfläche legen oder beim Abkühlen leicht umrühren.","tip":"Das ist kein Weizen-Mohn-Dessert, [Kutia](/de/rezepte/kutia) bleibt ein eigenes Gericht. Der Speiseplan bleibt bei Wigilia, hier geht es nur um das Rezept."},{"text":"Warm, lauwarm oder kalt servieren. Optional frische Beeren oder einen Löffel Śmietana dazugeben. Reste abgedeckt im Kühlschrank 1 bis 2 Tage aufbewahren.","tip":"Wer Beeren gegen Johannisbeere oder Erdbeere tauscht, sollte die andere Fruchtlinie im Titel ehrlich benennen."}]'::jsonb, 'Kisiel owocowy, fruchtig-glänzend und halbtransparent, löffelbar, ein Dessert und leichter Abschluss. Das Wort Kisiel gehört zur selben slawischen Wortfamilie wie kisnąć, vergären, und kwas, sauer, und beschrieb ursprünglich etwas völlig anderes als das heutige süße Dessert: eine dicke, sauer geschmeckte Brei-Suppe aus vergorenem Hafer- oder Roggenmehl, die vor allem in der Fastenzeit gegessen wurde und dem altpolnischen Żur eng verwandt war. Adam Mickiewicz erklärt diesen älteren Kisiel in Pan Tadeusz noch als litauische Speise aus Hafer-Sauerteig, und in den östlichen Grenzgebieten hielt sich diese Bedeutung noch lange. Erst am Ende des 19. und zu Beginn des 20. Jahrhunderts, als sich der Kartoffelanbau in Russland und Polen verbreitete, verschob sich der Name zum heutigen, mit Speisestärke gebundenen Fruchtkisiel, weil sich Konsistenz und leichte Säure ähnelten, ohne dass noch fermentiert werden musste. Kisiel owocowy ist hier als Himbeer-Linie zu verstehen, Beeren auskochen, absieben, mit Stärke binden, bis der Topf dicklich-glänzend und halbtransparent ist, kein Trockenobstkompot mit ganzen Fruchtstücken wie [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Weizen-Mohn-Dessert wie [Kutia](/de/rezepte/kutia). An Wigilia verankert ihn der [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-kisiel', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kisiel/4907c5d0-2f4e-49d0-b95f-1105eed24779.webp', 5, 0, 4, null, null, '{}'::jsonb, '', array['post-wigilia', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'de', 'Kisiel – Polnischer Himbeerpudding ohne Pulver', 'kisiel', 'Himbeer-Kisiel mit Kartoffelstärke, ohne Fertigpulver. 400 g Himbeeren, etwa 10–15 Minuten am Herd.', '[{"text":"400 g Himbeeren mit 600 ml Wasser und 60 g Zucker aufkochen und etwa 5 Minuten sanft köcheln lassen, bis die Beeren weich sind. Tiefgekühlte Himbeeren direkt verwenden und vollständig erhitzen."},{"text":"Für einen Kisiel ohne Kerne die Masse durch ein feines Sieb gießen und die Beeren leicht ausdrücken. Es entsteht ein kernfreier Sud, oft noch mit etwas Fruchtfleisch. Wer Stückchen mag, lässt das Passieren weg."},{"text":"40 g Kartoffelstärke mit 100 ml kaltem Wasser glatt rühren. Trockene Stärke nicht in den heißen Sud geben.","tip":"Kartoffelstärke ist hier der Standard. Maisstärke bindet anders. Die Benennung klärt der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de)."},{"text":"Den Sud wieder bis knapp zum Kochen bringen. Die Stärkemischung noch einmal umrühren und unter ständigem Rühren einlaufen lassen. Kurz aufkochen, bis der Kisiel gleichmäßig eindickt und glänzt, dann vom Herd nehmen.","tip":"Nicht lange weiterkochen. Stärke findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Abschmecken. Sehr saure Himbeeren mit etwas Zucker ausgleichen. Nach Wunsch 1 TL Zitronensaft dazugeben. Beim Abkühlen wird die Masse meist fester."},{"text":"Warm in Schalen füllen und sofort servieren oder abkühlen lassen und kalt stellen. Nach Wunsch mit frischen Himbeeren garnieren. Abgedeckt im Kühlschrank innerhalb von ein bis zwei Tagen essen."}]'::jsonb, '## Was ist Kisiel?
 
-## Einkaufen und kochen
+Kisiel ist ein traditionelles polnisches Fruchtdessert, das mit Stärke angedickt wird. Anders als ein Milchpudding besteht der klassische Fruchtkisiel aus Obst, Wasser und Kartoffelstärke.
 
-Himbeeren, frisch oder tiefgekühlt, gibt es im Supermarkt das ganze Jahr. Speisestärke, klassisch Kartoffelstärke, findest du im Backregal oder [Polenladen](/de/blog/polenladen-einkaufen), dazu Zucker, Zitrone und Wasser. Fehlt Himbeere, funktioniert Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt laut [Ersatzprodukte DE](/de/blog/ersatzprodukte-de). Ein Susz-Mix und Weizenkörner gehören hier nicht hin, sonst wird daraus [Kompot z suszu](/de/rezepte/kompot-z-suszu) oder [Kutia](/de/rezepte/kutia), der Anlass-Rahmen bleibt [Wigilia](/de/blog/wigilia-speiseplan).
+Besonders beliebt sind Himbeer-, Erdbeer- und Kirschkisiel. Das Dessert schmeckt warm und gekühlt und lässt sich ohne Fertigpulver kochen. Dieser Kisiel malinowy verwendet echte Himbeeren und wird durch Kartoffelstärke weich und löffelbar. Als leichter Abschluss passt er zu einem [polnischen Sonntagsessen](/de/blog/sonntagsessen-polnisch) und auch auf den Tisch am [Heiligabend](/de/blog/wigilia-speiseplan).
 
-Die Frucht zuerst auskochen und absieben, dann die Stärke kalt anrühren und unter Rühren einlaufen lassen, um Klumpen zu vermeiden. Nur kurz dick werden lassen, nicht minutenlang blubbern, sonst wird der Kisiel gummiartig statt seidig. Beim Abschmecken hält Fruchtsäure den Zucker im Gleichgewicht. Direkt abfüllen und eine Haut mit Folie auf der Oberfläche vermeiden, das ist Bindung durch Stärke, kein langes Ziehen von Trockenobst wie bei [Kompot z suszu](/de/rezepte/kompot-z-suszu) und kein Quell- und Mahlschritt wie bei [Kutia](/de/rezepte/kutia).
+## Zutaten und Zeiten
 
-Kisiel ist schnell und kinderfreundlich: Tiefkühlbeeren, Stärke aus dem Vorrat, zehn Minuten am Herd. Am Vortag kochen und kaltstellen entlastet den Festtag, der Fokus bleibt dieses Rezept, der Menü-Artikel [Wigilia](/de/blog/wigilia-speiseplan) ordnet den Rahmen. Stärke-Typen und fehlende Beeren klärt ehrlich der Beitrag zu [Ersatzprodukten DE](/de/blog/ersatzprodukte-de), Zutaten findest du im [Polenladen](/de/blog/polenladen-einkaufen).
+Für etwa 4 Portionen:
 
-## Am Tisch
+- 400 g Himbeeren, frisch oder tiefgekühlt
+- 600 ml Wasser für die Früchte
+- 100 ml kaltes Wasser für die Stärke
+- 60 g Zucker, je nach Süße der Früchte
+- 40 g Kartoffelstärke
+- Optional: 1 TL Zitronensaft
 
-Warm, lauwarm oder kalt in Glas oder Schale servieren, löffelbar, halbtransparent, mit klarer Beerenfarbe. Optional frische Beeren oder Śmietana dazugeben. Als leichter Abschluss passt er neben den [Wigilia-Speiseplan](/de/blog/wigilia-speiseplan), ohne den Menü-Artikel zu ersetzen. Wer ein dunkles Trockenobst-Getränk möchte, findet es bei [Kompot z suszu](/de/rezepte/kompot-z-suszu), wer Getreide mit Mohn sucht, bei [Kutia](/de/rezepte/kutia).
+Vorbereitung etwa 5 Minuten. Am Herd etwa 10–15 Minuten. Zusammen etwa 15–20 Minuten, ohne das Abkühlen. 60 g Zucker sind ein Ausgangswert für diese Himbeeren und noch nicht in einer eigenen Kostprobe bestätigt. Sehr saure Früchte brauchen mehr, sehr süße weniger.
 
-Wer Kisiel mit [Kompot z suszu](/de/rezepte/kompot-z-suszu) verwechselt, erwartet ein Trockenobst-Getränk mit ganzen Fruchtstücken statt einer Fruchtcreme, wer ihn mit [Kutia](/de/rezepte/kutia) gleichsetzt, vermisst Weizen und Mohn völlig. Klumpig eingerührte Stärke und zu langes Kochen ruinieren die seidige Textur, die den Kisiel eigentlich ausmacht.
+## Warum Kartoffelstärke?
 
-Johannisbeere macht den Kisiel säuerlicher, Erdbeere milder, gemischte Beeren ergeben eine bunte Variante. Dünner gelingt er als Trink-Kisiel, dicker fast wie ein Pudding. Passende Nachbarn sind [Kompot z suszu](/de/rezepte/kompot-z-suszu) und [Kutia](/de/rezepte/kutia), Orientierung geben [Wigilia](/de/blog/wigilia-speiseplan), der [Polenladen](/de/blog/polenladen-einkaufen) und die [Ersatzprodukte DE](/de/blog/ersatzprodukte-de).', 'Kisiel Rezept | Fruchtkisiel polnisch | Alemniam', 'Kisiel owocowy: Himbeer-Fruchtkisiel mit Speisestärke, anders als Kompot z suszu oder Kutia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'pl', 'Kisiel owocowy', 'kisiel', 'Kisiel malinowy: owocowa masa zagęszczona skrobią, półprzezroczysta i do łyżki, zupełnie inne danie niż kompot z suszu czy kutia.', '[{"text":"Maliny, świeże lub rozmrożone, zagotuj z 600 ml wody i cukrem, gotuj 5 minut, potem przecedź przez sito, pestki opcjonalnie usuń, tak żeby został klarowny sok.","tip":"To owocowa masa ze skrobią, nie napój z suszu jak [kompot z suszu](/pl/rezepte/kompot-z-suszu). Więcej o okazji w [menu wigilijnym](/pl/blog/menu-wigilijne)."},{"text":"Skrobię ziemniaczaną lub kukurydzianą rozetrzyj ze 100 ml zimnej wody. Sok ponownie doprowadź do lekkiego wrzenia, wlej zawiesinę skrobi, mieszając, aż kisiel zgęstnieje i nabierze połysku, zwykle w 1 do 3 minut.","tip":"Skrobię i owoce znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy), zamienniki opisują [zamienniki składników](/pl/blog/zamienniki-skladnikow). Nie gotuj za długo, bo kisiel zrobi się gumowaty."},{"text":"Zdejmij z ognia i dopraw, kwas cytryną, słodycz cukrem. Przelej gorący do szklanek lub miseczek, żeby uniknąć kożucha, połóż folię na powierzchni albo lekko mieszaj podczas studzenia.","tip":"To nie deser zbożowy, [kutia](/pl/rezepte/kutia) zostaje osobnym daniem. Plan stołu opisuje menu wigilijne, tu chodzi tylko o przepis."},{"text":"Podawaj ciepły, letni lub zimny. Opcjonalnie dodaj świeże owoce lub łyżkę śmietany. Resztki trzymaj przykryte w lodówce 1 do 2 dni.","tip":"Kto zamieni maliny na porzeczkę lub truskawkę, powinien uczciwie nazwać w tytule inną linię owocową."}]'::jsonb, 'Kisiel owocowy, owocowo-błyszczący i półprzezroczysty, do łyżki, deser i lekki finał. Słowo kisiel należy do tej samej słowiańskiej rodziny co kisnąć i kwas, i pierwotnie opisywało coś zupełnie innego niż dzisiejszy słodki deser: gęstą, kwaśną papkę-zupę z zakwaszonej mąki owsianej lub żytniej, jedzoną głównie w czasie postu i bliską staropolskiemu żurowi. Adam Mickiewicz w Panu Tadeuszu opisuje ten starszy kisiel jako potrawę litewską z rozczynu owsianego, a na Kresach Wschodnich to znaczenie zachowało się jeszcze długo. Dopiero na przełomie XIX i XX wieku, wraz z rozpowszechnieniem uprawy ziemniaka w Rosji i Polsce, nazwa przesunęła się na dzisiejszy kisiel owocowy zagęszczany skrobią ziemniaczaną, bo konsystencja i lekka kwaskowość były podobne, a fermentacja stała się niepotrzebna. Kisiel owocowy w tym przepisie to linia malinowa, owoce wygotować, przecedzić, spiąć skrobią, aż masa będzie gęsta, błyszcząca i półprzezroczysta, to nie kompot z suszu z całymi owocami jak [kompot z suszu](/pl/rezepte/kompot-z-suszu) i nie deser pszenno-makowy jak [kutia](/pl/rezepte/kutia). Na Wigilii porządkuje go [menu wigilijne](/pl/blog/menu-wigilijne).
+Kartoffelstärke ist die typische Zutat für polnischen Kisiel. Sie gibt eine glatte, leicht durchscheinende, gelartige Konsistenz. Maisstärke dickt ebenfalls an, die Textur kann aber anders ausfallen. Für diese Fassung bleibt es bei Kartoffelstärke. Im polnischen Küchengebrauch meint mąka ziemniaczana gewöhnlich Kartoffelstärke. Auf deutschen Packungen die Zutatenliste prüfen. Beides findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), die Benennung erklärt auch der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de).
 
-## Zakupy i gotowanie
+## Kisiel selber machen
 
-Maliny, świeże lub mrożone, znajdziesz w markecie przez cały rok. Skrobia, klasycznie ziemniaczana, jest w dziale mąk lub [sklepie polskim](/pl/blog/sklep-polski-zakupy), do tego cukier, cytryna i woda. Brak malin zastąpi porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa według [zamienników](/pl/blog/zamienniki-skladnikow). Mieszanka suszu i pszenica nie mają tu miejsca, inaczej dryfuje w stronę [kompotu z suszu](/pl/rezepte/kompot-z-suszu) lub [kutii](/pl/rezepte/kutia), rama okazji zostaje w [menu wigilijnym](/pl/blog/menu-wigilijne).
+Die Himbeeren mit 600 ml Wasser und dem Zucker aufkochen. Etwa fünf Minuten sanft köcheln, bis die Beeren weich sind und Saft abgeben. Tiefgekühlte Himbeeren können direkt in den Topf. Sie sollen vollständig erhitzt werden.
 
-Owoce najpierw ugotuj i przecedź, potem skrobię rozetrzyj na zimno i wlej mieszając, żeby uniknąć grudek. Zagęszczaj tylko krótko, nie burz minutami, inaczej kisiel zrobi się gumowaty, a nie aksamitny. Przy doprawianiu kwas owoców balansuje cukier. Przelej od razu i unikaj kożucha, kładąc folię na powierzchni, to wiązanie skrobią, nie długie gotowanie suszu jak w [kompocie z suszu](/pl/rezepte/kompot-z-suszu) i nie moczenie oraz mielenie jak w [kutii](/pl/rezepte/kutia).
+Für einen feinen Kisiel ohne Kerne die Masse durch ein feines Sieb gießen und die Beeren mit einem Löffel leicht ausdrücken. Es bleibt ein kernfreier Fruchtsud, oft mit etwas Fruchtfleisch, nicht zwingend ein klarer Saft. Wer Stückchen mag, lässt das Passieren weg.
 
-Kisiel jest szybki i przyjazny dzieciom: mrożone owoce, skrobia ze spiżarni, dziesięć minut przy kuchence. Ugotowanie dzień wcześniej i schłodzenie odciąża święto, tu zostaje ten przepis, ramę daje [menu wigilijne](/pl/blog/menu-wigilijne). Typy skrobi i brak owoców uczciwie wyjaśniają [zamienniki składników](/pl/blog/zamienniki-skladnikow), składniki znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+40 g Kartoffelstärke mit den restlichen 100 ml kaltem Wasser glatt rühren. Die Mischung soll dünn und ohne Klümpchen sein. Trockene Stärke nie direkt in den heißen Sud geben.
 
-## Przy stole
+Den Sud wieder bis knapp zum Kochen erhitzen. Die Stärkemischung unmittelbar vorher noch einmal umrühren, weil sie sich absetzt. Langsam unter ständigem Rühren einlaufen lassen. Kurz aufkochen lassen, bis der Kisiel gleichmäßig eindickt und glänzt. Dann vom Herd nehmen. Nicht lange kräftig weiterkochen.
 
-Podawaj ciepły, letni lub zimny, w szklance lub miseczce, do łyżki, półprzezroczysty, z jasnym kolorem owoców. Opcjonalnie dodaj świeże owoce lub śmietanę. Jako lekki finał pasuje obok [menu wigilijnego](/pl/blog/menu-wigilijne), bez zastępowania artykułu o okazji. Napój z suszu znajdziesz w [kompocie z suszu](/pl/rezepte/kompot-z-suszu), zboże z makiem w [kutii](/pl/rezepte/kutia).
+Vorsichtig probieren. Sehr saure Himbeeren mit etwas Zucker ausgleichen. Für einen frischeren Geschmack den Teelöffel Zitronensaft dazugeben. Beim Abkühlen wird die Masse meist fester.
 
-Kto myli kisiel z [kompotem z suszu](/pl/rezepte/kompot-z-suszu), oczekuje napoju z całymi owocami zamiast owocowej masy, kto zrównuje go z [kutią](/pl/rezepte/kutia), zupełnie pomija pszenicę i mak. Skrobia wsypana w grudkach i za długie gotowanie niszczą aksamitną teksturę, która stanowi sedno tego deseru.
+Warm in vier Schalen oder Gläser füllen und sofort servieren oder abkühlen lassen und kalt stellen. Nach Wunsch mit frischen Himbeeren garnieren.
 
-Porzeczka daje wersję bardziej kwaskową, truskawka łagodniejszą, mieszanka jagód wariant kolorowy. Rzadszy wychodzi jak napój, gęstszy przypomina budyń. Pasujący sąsiedzi to [kompot z suszu](/pl/rezepte/kompot-z-suszu) i [kutia](/pl/rezepte/kutia), orientację dają [menu wigilijne](/pl/blog/menu-wigilijne), [sklep polski](/pl/blog/sklep-polski-zakupy) i [zamienniki składników](/pl/blog/zamienniki-skladnikow).', 'Kisiel przepis | Kisiel owocowy | Alemniam', 'Kisiel owocowy: malinowy kisiel ze skrobią, inny niż kompot z suszu i kutia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+## Konsistenz
+
+Ein gelungener Kisiel ist glatt, fruchtig und weich genug für den Löffel. Mit 40 g Kartoffelstärke, 400 g Himbeeren und 700 ml Wasser entsteht ein gut gebundener Dessertkisiel. Für eine dünnere Fassung bei einem weiteren Versuch etwas weniger Stärke nehmen. Wie viel Frucht im Sieb bleibt und wie lange der Kisiel abkühlt, ändert die Festigkeit.
+
+Klümpchen entstehen, wenn Stärke direkt in heiße Flüssigkeit kommt oder beim Eingießen nicht gerührt wird. Deshalb zuerst in kaltem Wasser anrühren und unter Rühren einlaufen lassen.
+
+## Andere Früchte
+
+Das Grundprinzip funktioniert auch mit Erdbeeren, Johannisbeeren, Blaubeeren oder entkernten Kirschen. Süße, Säure und Wassergehalt unterscheiden sich. Zucker und bei Bedarf die Stärke an die Sorte anpassen. Die Mengen hier gelten für Himbeeren. Dafür gibt es keine eigenen Seiten.
+
+## Aufbewahren
+
+Nach dem Kochen zügig abkühlen, abgedeckt in den Kühlschrank stellen und möglichst innerhalb von ein bis zwei Tagen essen. Beim Abkühlen kann die Oberfläche fester und die Masse kompakter werden. Das ist bei einem stärkegebundenen Dessert üblich.
+
+## Häufige Fragen
+
+### Ist Kisiel dasselbe wie deutscher Pudding?
+
+Kisiel ist meist ein Fruchtdessert auf Wasser- oder Saftbasis. Klassischer deutscher Pudding enthält häufig Milch.
+
+### Kann man Kisiel ohne Fertigpulver kochen?
+
+Ja. Es reichen Früchte, Wasser, Zucker und Kartoffelstärke.
+
+### Was ist der Unterschied zwischen Kartoffelstärke und Kartoffelmehl?
+
+Im polnischen Gebrauch bezeichnet mąka ziemniaczana gewöhnlich Kartoffelstärke. Bei deutschen Produkten die Zutatenliste lesen.
+
+### Kann man gefrorene Himbeeren verwenden?
+
+Ja. Sie werden mit Wasser und Zucker vollständig aufgekocht.
+
+### Warum wird Kisiel beim Abkühlen dicker?
+
+Die Stärkestruktur verändert sich beim Abkühlen und macht das Dessert oft fester.
+
+### Kann ich einen Kisiel ohne Kerne machen?
+
+Ja. Den gekochten Sud vor dem Andicken durch ein feines Sieb streichen.
+
+### Ist selbst gemachter Kisiel glutenfrei?
+
+Himbeeren, Wasser, Zucker und reine Kartoffelstärke enthalten von diesen Zutaten her kein Gluten. Bei Zöliakie zusätzlich die Kennzeichnung und mögliche Kreuzkontamination prüfen.
+', 'Kisiel Rezept – Polnischer Himbeerpudding', 'Kisiel Rezept mit Himbeeren und Kartoffelstärke: So gelingt der polnische Fruchtpudding ohne Fertigpulver, ohne Klümpchen und mit fruchtigem Geschmack.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-kisiel', 'pl', 'Kisiel malinowy – domowy przepis bez proszku', 'kisiel', 'Kisiel malinowy ze skrobi ziemniaczanej, bez gotowego proszku. 400 g malin, około 10–15 minut przy kuchence.', '[{"text":"400 g malin zagotuj z 600 ml wody i 60 g cukru. Gotuj na małym ogniu około 5 minut, aż owoce zmiękną. Mrożone maliny wrzucasz bez rozmrażania."},{"text":"Na kisiel bez pestek przetrzyj owoce przez drobne sitko. Zostaje przecier, często z częścią miąższu. Kto lubi kawałki, pomija ten krok."},{"text":"40 g skrobi ziemniaczanej wymieszaj ze 100 ml zimnej wody. Suchej skrobi nie wsypuj do gorącego wywaru.","tip":"Tu zostaje skrobia ziemniaczana. Kukurydziana daje inny efekt. Nazwy porównują [zamienniki](/pl/blog/zamienniki-skladnikow)."},{"text":"Wywar podgrzej prawie do wrzenia. Zawiesinę zamieszaj i wlewaj przy ciągłym mieszaniu. Krótko zagotuj, aż kisiel zgęstnieje i się błyszczy, potem zdejmij z ognia.","tip":"Nie gotuj długo. Skrobię znajdziesz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Spróbuj. Do kwaśnych malin dodaj cukru. Jeśli chcesz, dodaj 1 łyżeczkę soku z cytryny. Po ostudzeniu kisiel zwykle gęstnieje."},{"text":"Rozlej do miseczek i podawaj na ciepło albo po schłodzeniu. Możesz dołożyć świeże maliny. Przykryty deser zjedz w ciągu jednego do dwóch dni."}]'::jsonb, '## Domowy kisiel malinowy
+
+Kisiel malinowy to prosty deser z owoców, wody, cukru i skrobi ziemniaczanej. Ma delikatną, lekko galaretowatą konsystencję i owocowy smak. Podajesz go na ciepło albo po schłodzeniu.
+
+W tym przepisie są prawdziwe maliny, więc kisiel ma naturalny smak i kolor. Pasuje jako lekki deser do [obiadu niedzielnego](/pl/blog/obiad-niedzielny), a także na stół przy [Wigilii](/pl/blog/menu-wigilijne).
+
+## Składniki i czas
+
+Na około 4 porcje:
+
+- 400 g malin, świeżych lub mrożonych
+- 600 ml wody do owoców
+- 100 ml zimnej wody do skrobi
+- 60 g cukru, do smaku
+- 40 g skrobi ziemniaczanej, czyli mąki ziemniaczanej
+- Opcjonalnie: 1 łyżeczka soku z cytryny
+
+Przygotowanie około 5 minut. Gotowanie około 10–15 minut. Razem około 15–20 minut, bez chłodzenia. 60 g cukru to punkt wyjścia dla tych malin i nie zostało jeszcze sprawdzone w osobnej próbie. Kwaśniejsze owoce potrzebują więcej, słodsze mniej.
+
+## Jaka skrobia?
+
+W tradycyjnych przepisach używa się skrobi ziemniaczanej. Daje gładką, lekko przejrzystą konsystencję. Skrobia kukurydziana też zagęszcza, ale wynik może być inny. Tu zostajemy przy ziemniaczanej. W kuchni polskiej mąka ziemniaczana zwykle oznacza właśnie skrobię. Na niemieckich opakowaniach sprawdzaj skład. Kupisz ją w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Nazwy porównuje też artykuł o [zamiennikach](/pl/blog/zamienniki-skladnikow).
+
+## Jak zrobić kisiel?
+
+Maliny, 600 ml wody i cukier zagotuj. Gotuj na małym ogniu około pięciu minut, aż owoce zmiękną i puszczą sok. Mrożone maliny wrzucasz bez rozmrażania. Mają się w garnku dobrze podgrzać.
+
+Na gładki kisiel bez pestek przetrzyj owoce przez drobne sitko i wyciśnij miąższ łyżką. Zostaje przecier bez pestek, często z częścią miąższu, niekoniecznie klarowny sok. Kto lubi kawałki, pomija ten krok.
+
+40 g skrobi wymieszaj ze 100 ml zimnej wody na jednolitą zawiesinę. Suchej skrobi nie wsypuj do wrzątku.
+
+Wywar ponownie podgrzej, aż będzie bardzo gorący. Zawiesinę zamieszaj tuż przed wlaniem, bo skrobia opada na dno. Wlewaj powoli i cały czas mieszaj. Doprowadź do krótkiego zagotowania, aż kisiel zgęstnieje i lekko się błyszczy. Zdejmij z ognia. Nie gotuj długo na dużym ogniu.
+
+Spróbuj. Do kwaśnych malin dodaj cukru. Łyżeczka soku z cytryny podkreśla kwaskowość. Po wystudzeniu kisiel zwykle gęstnieje.
+
+Rozlej do czterech miseczek. Podawaj na ciepło albo po schłodzeniu w lodówce. Możesz dołożyć kilka świeżych malin.
+
+## Konsystencja i grudki
+
+Dobry kisiel jest gładki i na tyle miękki, że je się go łyżką. 40 g skrobi, 400 g malin i 700 ml wody dają dość gęsty deser. Na rzadszą wersję przy kolejnej próbie weź mniej skrobi. To, ile miąższu zostanie na sitku i jak długo deser stygnie, zmienia gęstość.
+
+Grudki biorą się stąd, że sucha skrobia trafia do gorącego płynu albo że przy wlewaniu nikt nie miesza. Najpierw rozprowadź ją w zimnej wodzie.
+
+## Inne owoce
+
+Ta sama zasada działa z truskawkami, wiśniami bez pestek, borówkami i porzeczkami. Owoce różnią się wodą i kwasem, więc cukier, a czasem i skrobię, dopasuj do odmiany. Podane ilości są dla malin. Osobnych stron dla innych owoców tu nie ma.
+
+## Przechowywanie
+
+Po ugotowaniu ostudź deser, przykryj i włóż do lodówki. Najlepiej zjedz go w ciągu jednego do dwóch dni. Przy chłodzeniu może zgęstnieć, a na wierzchu pojawić się cieńsza warstwa. Przy deserze na skrobi to zwykła rzecz.
+
+## Najczęstsze pytania
+
+### Czy kisiel można zrobić bez gotowego proszku?
+
+Tak. Wystarczą owoce, woda, cukier i skrobia ziemniaczana.
+
+### Czy kisiel malinowy można zrobić z mrożonek?
+
+Tak. Mrożone maliny zagotuj z wodą i cukrem, zanim dodasz skrobię.
+
+### Dlaczego kisiel jest rzadki?
+
+Za mało skrobi, za dużo płynu albo mieszanka po dodaniu skrobi nie została krótko zagotowana.
+
+### Dlaczego kisiel po ostudzeniu jest gęstszy?
+
+Skrobia po podgrzaniu tworzy strukturę, która podczas chłodzenia może jeszcze tężeć.
+
+### Czy kisiel musi zawierać żelatynę?
+
+Nie. Tradycyjny kisiel owocowy zagęszcza skrobia, nie żelatyna.
+
+### Czy kisiel i budyń to to samo?
+
+Nie. Kisiel najczęściej powstaje z owoców i wody. Budyń zwykle zawiera mleko.
+', 'Kisiel malinowy – prosty przepis domowy', 'Kisiel malinowy z prawdziwych owoców i mąki ziemniaczanej. Zobacz, jak zrobić domowy kisiel bez proszku, grudek i zbędnych dodatków.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-kisiel';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 0, 400, 'g', 'g', 'Himbeeren (frisch oder TK)', 'Maliny (świeże lub mrożone)', 'produce', 'Supermarkt TK ganzjährig, frisch saisonal', 'Johannisbeere oder Erdbeere, ehrlich als andere Fruchtlinie benannt', 'Porzeczka lub truskawka, uczciwie nazwana jako inna linia owocowa');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 1, 700, 'ml', 'ml', 'Wasser', 'Woda', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 2, 80, 'g', 'g', 'Zucker', 'Cukier', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 3, 40, 'g', 'g', 'Speisestärke (Kartoffel- oder Mais)', 'Skrobia (ziemniaczana lub kukurydziana)', 'polish', 'Polenladen oder Backregal, Kartoffelstärke klassisch', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 4, 1, 'TL', 'łyżeczka', 'Zitronensaft (optional)', 'Sok z cytryny (opcjonalnie)', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 0, 400, 'g', 'g', 'Himbeeren (frisch oder TK)', 'Maliny (świeże lub mrożone)', 'produce', 'Frisch oder tiefgekühlt. Tiefgekühlt direkt in den Topf.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 1, 600, 'ml', 'ml', 'Wasser für die Himbeeren', 'Woda do malin', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 2, 100, 'ml', 'ml', 'Kaltes Wasser für die Stärke', 'Zimna woda do skrobi', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 3, 60, 'g', 'g', 'Zucker', 'Cukier', 'pantry', 'Ausgang 60 g. Nach der Süße der Himbeeren anpassen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 4, 40, 'g', 'g', 'Kartoffelstärke', 'Skrobia ziemniaczana', 'polish', 'Nicht Maisstärke. Auf der Packung Kartoffelstärke.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-kisiel', 5, 1, 'TL', 'łyżeczka', 'Zitronensaft, optional', 'Sok z cytryny, opcjonalnie', 'produce', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-kisiel';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-kisiel', 'occasion-wigilia'), ('recipe-kisiel', 'occasion-niedziela'), ('recipe-kisiel', 'category-suess'), ('recipe-kisiel', 'category-vegetarisch'), ('recipe-kisiel', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-surowka
@@ -5245,50 +6794,130 @@ delete from public.recipe_clusters where recipe_id = 'recipe-ogorki-konserwowe';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-ogorki-konserwowe', 'occasion-grill'), ('recipe-ogorki-konserwowe', 'occasion-niedziela'), ('recipe-ogorki-konserwowe', 'technique-konserven'), ('recipe-ogorki-konserwowe', 'category-eingelegt'), ('recipe-ogorki-konserwowe', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-ogorki-malosolne-ostre
 insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-ogorki-malosolne-ostre', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-ogorki-malosolne-ostre/8d85b2d6-3204-4897-95c8-75f9582aba02.webp', 20, 0, 6, null, 'family-ogorki-malosolne', '{"de":"Scharf","pl":"ostre"}'::jsonb, 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-ogorki-malosolne-ostre/8d85b2d6-3204-4897-95c8-75f9582aba02.webp', array['post-kiszenie', 'post-ferment-glaeser', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-ogorki-malosolne-ostre', 'de', 'Ogórki małosolne scharf', 'scharf', 'Die scharfe Linie nutzt dieselbe milde 2-Prozent-Lake wie die klassischen Ogórki małosolne, bringt aber mit frischen Chilischoten und einem Stück Meerrettich spürbare Schärfe in die kurze Gärzeit, ganz ohne einen Tropfen Essig.', '[{"text":"Frische, feste Gurken waschen und die Enden anschneiden, dann mit Knoblauch, Dill, ein bis zwei längs eingeschnittenen frischen Chilischoten und einem Stück Meerrettichwurzel in ein großes Glas schichten.","tip":"Das ist derselbe kurze Ferment wie bei der [klassischen Version](/de/rezepte/ogorki-malosolne/klassisch), nur die Würze ändert sich, mit den echten [Ogórki kiszone](/de/rezepte/ogorki-kiszone) oder den essiggesäuerten [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe) hat das nichts zu tun."},{"text":"Für die Lake 1 Liter kaltes Wasser mit 20 g unjodiertem Salz verrühren, das entspricht etwa 2 Prozent, die Gurken damit vollständig bedecken und bei 18 bis 22 Grad 24 bis 48 Stunden stehen lassen, bevor du zum ersten Mal kostest.","tip":"Chili und Meerrettich machen die Lake schneller aromatisch, an der Salzmenge selbst ändert sich dabei nichts, mehr zur Technik erklärt der [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Danach in den Kühlschrank stellen und innerhalb von zwei bis vier Tagen aufessen, am besten zu Grillwurst und frischem Brot, bei Schimmel oder fauligem Geruch gehört das ganze Glas in den Müll.","tip":"Wer es milder mag, findet die Linie mit [Honig](/de/rezepte/ogorki-malosolne/honig), für mehr Biss sorgt die Linie mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt), frische Chilischoten gibt es im Supermarkt, Meerrettichwurzel oft günstiger im [Polenladen](/de/blog/polenladen-einkaufen)."}]'::jsonb, 'Ogórki małosolne scharf, die scharfe Linie der Małosolne, mit frischen Chilischoten und Meerrettich in derselben milden Lake. Die scharfe Linie der [Ogórki małosolne](/de/rezepte/ogorki-malosolne) übernimmt die komplette Technik der klassischen Version, nur Chili und ein Stück Meerrettich kommen als Würze mit ins Glas. Historisch war Meerrettich in Kleinpolen und im Süden Polens ohnehin fester Bestandteil vieler Kiszonki, weil seine Schärfe und seine Gerbstoffe Fäulniskeimen entgegenwirken und den Gurken zugleich einen kräftigeren, erdigeren Ton geben, frische Chilischoten sind dagegen ein jüngerer Zusatz, der erst mit der breiteren Verfügbarkeit von Chili in polnischen Supermärkten in die Hausrezepte einzog. Anders als bei den essiggesäuerten [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe) trägt hier weiterhin ausschließlich die Milchsäuregärung die Säure, Chili verändert nur den Geschmack, nicht die zugrunde liegende Technik oder die Haltbarkeitslogik. Wie bei der Grundversion bleibt das Zeitfenster kurz, ein bis drei Tage bei Zimmertemperatur, denn genau dieses kurze Fenster unterscheidet die Małosolne von den lange gegorenen [Ogórki kiszone](/de/rezepte/ogorki-kiszone).
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-ogorki-malosolne-ostre', 'de', 'Ogórki małosolne scharf – polnische Gurken mit Chili', 'scharf', 'Vorbereitung etwa 20 Minuten. Die Fermentation dauert traditionell etwa 1–3 Tage und hängt von der Temperatur ab. Diese Zeit belegt keine abgeschlossene sichere Säuerung.', '[{"text":"Die Gurken unter fließendem Wasser sorgfältig reinigen. Beschädigte oder weiche Exemplare aussortieren. Die Blütenenden knapp abschneiden. Knoblauch schälen, Dill waschen, die Meerrettichwurzel schälen und in Stücke schneiden.","tip":"Die Grundlage ohne Chili ist die [klassische Variante](/de/rezepte/ogorki-malosolne/klassisch). Länger fermentierte Gurken sind die [Ogórki kiszone](/de/rezepte/ogorki-kiszone). Essiggurken stehen bei den [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe)."},{"text":"Die Chilischoten waschen und je nach gewünschter Schärfe ganz lassen oder längs aufschneiden.","tip":"Aufgeschnittene Chilis geben ihre Schärfe leichter an die Lake ab. Sorten sind sehr unterschiedlich scharf, deshalb vorsichtig dosieren. Nach dem Schneiden die Hände gründlich waschen und nicht in die Augen fassen."},{"text":"Gurken, Dill, Knoblauch, Chili und Meerrettich in ein gereinigtes, lebensmittelgeeignetes Fermentationsgefäß geben. Genug Platz für die Salzlake und ein Gewicht lassen.","tip":"Weitere Würzungen dieser Familie findest du mit [Honig](/de/rezepte/ogorki-malosolne/honig) und mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt)."},{"text":"Das Salz vollständig im Wasser lösen und die Zutaten mit der Lake bedecken.","tip":"Die 20 g Salz je Liter sind die bisherige Rezeptmenge, fachlich noch nicht geprüft. Mehr Lake braucht dasselbe Verhältnis. Unjodiertes Salz und Meerrettichwurzel gibt es oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Alle festen Zutaten müssen vollständig unter der Lake bleiben. Ein geeigneter Gärverschluss lässt entstehende Gase entweichen.","tip":"Die traditionelle Spanne von etwa 1–3 Tagen beschreibt den mild-säuerlichen Charakter. Zeit oder Geruch belegen keine mikrobiologische Sicherheit. Stelle das Gefäß nicht in die direkte Sonne. Mehr zur Technik steht im [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Nach bestätigter ausreichender Säuerung die Gurken gekühlt servieren, zum Beispiel zu Roggenbrot, Kartoffeln oder herzhaften Grillgerichten.","tip":"Nicht als ungekühlt haltbare Konserve aufbewahren. Bei Schimmel oder anderen deutlichen Verderbszeichen den gesamten Ansatz entsorgen. Passende Gläser beschreibt die [Kaufberatung für Fermentiergläser](/de/blog/fermentier-glaeser-kaufberatung)."}]'::jsonb, '## Was sind scharfe Ogórki małosolne?
 
-## Einkaufen und kochen
+Scharfe Ogórki małosolne sind eine würzige Variante der beliebten polnischen Salzgurken. Anders als Essiggurken werden sie ohne zugesetzten Essig zubereitet. Ihr säuerlicher Geschmack entsteht durch Milchsäuregärung. Die essiggesäuerte Verwandtschaft steht bei den [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe). Länger fermentierte Gurken sind die [Ogórki kiszone](/de/rezepte/ogorki-kiszone).
 
-Kaufe dieselben festen, frischen kleinen Gurken wie für die klassische Version, dazu ein bis zwei frische Chilischoten, ein Stück Meerrettichwurzel, Knoblauch und Dill. Frische Chilischoten gibt es meist günstig im Supermarkt, unjodiertes Salz und Meerrettichwurzel oft zuverlässiger im [Polenladen](/de/blog/polenladen-einkaufen).
+Frische Chilischoten sorgen für Schärfe, während Knoblauch und Dill das typische Aroma liefern. Meerrettich ergänzt eine kräftige, leicht pikante Note. Die Grundlage ohne Chili ist die [klassische Variante](/de/rezepte/ogorki-malosolne/klassisch).
 
-Die 2-prozentige Lake bleibt exakt wie bei der klassischen Version, denn Chili verändert die Milchsäuregärung selbst nicht, es liefert nur Capsaicin für die Schärfe, keine zusätzliche Säure oder Haltbarkeit. Die längs eingeschnittenen Chilischoten geben ihre Schärfe schneller an die Lake ab als ganze Schoten, deshalb schmeckt diese Linie oft schon nach 24 Stunden deutlich würziger als die milde Grundversion. Wie immer müssen die Gurken vollständig unter der Lake bleiben, und sobald sie nach einer leichten, runden Säure mit spürbarer Schärfe schmecken, gehören sie in den Kühlschrank, sonst kippt auch diese Linie langsam Richtung kräftigerer Kiszone.
+Traditionell werden Ogórki małosolne nur kurz fermentiert und deshalb mit vergleichsweise mildem Geschmack gegessen. Die genaue Reifezeit hängt unter anderem von der Temperatur und dem Fermentationsverfahren ab.
 
-In Deutschland lässt sich diese Linie genauso schnell ansetzen wie die klassische Version, sobald im Sommer frische kleine Gurken und Chili im Supermarkt oder im [Polenladen](/de/blog/polenladen-einkaufen) liegen. Kinder dürfen beim Schichten von Knoblauch und Dill helfen, das Einschneiden der Chilischoten und das Ansetzen der Lake bleibt bei den Erwachsenen. Fehlt Meerrettichwurzel, hilft der Überblick zu [Ersatzprodukten](/de/blog/ersatzprodukte-de).
+Die aktive Vorbereitung dauert etwa 20 Minuten. Die Fermentation dauert traditionell etwa 1–3 Tage. Diese Spanne ist keine garantierte sichere Fermentationsdauer.
 
-## Am Tisch
+## Zutaten für scharfe Ogórki małosolne
 
-Serviere die scharfen Gurken zu Grillwurst oder deftigem Aufschnitt, ihre Schärfe passt gut zu fettigem Fleisch vom Grill. Wer es milder mag, findet die Linie mit [Honig](/de/rezepte/ogorki-malosolne/honig), die klassische Version bleibt bei den [Ogórki małosolne klassisch](/de/rezepte/ogorki-malosolne/klassisch).
+Für etwa 1 kg Gurken brauchst du 1 kg kleine, feste Einlegegurken, 1 Liter Wasser, 20 g Salz, 5 Knoblauchzehen, 3 Dilldolden, 1–2 frische Chilischoten und 30 g frische Meerrettichwurzel. Die Liste dokumentiert die bisherige Alemniam-Variante. In der Einkaufsliste stehen 2 Chilischoten, weil das die bisherige Menge ist. Wer es milder möchte, nimmt eine. Salzmenge und Fermentationsbedingungen sind noch nicht als sicheres Verfahren validiert.
 
-Zu viel Chili auf einmal macht die Lake unangenehm brennend statt angenehm scharf, hier lohnt sich Zurückhaltung und ein Nachwürzen erst beim zweiten Glas. Die Salzmenge trotz Chili zu erhöhen ist unnötig, denn die Schärfe kommt vom Capsaicin und nicht vom Salz. Und wer diese Linie mit den essiggesäuerten [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe) verwechselt, erwartet die falsche Haltbarkeit und den falschen Säuregrad.
+Die 20 g Salz je Liter sind die bisherige Rezeptmenge. Wenn mehr Lake nötig ist, ergänze Wasser und Salz im gleichen Verhältnis. Dieses Rezept verwendet unjodiertes Salz. Im [Polenladen](/de/blog/polenladen-einkaufen) liegt es oft griffbereit, ebenso Meerrettichwurzel. Mehr zur Technik steht im [Kiszenie-Guide](/de/blog/kiszenie-guide).
 
-Wer die Schärfe noch weiter steigern will, nimmt zwei statt einer Chilischote oder lässt die Kerne drin, wer es lieber rund und süß mag, wechselt zur Linie mit [Honig](/de/rezepte/ogorki-malosolne/honig) oder zur besonders knackigen Linie mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt). Alle drei teilen sich die klassische Basis bei den [Ogórki małosolne](/de/rezepte/ogorki-malosolne), wer stattdessen lange gegorene Gurken für den Winter sucht, findet sie bei den [Ogórki kiszone](/de/rezepte/ogorki-kiszone).', 'Ogórki małosolne scharf | Chili Gurken | Alemniam', 'Scharfe Ogórki małosolne mit Chili und Meerrettich. Bilingual, 2-Prozent-Lake, nicht Essig.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-ogorki-malosolne-ostre', 'pl', 'Ogórki małosolne ostre', 'ostre', 'Ostry wariant korzysta z tej samej łagodnej zalewy 2 procent co klasyczne ogórki małosolne, ale świeże chili i kawałek chrzanu wprowadzają wyraźną ostrość w krótkim czasie kiszenia, bez odrobiny octu.', '[{"text":"Umyj twarde ogórki i przytnij końce, potem ułóż je w słoju z czosnkiem, koperkiem, jedną lub dwiema naciętymi wzdłuż papryczkami chili i kawałkiem korzenia chrzanu.","tip":"To ten sam krótki kis co w [wersji klasycznej](/pl/rezepte/ogorki-malosolne/klasyczne), zmienia się tylko przyprawa, z prawdziwymi [ogórkami kiszonymi](/pl/rezepte/ogorki-kiszone) czy octowymi [ogórkami konserwowymi](/pl/rezepte/ogorki-konserwowe) to nie ma nic wspólnego."},{"text":"Na zalewę wymieszaj 1 litr chłodnej wody z 20 g soli niejodowanej, co daje około 2 procent, przykryj ogórki całkowicie i zostaw w temperaturze 18 do 22 stopni na 24 do 48 godzin, zanim po raz pierwszy spróbujesz.","tip":"Chili i chrzan szybciej aromatyzują zalewę, sama ilość soli się nie zmienia, więcej o technice pisze [poradnik o kiszeniu](/pl/blog/kiszenie-w-domu)."},{"text":"Potem przenieś słoik do lodówki i zjedz ogórki w ciągu dwóch do czterech dni, najlepiej do kiełbasy z grilla i świeżego chleba, a przy pleśni lub nieprzyjemnym zapachu wyrzuć cały słoik.","tip":"Kto woli łagodniej, znajdzie wersję z [miodem](/pl/rezepte/ogorki-malosolne/miod), kto chce więcej chrupkości, wersję z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu), świeże chili kupisz w markecie, a chrzan często taniej w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."}]'::jsonb, 'Ogórki małosolne ostre, ostra linia małosolnych, ze świeżym chili i chrzanem w tej samej łagodnej zalewie. Ostra linia [ogórków małosolnych](/pl/rezepte/ogorki-malosolne) przejmuje całą technikę wersji klasycznej, do słoika trafiają tylko chili i kawałek chrzanu jako przyprawa. Historycznie chrzan w Małopolsce i na południu Polski był i tak stałym elementem wielu kiszonek, bo jego ostrość i garbniki działają przeciw bakteriom gnilnym, a ogórkom dają mocniejszy, bardziej ziemisty ton, świeże papryczki chili są za to dodatkiem nowszym, który trafił do domowych przepisów wraz z szerszą dostępnością chili w polskich marketach. W przeciwieństwie do octowych [ogórków konserwowych](/pl/rezepte/ogorki-konserwowe) kwas nadal powstaje tu wyłącznie przez fermentację mlekową, chili zmienia jedynie smak, a nie samą technikę czy logikę trwałości. Tak jak w wersji podstawowej okno czasowe zostaje krótkie, jeden do trzech dni w temperaturze pokojowej, bo właśnie to krótkie okno odróżnia małosolne od długo kiszonych [ogórków kiszonych](/pl/rezepte/ogorki-kiszone).
+## Scharfe Ogórki małosolne vorbereiten
 
-## Zakupy i gotowanie
+Reinige die Gurken unter fließendem Wasser, sortiere beschädigte oder weiche Exemplare aus und schneide die Blütenenden knapp ab. Schäle den Knoblauch, wasche den Dill und schneide die geschälte Meerrettichwurzel in Stücke.
 
-Kup te samo twarde, świeże małe ogórki co do wersji klasycznej, do tego jedną lub dwie świeże papryczki chili, kawałek korzenia chrzanu, czosnek i koper. Chili dostaniesz zwykle w markecie, sól niejodowaną i chrzan czasem pewniej znajdziesz w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+Wasche die Chilischoten und lass sie je nach gewünschter Schärfe ganz oder schneide sie längs auf. Aufgeschnittene Chilis geben ihre Schärfe leichter an die Lake ab. Sorten sind sehr unterschiedlich scharf, deshalb vorsichtig dosieren. Nach dem Schneiden die Hände gründlich waschen und nicht in die Augen fassen.
 
-Zalewa w 2 procentach zostaje identyczna jak w wersji klasycznej, bo chili nie zmienia samej fermentacji mlekowej, dostarcza tylko kapsaicynę odpowiedzialną za ostrość, a nie dodatkowy kwas czy trwałość. Papryczki chili nacięte wzdłuż oddają ostrość do zalewy szybciej niż całe, dlatego ten wariant często smakuje wyraźnie ostrzej już po 24 godzinach niż łagodna wersja bazowa. Tak jak zawsze ogórki muszą zostać całkowicie pod zalewą, a gdy tylko nabiorą lekkiej, okrągłej kwaskowatości z wyczuwalną ostrością, przenieś je do lodówki, inaczej i ten wariant powoli przechyli się w stronę mocniejszych kiszonych.
+Schichte Gurken, Dill, Knoblauch, Chili und Meerrettich in ein gereinigtes Fermentationsgefäß. Lass Platz für die Lake und ein Gewicht. Löse das Salz vollständig im Wasser und bedecke die Zutaten mit der Lake. Alle festen Zutaten müssen unter der Lake bleiben. Ein geeigneter Gärverschluss lässt entstehende Gase entweichen. Welche Gläser dafür passen, beschreibt die [Kaufberatung für Fermentiergläser](/de/blog/fermentier-glaeser-kaufberatung). Stelle das Gefäß nicht in die direkte Sonne und meide hohe Temperaturen, weil dafür kein geprüftes Temperaturfenster vorliegt.
 
-W Niemczech ten wariant przygotujesz tak samo szybko jak klasyczny, gdy tylko latem w markecie albo w [sklepie polskim](/pl/blog/sklep-polski-zakupy) pojawią się świeże małe ogórki i chili. Dzieci mogą pomagać przy układaniu czosnku i koperku, nacinanie chili i przygotowanie zalewy zostaje przy dorosłych. Gdy brakuje korzenia chrzanu, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow).
+Die traditionelle kurze Fermentation dient dem mild-säuerlichen Geschmack. Ein bestimmtes Zeitfenster oder der Geruch allein belegt nicht, dass das Produkt mikrobiologisch sicher ist. Temperatur, Dauer und Sicherheitskontrolle müssen anhand einer validierten Methode festgelegt werden, bevor dies eine konkrete sichere Anleitung ist.
 
-## Przy stole
+Nach bestätigter ausreichender Säuerung die Gurken gekühlt servieren. Sie passen zu Roggenbrot, Kartoffelgerichten und herzhaften Grillgerichten. Weitere Würzungen dieser Familie findest du mit [Honig](/de/rezepte/ogorki-malosolne/honig) und mit [Eichenblatt](/de/rezepte/ogorki-malosolne/eichenblatt). Nicht als ungekühlt haltbare Konserve aufbewahren. Bei Schimmel oder anderen deutlichen Verderbszeichen den gesamten Ansatz entsorgen.
 
-Podawaj ostre ogórki do kiełbasy z grilla albo wyrazistych wędlin, ich ostrość dobrze przełamuje tłuste mięso z rusztu. Kto woli łagodniej, znajdzie wariant z [miodem](/pl/rezepte/ogorki-malosolne/miod), wersja klasyczna zostaje przy [ogórkach małosolnych klasycznych](/pl/rezepte/ogorki-malosolne/klasyczne).
+## Tipps für scharfe polnische Salzgurken
 
-Za dużo chili na raz robi zalewę nieprzyjemnie piekącą, a nie przyjemnie ostrą, tu lepiej zachować umiar i dołożyć więcej przy następnym słoiku. Zwiększanie ilości soli z powodu chili jest zbędne, bo ostrość pochodzi z kapsaicyny, a nie z soli. A kto myli ten wariant z octowymi [ogórkami konserwowymi](/pl/rezepte/ogorki-konserwowe), oczekuje złej trwałości i złego poziomu kwasu.
+Für eine mildere Variante nimm eine weniger scharfe Chilischote, für kräftigere Schärfe eine schärfere Sorte. Die tatsächliche Schärfe hängt von Sorte und Menge ab. Die scharfen Stoffe sitzen besonders in den hellen Scheidewänden. Werden diese entfernt, kann das Gericht milder schmecken.
 
-Kto chce jeszcze ostrzej, bierze dwie papryczki chili zamiast jednej albo zostawia w nich pestki, kto woli okrągło i słodko, przechodzi do wariantu z [miodem](/pl/rezepte/ogorki-malosolne/miod) albo do szczególnie chrupiącego wariantu z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu). Wszystkie trzy dzielą klasyczną bazę [ogórków małosolnych](/pl/rezepte/ogorki-malosolne), a kto szuka długo kiszonych ogórków na zimę, znajdzie je w [ogórkach kiszonych](/pl/rezepte/ogorki-kiszone).', 'Ogórki małosolne ostre | Chili | Alemniam', 'Ostre ogórki małosolne z chili i chrzanem. Dwujęzycznie, zalewa 2 procent, nie ocet.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Meerrettich bringt ein kräftiges, charakteristisches Aroma. Er kommt traditionell in polnischen Gurkenrezepten vor, ersetzt aber keine hygienische Zubereitung und keine geprüften Fermentationsbedingungen. Die Gurken können auch nur mit Chili, Knoblauch und Dill gewürzt werden. Das Geschmacksprofil verändert sich dadurch etwas. Chili verlängert die Haltbarkeit nicht.
+
+Weiche Gurken können an überreifer Ware, ungeeigneten Bedingungen oder enzymatischen Veränderungen liegen. Frische, feste Gurken und ein kontrolliertes Verfahren bleiben entscheidend. Dieses Kurzferment ist keine geprüfte Anleitung zum haltbaren Einkochen.
+
+## Häufige Fragen
+
+### Sind scharfe Ogórki małosolne dasselbe wie Chili-Essiggurken?
+
+Nein. Die polnische Variante basiert auf Fermentation. Chili-Essiggurken werden dagegen üblicherweise mit Essig zubereitet. Geschmack und Herstellungsverfahren unterscheiden sich.
+
+### Kann man die Kerne aus der Chili entfernen?
+
+Ja. Die scharfen Stoffe sitzen besonders in den hellen Scheidewänden der Chili. Werden diese entfernt, kann das Gericht milder schmecken.
+
+### Muss Meerrettich enthalten sein?
+
+Nein. Die Gurken können auch nur mit Chili, Knoblauch und Dill gewürzt werden. Das Geschmacksprofil verändert sich dadurch etwas.
+
+### Macht Chili die Gurken länger haltbar?
+
+Nein. Eine verlängerte Haltbarkeit darf daraus nicht abgeleitet werden. Die Sicherheit hängt vom gesamten Rezeptverfahren ab, insbesondere von der Fermentation und einer ausreichenden Säuerung.
+
+### Kann man die scharfen Gurken für den Winter einmachen?
+
+Das hier beschriebene Kurzferment ist keine geprüfte Anleitung zum haltbaren Einkochen. Dafür ist ein gesondertes, validiertes Konservierungsrezept erforderlich.', 'Ogórki małosolne scharf – Gurken mit Chili', 'Ogórki małosolne scharf: Entdecke polnische Salzgurken mit Chili, Knoblauch, Dill und Meerrettich. Mit Zutaten, Zubereitung und Fermentationstipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-ogorki-malosolne-ostre', 'pl', 'Ogórki małosolne ostre', 'ostre', 'Przygotowanie zajmuje około 20 minut. Kiszenie trwa tradycyjnie około 1–3 dni i zależy od temperatury. Ten czas nie potwierdza zakończonego, bezpiecznego ukwaszenia.', '[{"text":"Umyj ogórki pod bieżącą wodą. Odrzuć sztuki uszkodzone albo miękkie i odetnij krótko końcówki od strony kwiatu. Obierz czosnek, opłucz koper, obierz chrzan i pokrój go na kawałki.","tip":"Podstawa bez chili to [wersja klasyczna](/pl/rezepte/ogorki-malosolne/klasyczne). Dłużej kiszone są [ogórki kiszone](/pl/rezepte/ogorki-kiszone). Wersja z octem to [ogórki konserwowe](/pl/rezepte/ogorki-konserwowe)."},{"text":"Umyj papryczki chili i zależnie od pożądanej ostrości zostaw je w całości albo natnij wzdłuż.","tip":"Nacięte chili łatwiej oddaje ostrość do zalewy. Odmiany różnią się bardzo mocno, dlatego dozuj ostrożnie. Po krojeniu dokładnie umyj ręce i nie dotykaj oczu."},{"text":"Ułóż ogórki, koper, czosnek, chili i chrzan w czystym naczyniu do fermentacji. Zostaw miejsce na zalewę i obciążnik.","tip":"Inne smaki tej rodziny znajdziesz z [miodem](/pl/rezepte/ogorki-malosolne/miod) i z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu)."},{"text":"Rozpuść sól całkowicie w wodzie i zalej składniki zalewą.","tip":"20 g soli na litr to dotychczasowa ilość z przepisu, jeszcze bez fachowego sprawdzenia. Więcej zalewy wymaga tej samej proporcji. Sól niejodowaną i korzeń chrzanu kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Wszystkie stałe składniki muszą zostać całkowicie pod zalewą. Naczynie powinno odprowadzać powstające gazy.","tip":"Tradycyjne 1–3 dni opisują łagodnie kwaskowy charakter. Czas ani zapach nie potwierdzają bezpieczeństwa mikrobiologicznego. Nie stawiaj naczynia w bezpośrednim słońcu. Więcej o technice pisze [poradnik o kiszeniu](/pl/blog/kiszenie-w-domu)."},{"text":"Po potwierdzeniu wystarczającego ukwaszenia podawaj ogórki schłodzone, na przykład do chleba żytniego, ziemniaków albo dań z grilla.","tip":"Nie trzymaj ich jako przetworu bez lodówki. Przy pleśni albo wyraźnym zepsuciu wyrzuć cały słoik. Jakie słoiki mają sens, opisuje [poradnik o słoikach do kiszenia](/pl/blog/sloiki-do-kiszenia)."}]'::jsonb, '## Czym są ostre ogórki małosolne?
+
+Ostre ogórki małosolne to wyrazista odmiana popularnych polskich ogórków małosolnych. W odróżnieniu od ogórków konserwowych nie dodaje się do nich octu. Kwaskowy smak powstaje podczas fermentacji mlekowej. Wersja z octem to [ogórki konserwowe](/pl/rezepte/ogorki-konserwowe). Dłużej kiszone są [ogórki kiszone](/pl/rezepte/ogorki-kiszone).
+
+Świeże papryczki chili dają ostrość. Czosnek i koper dają typowy aromat. Chrzan uzupełnia mocną, lekko pikantną nutę. Podstawa bez chili to [wersja klasyczna](/pl/rezepte/ogorki-malosolne/klasyczne).
+
+Ogórki małosolne kisi się tradycyjnie krótko i je przy stosunkowo łagodnym smaku. Dokładny czas zależy między innymi od temperatury i sposobu fermentacji.
+
+Aktywne przygotowanie zajmuje około 20 minut. Kiszenie trwa tradycyjnie około 1–3 dni. Ten przedział nie jest gwarancją bezpiecznego ukwaszenia.
+
+## Składniki
+
+Na około 1 kg ogórków potrzebujesz 1 kg małych, jędrnych ogórków gruntowych, 1 litr wody, 20 g soli, 5 ząbków czosnku, 3 baldachy kopru, 1–2 świeże papryczki chili i 30 g świeżego korzenia chrzanu. Ilości pochodzą z dotychczasowego wariantu Alemniam. Na liście zakupów są 2 papryczki, bo tyle miała dotychczasowa lista. Kto woli łagodniej, bierze jedną. Ilość soli i warunki fermentacji nie są jeszcze sprawdzoną metodą.
+
+20 g soli na litr to dotychczasowa proporcja. Gdy zalewy potrzeba więcej, uzupełniaj wodę i sól w tej samej proporcji. W tym przepisie używamy soli niejodowanej. Często kupisz ją w [sklepie polskim](/pl/blog/sklep-polski-zakupy), podobnie korzeń chrzanu. Więcej o technice pisze [poradnik o kiszeniu](/pl/blog/kiszenie-w-domu).
+
+## Jak przygotować ostre ogórki małosolne?
+
+Umyj ogórki pod bieżącą wodą, odrzuć sztuki uszkodzone albo miękkie i odetnij krótko końcówki od strony kwiatu. Obierz czosnek, opłucz koper, obierz chrzan i pokrój go na kawałki.
+
+Umyj papryczki chili. Zależnie od pożądanej ostrości zostaw je w całości albo natnij wzdłuż. Nacięte chili łatwiej oddaje ostrość do zalewy. Odmiany różnią się bardzo mocno, dlatego dozuj ostrożnie. Po krojeniu dokładnie umyj ręce i nie dotykaj oczu.
+
+Ułóż ogórki, koper, czosnek, chili i chrzan w czystym naczyniu do fermentacji. Zostaw miejsce na zalewę i obciążnik. Rozpuść sól całkowicie w wodzie i zalej składniki tak, aby wszystkie stałe części były zanurzone. Naczynie powinno odprowadzać gazy. Jakie słoiki mają sens, opisuje [poradnik o słoikach do kiszenia](/pl/blog/sloiki-do-kiszenia). Nie stawiaj naczynia w bezpośrednim słońcu i unikaj wysokiej temperatury, bo dla tej mieszanki nie ma sprawdzonego zakresu temperatury.
+
+Krótkie kiszenie ma dać łagodnie kwaskowy smak. Określony czas albo sam zapach nie potwierdzają, że produkt jest mikrobiologicznie bezpieczny. Temperaturę, czas i kontrolę bezpieczeństwa trzeba ustalić na podstawie sprawdzonej metody, zanim będzie to konkretna, bezpieczna instrukcja.
+
+Po potwierdzeniu wystarczającego ukwaszenia podawaj ogórki schłodzone. Pasują do chleba żytniego, ziemniaków i dań z grilla. Inne smaki tej rodziny znajdziesz z [miodem](/pl/rezepte/ogorki-malosolne/miod) i z [liściem dębu](/pl/rezepte/ogorki-malosolne/lisc-debu). Nie trzymaj ich jako przetworu bez lodówki. Przy pleśni albo wyraźnym zepsuciu wyrzuć cały słoik.
+
+## Wskazówki do ostrych ogórków
+
+Do łagodniejszej wersji wybierz mniej ostrą papryczkę, do mocniejszej ostrzejszą odmianę. Ostrość zależy od odmiany i ilości. Ostre substancje siedzą zwłaszcza w jasnych przegrodach. Po ich usunięciu danie może być łagodniejsze.
+
+Chrzan wnosi mocny, charakterystyczny aromat. Pojawia się tradycyjnie w polskich przepisach na ogórki, ale nie zastępuje higieny ani sprawdzonych warunków fermentacji. Ogórki można też przyprawić samym chili, czosnkiem i koprem. Smak będzie wtedy nieco inny. Chili nie przedłuża trwałości.
+
+Miękkie ogórki mogą wynikać z przejrzałej surowizny, niesprzyjających warunków albo zmian enzymatycznych. Liczą się świeże, jędrne ogórki i kontrolowane prowadzenie przepisu. To krótkie kiszenie nie jest sprawdzoną instrukcją przetworów na zimę.
+
+## Najczęstsze pytania
+
+### Czy ostre ogórki małosolne to to samo co ogórki chili w occie?
+
+Nie. Polska wersja kwaśnieje przez fermentację. Ogórki chili w occie przygotowuje się zwykle z octem. Smak i sposób powstania są inne.
+
+### Czy mogę usunąć pestki z chili?
+
+Tak. Ostre substancje siedzą zwłaszcza w jasnych przegrodach papryczki. Po ich usunięciu danie może być łagodniejsze.
+
+### Czy chrzan musi być w słoiku?
+
+Nie. Ogórki można przyprawić samym chili, czosnkiem i koprem. Smak będzie wtedy nieco inny.
+
+### Czy chili sprawia, że ogórki dłużej się trzymają?
+
+Nie. Nie wolno z tego wywodzić dłuższej trwałości. Bezpieczeństwo zależy od całego sposobu przygotowania, zwłaszcza od fermentacji i wystarczającego ukwaszenia.
+
+### Czy ostre ogórki nadają się na zimowe przetwory?
+
+Opisane tu krótkie kiszenie nie jest sprawdzoną instrukcją trwałego wekowania. Do tego potrzebna jest osobna, zweryfikowana receptura.', 'Ogórki małosolne ostre – ogórki z chili', 'Ogórki małosolne ostre: poznaj polskie ogórki z chili, czosnkiem, koprem i chrzanem. Ze składnikami, przygotowaniem i wskazówkami do kiszenia.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-ogorki-malosolne-ostre';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 0, 1000, 'g', 'g', 'Feste Gurken', 'Twarde ogórki', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 1, 1000, 'ml', 'ml', 'Kaltes Wasser', 'Zimna woda', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 2, 20, 'g', 'g', 'Unjodiertes Salz', 'Sól niejodowana', 'spices', 'Kein Jodsalz', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 3, 5, 'Zehen', 'ząbki', 'Knoblauch', 'Czosnek', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 4, 3, 'Dolden', 'kwiatostany', 'Dill', 'Koper', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 5, 2, 'Stück', 'szt.', 'Chilischoten', 'Papryczki chili', 'produce', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 6, 30, 'g', 'g', 'Meerrettichwurzel', 'Korzeń chrzanu', 'produce', 'Polenladen', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 0, 1000, 'g', 'g', 'Frische Einlegegurken', 'Świeże, jędrne ogórki gruntowe', 'produce', 'Klein und fest. Weiche oder beschädigte Gurken aussortieren.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 1, 1000, 'ml', 'ml', 'Wasser', 'Woda', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 2, 20, 'g', 'g', 'Unjodiertes Salz', 'Sól niejodowana', 'spices', 'Kein Jodsalz. Bisherige Rezeptmenge, fachlich noch nicht geprüft.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 3, 5, 'Stück', 'szt.', 'Knoblauchzehen', 'Ząbki czosnku', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 4, 3, 'Stück', 'szt.', 'Dilldolden', 'Baldachy kopru', 'produce', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 5, 2, 'Stück', 'szt.', 'Frische Chilischoten', 'Świeże papryczki chili', 'produce', '1–2 Stück je nach Schärfe. Nach dem Schneiden Hände waschen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-ogorki-malosolne-ostre', 6, 30, 'g', 'g', 'Frische Meerrettichwurzel', 'Świeży korzeń chrzanu', 'produce', 'Traditionelle Würze, nicht zwingend. Oft im Polenladen.', null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-ogorki-malosolne-ostre';
-insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-ogorki-malosolne-ostre', 'region-malopolska'), ('recipe-ogorki-malosolne-ostre', 'occasion-grill'), ('recipe-ogorki-malosolne-ostre', 'technique-kiszenie'), ('recipe-ogorki-malosolne-ostre', 'category-eingelegt'), ('recipe-ogorki-malosolne-ostre', 'category-vegetarisch'), ('recipe-ogorki-malosolne-ostre', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
+insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-ogorki-malosolne-ostre', 'occasion-grill'), ('recipe-ogorki-malosolne-ostre', 'technique-kiszenie'), ('recipe-ogorki-malosolne-ostre', 'category-eingelegt'), ('recipe-ogorki-malosolne-ostre', 'category-vegetarisch'), ('recipe-ogorki-malosolne-ostre', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 -- recipe:recipe-ogorki-malosolne-miod
 insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-ogorki-malosolne-miod', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-ogorki-malosolne-miod/73217c93-afb6-4a38-8c74-0c8e9ec429f4.webp', 20, 0, 6, null, 'family-ogorki-malosolne', '{"de":"Mit Honig","pl":"z miodem"}'::jsonb, 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-ogorki-malosolne-miod/73217c93-afb6-4a38-8c74-0c8e9ec429f4.webp', array['post-kiszenie', 'post-ferment-glaeser', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
 insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-ogorki-malosolne-miod', 'de', 'Ogórki małosolne mit Honig', 'honig', 'Die Linie mit Honig rundet dieselbe kurze Gärzeit mit einem Löffel Honig und Senfkörnern ab, dadurch wird die Säure milder und runder, ohne dass daraus ein Essigglas wird.', '[{"text":"Frische, feste Gurken waschen und die Enden anschneiden, dann mit Knoblauch, Dill und einem Teelöffel Senfkörnern in ein großes Glas schichten.","tip":"Die Basis bleibt genau die der [klassischen Version](/de/rezepte/ogorki-malosolne/klassisch), der Honig kommt in die Lake und nicht als Glasur über die Gurken, mehr zur Technik erklärt der [Kiszenie-Guide](/de/blog/kiszenie-guide)."},{"text":"Für die Lake 1 Liter kaltes Wasser mit 20 g unjodiertem Salz und 1 Esslöffel flüssigem Honig gut verrühren, bis sich alles löst, die Gurken vollständig damit bedecken und 24 bis 48 Stunden bei Zimmertemperatur stehen lassen.","tip":"Ein Esslöffel Honig reicht völlig, mehr macht die Lake klebrig und lässt sie unruhiger gären, danach gehört das Glas in jedem Fall in den Kühlschrank."},{"text":"Kosten, kühlen und innerhalb von wenigen Tagen aufessen, am besten zu kaltem Aufschnitt oder Braten, bei Schimmel gehört das ganze Glas in den Müll.","tip":"Wer es lieber scharf mag, findet die Linie mit [Chili](/de/rezepte/ogorki-malosolne/scharf), die essiggesäuerten Verwandten heißen [Ogórki konserwowe](/de/rezepte/ogorki-konserwowe)."}]'::jsonb, 'Ogórki małosolne mit Honig, die runde, leicht süße Linie der Małosolne, mit einem Löffel Honig in der milden Lake. Ein Löffel Honig in der Lake ist ein alter Trick aus Wielkopolska, der schon bei den lange gegorenen [Ogórki kiszone](/de/rezepte/ogorki-kiszone) die Säure abrundet, und bei den kurz gezogenen [Ogórki małosolne](/de/rezepte/ogorki-malosolne) wirkt er genauso, nur schneller spürbar, weil die Gärzeit hier nur ein bis drei Tage beträgt. Honig liefert zusätzlichen Zucker, den die Milchsäurebakterien neben dem natürlichen Zucker der Gurke verstoffwechseln, dadurch wirkt die entstehende Säure runder und weniger scharf, ohne dass die Gurke dabei tatsächlich süß schmeckt, der Zucker wird im kurzen Zeitfenster größtenteils mitvergoren. Wichtig ist die Menge, ein einzelner Esslöffel auf einen Liter Lake reicht völlig, mehr Honig kann die empfindliche Balance aus Milchsäurebakterien und wilden Hefen kippen und die Lake unruhig schäumen lassen statt sie nur milder zu machen.

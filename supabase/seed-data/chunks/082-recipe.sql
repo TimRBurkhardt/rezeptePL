@@ -3,48 +3,175 @@
 begin;
 
 -- recipe:recipe-biala-kielbasa
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-biala-kielbasa', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-biala-kielbasa/6f6f246e-9e55-42ae-99a6-94384e3bdd66.webp', 10, 35, 4, null, null, '{}'::jsonb, '', array['post-kielbasa-arten', 'post-wielkanoc', 'post-zakwas-zurek', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'de', 'Biała kiełbasa', 'biala-kielbasa', 'Helle, frische Weißwurst schonend gegart, klassisch zu Ostern mit Meerrettich und Senf oder in Scheiben als Einlage für Żurek serviert.', '[{"text":"Die Biała kiełbasa aus dem Kühlschrank nehmen. Die Hülle prüfen, sie sollte frisch, blassrosa bis grauweiß sein und nicht stark geräuchert oder dunkelbraun wirken. Bei Bedarf in Portionen teilen, ohne die Hülle unnötig aufzuschlitzen.","tip":"Einkauf und Qualitätslesen erklärt der Beitrag zum [Polenladen](/de/blog/polenladen-einkaufen). Welche Wurst wofür geeignet ist, steht ausführlich im [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), hier geht es nur ums Kochen."},{"text":"Einen Topf mit Wasser oder leichter Brühe aufsetzen und knapp unter den Siedepunkt erhitzen, ohne dass es sprudelnd kocht. Optional ein Lorbeerblatt und ein paar Pfefferkörner mitgeben."},{"text":"Die Wurst einlegen und 20 bis 30 Minuten bei kleiner Hitze gar ziehen lassen, bis sie durch ist. Zu starkes Kochen lässt die Hülle platzen und das Fleisch trocken werden.","tip":"Als Żurek-Einlage die Wurst separat gar ziehen oder erst spät in die Suppe geben, mehr dazu im Rezept für [Żurek](/de/rezepte/zurek). Die Zakwas-Basis dafür erklärt der [Zakwas-Guide](/de/blog/zakwas-zurek)."},{"text":"Für die Ofen-Variante die Wurst bei 180 Grad 15 bis 20 Minuten backen, bis die Oberfläche leicht Farbe annimmt, aber hell bleibt, ganz ohne den Grill-Char einer dunklen Rauchwurst."},{"text":"Heiß mit Meerrettich, Senf und Brot servieren, oder in Scheiben zu [Żurek](/de/rezepte/zurek) geben.","tip":"Für den Osterrahmen bleibt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan) der eigentliche Menü-Artikel, hier geht es nur um das Kochen der Wurst selbst."}]'::jsonb, 'Biała kiełbasa, mild, fleischig, nach Majoran und frischer Wurst, hell und festlich. Der Legende nach erfand der Münchner Wirt Sepp Moser die Weißwurst 1857 aus der Not heraus, weil ihm für die geplanten Kalbsbratwürste die dünnen Schafsdärme ausgingen und er auf dickere Schweinedärme ausweichen musste. Weil er befürchtete, diese würden beim Braten platzen, brühte er die Würste stattdessen nur in heißem Wasser, ein Zufall, der zum bayerischen Klassiker wurde. Die polnische Biała kiełbasa geht auf diese deutsche Idee zurück, entwickelte aber schon im 17. Jahrhundert in Wielkopolska, also Großpolen, eine eigene, kräftigere Linie mit Knoblauch, Majoran und Pfeffer, erstmals schriftlich belegt in Maria Śleżańskas Kochbuch von 1904 und erwähnt in der Kronika Miasta Poznania, wo sie zum feierlichen Osterfrühstück des ausgehenden 19. Jahrhunderts gehörte, dort sogar mit Zwiebeln und Wacholder überbacken. Sie ist keine Blutwurst wie [Kaszanka](/de/rezepte/kaszanka) und keine dunkle Rauch- oder Grillwurst, sondern eine helle, milde Frischwurst, die vor allem zu Ostern gegessen wird, oft als Einlage in [Żurek](/de/rezepte/zurek). Arten und Qualitätsmerkmale von Wurst insgesamt bündelt das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten).
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-biala-kielbasa', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-biala-kielbasa/6f6f246e-9e55-42ae-99a6-94384e3bdd66.webp', 10, 0, 4, null, null, '{}'::jsonb, '', array['post-kielbasa-arten', 'post-wielkanoc', 'post-zakwas-zurek', 'post-polenladen']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'de', 'Biała kiełbasa – Polnische Weißwurst richtig zubereiten', 'biala-kielbasa', 'Rohe polnische Weißwurst bei etwa 80–85 °C schonend brühen. Richtwert 20–30 Minuten, je nach Dicke. Im Inneren mindestens 70 °C für 2 Minuten.', '[{"text":"Verwende rohe, ungeräucherte Biała kiełbasa, die zum Brühen vorgesehen ist. Prüfe Verpackung, Verbrauchsdatum und Kühlkette. Die Farbe allein ist kein Frischenachweis. Bis zur Zubereitung bleibt die Wurst gekühlt.","tip":"Einkauf im [Polenladen](/de/blog/polenladen-einkaufen). Helle und geräucherte Wurst unterscheidet das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten)."},{"text":"Gib 1,5 Liter Wasser oder leichte, möglichst salzarme Brühe in einen großen Topf. Füge 1 Lorbeerblatt, 6 schwarze Pfefferkörner und nach Wunsch 2 Pimentkörner hinzu. Erhitze die Flüssigkeit auf ungefähr 80–85 °C. Sie soll heiß sein, aber nicht sprudelnd kochen."},{"text":"Lege die rohen Würste vorsichtig hinein. Sie müssen vollständig bedeckt sein. Halte die Flüssigkeit mit geringer Hitze bei etwa 80–85 °C. Als Richtwert etwa 20–30 Minuten gar ziehen lassen. Die Zeit hängt von Dicke und Ausgangstemperatur ab. Stich die Hüllen nicht unnötig ein."},{"text":"Miss die Temperatur im Inneren einer möglichst dicken Wurst mit einem Lebensmittelthermometer. Rohe Wurst muss an allen Stellen mindestens 70 °C für 2 Minuten erreichen. Ist das noch nicht der Fall, weiter garen und erneut messen. Farbe und Uhrzeit allein reichen nicht."},{"text":"Nimm die Würste vorsichtig heraus und lass sie kurz abtropfen. Die Hülle soll möglichst unbeschädigt bleiben."},{"text":"Serviere die Biała kiełbasa heiß mit Meerrettich oder Senf und Bauernbrot oder Roggenbrot. Dazu passen gekochte Eier und weitere Ostergerichte.","tip":"Zum Osterfrühstück passt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). In [Żurek](/de/rezepte/zurek) muss rohe Wurst vollständig durchgaren, separat oder in der Suppe."}]'::jsonb, '## Was ist Biała kiełbasa?
 
-## Einkaufen und kochen
+Biała kiełbasa ist eine traditionelle polnische Weißwurst, die besonders zu Ostern auf den Tisch kommt. Sie besteht typischerweise aus Schweinefleisch und ist mit Knoblauch, Majoran, Salz und Pfeffer gewürzt. Anders als viele geräucherte polnische Wurstsorten bleibt sie hell. Der Geschmack ist mild-würzig und passt zu Meerrettich, Senf und frischem Brot.
 
-Frische Biała kiełbasa erkennst du im [Polenladen](/de/blog/polenladen-einkaufen) an der blassrosa bis grauweißen Farbe, einer kurzen Zutatenliste und lückenloser Kühlkette, ohne stechenden Kunstrauchgeruch. Dunkle Grill- oder Rauchwurst ist für dieses Rezept die falsche Wahl. Meerrettich, Senf und Brot bekommst du im Supermarkt. Welche Wurstsorten wofür stehen, erklärt weiter das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), für ein ganzes Żurek-Wochenende brauchst du zusätzlich Zakwas laut [Zakwas-Guide](/de/blog/zakwas-zurek).
+In Polen gibt es rohe und vorgebrühte Ware. Für die Zubereitung zählt, welche Wurst du gekauft hast. Dieses Rezept zeigt, wie du rohe Biała kiełbasa schonend im heißen Wasser garst, ohne sie sprudelnd zu kochen. Den Rahmen für das Osterfrühstück setzt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). Welche helle Wurst sich von geräucherter Grillwurst unterscheidet, steht im [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten).
 
-Die Wurst unter dem Siedepunkt gar ziehen lassen, so bleibt die Hülle ganz und das Innere saftig, während sprudelndes Kochen sie platzen und austrocknen lässt. Im Ofen reicht ein leichtes Anfärben, die Wurst soll hell bleiben und keinen Smokehouse-Char bekommen. Als Einlage für [Żurek](/de/rezepte/zurek) entweder separat garen oder erst spät in die Suppe geben, damit sie nicht zerfällt. Rohe Ware immer vollständig durchgaren und Schneidebretter danach von anderen Zutaten trennen. Die eigentliche Suppentechnik und der Ansatz bleiben bei Żurek und dem [Zakwas-Guide](/de/blog/zakwas-zurek).
+## Zutaten
 
-In Deutschland wird Biała kiełbasa oft zum Muss-Einkauf vor Ostern, weil die Regale im [Polenladen](/de/blog/polenladen-einkaufen) rechtzeitig vor dem Feiertag knapp werden. Kinder dürfen Senf und Meerrettich aussuchen, am heißen Topf übernehmen Erwachsene. Wer parallel [Żurek](/de/rezepte/zurek) plant, sollte den Speiseplan nicht überladen, den zeitlichen Rahmen dafür setzt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan). Fragen zu Wurstsorten beantwortet weiterhin das Lexikon, nicht dieses Rezept.
+Für 4 Portionen: 800 g rohe polnische Weißwurst, etwa 4 bis 6 Würste, 1,5 Liter Wasser oder leichte, möglichst salzarme Brühe, 1 Lorbeerblatt, 6 schwarze Pfefferkörner und nach Wunsch 2 Pimentkörner. Zum Servieren 4 EL Meerrettich oder Senf und 4 Scheiben Bauernbrot oder Roggenbrot.
 
-## Am Tisch
+Die Wurst bekommst du im [Polenladen](/de/blog/polenladen-einkaufen). Achte auf eine unbeschädigte Verpackung, das Verbrauchsdatum und eine eingehaltene Kühlkette. Die Farbe allein ist kein Frischenachweis.
 
-Klassisch mit Meerrettich, Senf und Brot, oder in Scheiben im Teller [Żurek](/de/rezepte/zurek). Am Osterbuffet passt sie laut [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan), der als eigener Menü-Artikel den Rahmen liefert, während hier nur das Kochen der Wurst behandelt wird. Verwechsle sie nicht mit der gebratenen [Kaszanka](/de/rezepte/kaszanka). Reste kühl stellen und am nächsten Tag entweder in der Suppe oder kurz erwärmt mit Brot verwenden.
+Du brauchst einen Topf und ein Lebensmittelthermometer, am besten mit dünnem Einstichfühler.
 
-Dunkle Grillwurst als „biała“ zu verkaufen führt in die Irre, denn die echte Version bleibt hell und mild. Zu starkes, sprudelndes Kochen lässt die Hülle platzen. Die Wurst wird gelegentlich mit der [Kaszanka](/de/rezepte/kaszanka) oder mit den Arten aus dem [Kiełbasa-Lexikon](/de/blog/kielbasa-arten) verwechselt, dabei behandelt dieses Rezept nur das Garen der hellen Frischwurst.
+## Garzeit und Temperatur
 
-Du kannst nur im Topf, nur im Ofen oder in Kombination garen, also kurz gar ziehen lassen und danach leicht nachbacken, gerne auch mit Zwiebeln im Ofen, ganz wie es die Poznańer Osterküche des 19. Jahrhunderts schon kannte. Die Einlage-Variante bleibt eng an [Żurek](/de/rezepte/zurek) gekoppelt, ihr dunkler Nachbar ist die [Kaszanka](/de/rezepte/kaszanka). Sorten und Qualitätsmerkmale beschreibt das [Kiełbasa-Arten-Lexikon](/de/blog/kielbasa-arten), zum Anlass passt der [Wielkanoc-Speiseplan](/de/blog/wielkanoc-speiseplan), zum Ansatz der [Zakwas-Guide](/de/blog/zakwas-zurek).', 'Biała kiełbasa Rezept | Weiße Wurst polnisch | Alemniam', 'Biała kiełbasa kochen oder backen: hell und schonend gegart, bilingual erklärt, als Ergänzung zum Kiełbasa-Arten-Lexikon.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'pl', 'Biała kiełbasa', 'biala-kielbasa', 'Świeża biała kiełbasa delikatnie ugotowana, klasycznie na wielkanocnym talerzu z chrzanem i musztardą albo w plastrach jako dodatek do żurku.', '[{"text":"Wyjmij białą kiełbasę z lodówki. Sprawdź osłonkę, powinna być świeża, bladoróżowa do szarobiałej, a nie mocno wędzona ani ciemnobrązowa. W razie potrzeby podziel na porcje, bez zbędnego nacinania osłonki.","tip":"O zakupach i jakości opowiada wpis o [sklepie polskim](/pl/blog/sklep-polski-zakupy). Która kiełbasa do czego pasuje, znajdziesz w [leksykonie rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), tu chodzi tylko o gotowanie."},{"text":"Zagotuj wodę lub lekki bulion prawie do wrzenia, bez gwałtownego bulgotania. Opcjonalnie dodaj liść laurowy i kilka ziaren pieprzu."},{"text":"Włóż kiełbasę i gotuj 20 do 30 minut na małym ogniu, aż będzie gotowa. Zbyt mocne gotowanie pęka osłonkę i suszy mięso.","tip":"Jako dodatek do żurku gotuj kiełbasę osobno albo włóż ją późno do zupy, więcej w przepisie na [żurek](/pl/rezepte/zurek). Zakwas do niego opisuje [przewodnik po zakwasie](/pl/blog/zakwas-na-zurek)."},{"text":"W wersji piekarnikowej piecz kiełbasę w 180 stopniach przez 15 do 20 minut, aż powierzchnia lekko się zarumieni, ale zostanie jasna, bez grillowego przypalenia jak przy ciemnej wędzonce."},{"text":"Podawaj gorącą z chrzanem, musztardą i chlebem, albo w plastrach do [żurku](/pl/rezepte/zurek).","tip":"Kontekst świąteczny opisuje osobno [menu wielkanocne](/pl/blog/menu-wielkanocne), tu w centrum zostaje tylko gotowanie samej kiełbasy."}]'::jsonb, 'Biała kiełbasa, łagodna, mięsna, z majerankiem i świeżą kiełbasą, jasna i świąteczna. Według legendy monachijski karczmarz Sepp Moser wynalazł białą kiełbasę w 1857 roku z konieczności, bo zabrakło mu cienkich jelit baranich do planowanych kiełbasek cielęcych i musiał sięgnąć po grubsze jelita wieprzowe. Obawiając się, że pękną podczas pieczenia, zaparzył je zamiast tego we wrzątku, przypadek, który stał się bawarskim klasykiem. Polska biała kiełbasa nawiązuje do tego niemieckiego pomysłu, ale już w XVII wieku w Wielkopolsce wykształciła własną, bardziej wyrazistą linię z czosnkiem, majerankiem i pieprzem, po raz pierwszy spisaną w książce kucharskiej Marii Śleżańskiej z 1904 roku i wspomnianą w Kronice Miasta Poznania, gdzie należała do uroczystego śniadania wielkanocnego końca XIX wieku, tam nawet zapiekana z cebulą i jałowcem. To nie kaszanka, [kaszanka](/pl/rezepte/kaszanka), i nie ciemna wędzona lub grillowa kiełbasa, lecz jasna, łagodna kiełbasa świeża, jedzona przede wszystkim na Wielkanoc, często jako dodatek do [żurku](/pl/rezepte/zurek). Rodzaje i cechy jakościowe wędlin opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy).
+Die Vorbereitung dauert etwa 10 Minuten. Die Flüssigkeit soll ungefähr 80–85 °C heiß sein und nicht sprudelnd kochen. Als Richtwert ziehen die Würste etwa 20–30 Minuten. Die Zeit hängt von Dicke und Ausgangstemperatur ab.
 
-## Zakupy i gotowanie
+Entscheidend ist die Temperatur im Inneren: mindestens 70 °C an allen Stellen für 2 Minuten. Diese Angabe folgt der Empfehlung des Bundesinstituts für Risikobewertung für ausreichend erhitzte Speisen. Eine Uhrzeit allein zeigt nicht, dass die Wurst durch ist.
 
-Świeżą białą kiełbasę w [sklepie polskim](/pl/blog/sklep-polski-zakupy) poznasz po bladoróżowej do szarobiałej barwie, krótkim składzie i nieprzerwanym łańcuchu chłodniczym, bez ostrego zapachu sztucznego dymu. Ciemna grillowa lub wędzona kiełbasa to zła linia pod ten przepis. Chrzan, musztardę i chleb kupisz w markecie. Które rodzaje do czego pasują, wyjaśnia [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), a na cały żurkowy weekend potrzebny będzie jeszcze zakwas według [przewodnika po zakwasie](/pl/blog/zakwas-na-zurek).
+## Biała kiełbasa zubereiten
 
-Kiełbasę gotuj poniżej wrzenia, wtedy osłonka zostaje cała, a środek soczysty, podczas gdy gwałtowne gotowanie ją pęka i suszy mięso. W piekarniku wystarczy lekkie zarumienienie, kiełbasa ma zostać jasna, bez efektu wędzarni. Jako dodatek do [żurku](/pl/rezepte/zurek) gotuj ją osobno albo dodaj późno do zupy, żeby się nie rozpadła. Surową kiełbasę zawsze dogotuj do końca, a deski po niej oddziel od innych składników. Sama technika zupy i zakwasu zostaje przy żurku i [przewodniku po zakwasie](/pl/blog/zakwas-na-zurek).
+Verwende rohe, ungeräucherte Biała kiełbasa, die zum Brühen vorgesehen ist. Bis zur Zubereitung bleibt sie gekühlt.
 
-W Niemczech biała kiełbasa to często zakup obowiązkowy przed Wielkanocą, bo półki w [sklepie polskim](/pl/blog/sklep-polski-zakupy) pustoszeją wcześnie przed świętem. Dzieci mogą wybierać musztardę i chrzan, przy gorącym garnku pomagają dorośli. Kto planuje równolegle [żurek](/pl/rezepte/zurek), niech nie przeciąża menu, ramy czasowe daje [menu wielkanocne](/pl/blog/menu-wielkanocne). Pytania o rodzaje kiełbasy wciąż należą do leksykonu, nie do tego przepisu.
+Gib Wasser oder leichte Brühe in einen ausreichend großen Topf. Füge Lorbeerblatt, Pfefferkörner und nach Wunsch Piment hinzu. Erhitze die Flüssigkeit auf ungefähr 80–85 °C.
 
-## Przy stole
+Lege die rohen Würste vorsichtig hinein. Sie müssen vollständig bedeckt sein. Halte die Temperatur mit geringer Wärmezufuhr. Stich die Hüllen nicht unnötig ein, damit möglichst wenig Fleischsaft austritt.
 
-Klasycznie z chrzanem, musztardą i chlebem, albo w plastrach w [żurku](/pl/rezepte/zurek). Na wielkanocnym stole pasuje według [menu wielkanocnego](/pl/blog/menu-wielkanocne), które jako osobny artykuł daje ramę święta, tu w centrum zostaje tylko gotowanie samej kiełbasy. Nie myl jej ze smażoną [kaszanką](/pl/rezepte/kaszanka). Resztki schłodź, a nazajutrz wykorzystaj w zupie albo krótko podgrzej z chlebem.
+Miss die Temperatur im Inneren einer möglichst dicken Wurst. Ist 70 °C für zwei Minuten noch nicht erreicht, lass sie weiter im heißen Wasser ziehen und miss erneut. Verlasse dich nicht auf die Farbe und nicht allein auf die bisher verstrichene Zeit.
 
-Sprzedawanie ciemnej kiełbasy grillowej jako białej wprowadza w błąd, bo prawdziwa wersja pozostaje jasna i łagodna. Zbyt mocne, gwałtowne gotowanie pęka osłonkę. Kiełbasę czasem myli się z [kaszanką](/pl/rezepte/kaszanka) albo z rodzajami z [leksykonu kiełbasy](/pl/blog/rodzaje-kielbasy), choć ten przepis dotyczy wyłącznie gotowania jasnej kiełbasy świeżej.
+Nimm die Würste vorsichtig heraus und lass sie kurz abtropfen. Serviere sie heiß mit Meerrettich, Senf und Brot. Dazu passen gekochte Eier und weitere Ostergerichte.
 
-Możesz gotować tylko w garnku, tylko w piekarniku, albo połączyć oba sposoby, czyli krótko ugotować i potem lekko dopiec, chętnie z cebulą w piekarniku, tak jak robiono to już w poznańskiej kuchni wielkanocnej XIX wieku. Wariant dodatkowy zostaje ściśle powiązany z [żurkiem](/pl/rezepte/zurek), jej ciemnym sąsiadem jest [kaszanka](/pl/rezepte/kaszanka). Rodzaje i jakość opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy), do okazji pasuje [menu wielkanocne](/pl/blog/menu-wielkanocne), do zakwasu [przewodnik po zakwasie](/pl/blog/zakwas-na-zurek).', 'Biała kiełbasa przepis | Gotowanie i pieczenie | Alemniam', 'Biała kiełbasa: gotowanie lub pieczenie, jasna i delikatna. Dwujęzycznie, jako uzupełnienie leksykonu rodzajów kiełbasy.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+## Rohe oder vorgebrühte Weißwurst
+
+Rohe Biała kiełbasa enthält Fleisch, das noch nicht durchgegart ist. Sie muss vor dem Verzehr vollständig erhitzt werden. Dieses Rezept gilt für diese Variante.
+
+Vorgebrühte Weißwurst wurde schon bei der Herstellung erhitzt. Ob sie verzehrfertig ist oder noch erhitzt werden muss, steht auf der Verpackung. Die Anleitung für rohe Wurst solltest du nicht ungeprüft auf jedes vorgebrühte Produkt übertragen.
+
+## Warum nicht sprudelnd kochen?
+
+In stark kochendem Wasser kann sich die Hülle zusammenziehen oder platzen. Fleischsaft und Fett treten dann aus. Schonendes Erhitzen gart gleichmäßiger. Trotzdem muss auch das Innere heiß genug werden.
+
+## Was passt dazu?
+
+Frisch geriebener Meerrettich, mittelscharfer oder körniger Senf, Roggenbrot oder Bauernbrot und gekochte Eier. [Ćwikła](/de/rezepte/cwikla) ist Rote Bete mit Meerrettich. In [Żurek](/de/rezepte/zurek) ist die Weißwurst eine beliebte Einlage. Rohe Wurst muss dabei vollständig durchgaren. Du kannst sie separat garen und in Scheiben in die Suppe geben.
+
+## Im Ofen
+
+Biała kiełbasa mit Zwiebeln und Majoran wird oft im Ofen gegart. Das ist eine andere Zubereitung, mit eigener Form, eigener Flüssigkeit und eigener Garzeit. Diese Seite beschreibt sie nicht. Auch im Ofen muss rohe Wurst im Inneren ausreichend durchgaren. Eine pauschale kurze Backzeit ohne Thermometer ist dafür kein Garmerkmal.
+
+## Aufbewahren
+
+Rohe Weißwurst lagerst du nach Verbrauchsdatum und Kühlhinweis auf der Verpackung. Gegarte Reste schnell abkühlen, abgedeckt in den Kühlschrank und innerhalb von zwei bis drei Tagen verbrauchen. Beim erneuten Servieren wieder ausreichend erhitzen.
+
+Einfrieren geht, sofern die Verpackung nichts anderes sagt. Möglichst frisch und gut verpackt einfrieren, im Kühlschrank auftauen und danach ausreichend erhitzen.
+
+## Häufige Fragen
+
+### Wie lange muss rohe Biała kiełbasa garen?
+
+Je nach Dicke etwa 20–30 Minuten im heißen Wasser. Entscheidend ist, dass das Innere mindestens 70 °C für zwei Minuten erreicht.
+
+### Ist Biała kiełbasa dasselbe wie Münchner Weißwurst?
+
+Nein. Beide sind helle Würste. Fleisch, Gewürze, Herstellung und Tradition unterscheiden sich. Eine direkte Abstammung der polnischen Wurst von der Münchner Weißwurst lässt sich hier nicht belegen und wird nicht behauptet.
+
+### Kann ich Biała kiełbasa in Żurek geben?
+
+Ja. Rohe Wurst muss in der Suppe vollständig durchgaren. Oder du garst sie separat und gibst sie danach in Scheiben dazu.
+
+### Warum platzt die Hülle?
+
+Stark kochendes Wasser, eine beschädigte Hülle oder Druck von innen können dazu beitragen. Schonendes Erhitzen verringert das Risiko. Es garantiert keine heile Hülle.
+
+### Muss man die rohe Wurst vor dem Brühen einstechen?
+
+Nicht grundsätzlich. Manche Rezepte stechen fein ein, andere lassen die Hülle ganz, damit weniger Saft austritt. Hier bleibt die Hülle möglichst unbeschädigt.
+
+### Kann man Biała kiełbasa einfrieren?
+
+Ja, wenn der Hersteller nichts anderes angibt. Im Kühlschrank auftauen und vor dem Essen ausreichend erhitzen.
+', 'Biała kiełbasa – Polnische Weißwurst zubereiten', 'Biała kiełbasa richtig zubereiten: Polnische Weißwurst schonend brühen, mit Meerrettich und Senf servieren. Mit Temperatur, Garzeit und Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-biala-kielbasa', 'pl', 'Biała kiełbasa parzona – jak ugotować ją, żeby była soczysta?', 'biala-kielbasa', 'Surową białą kiełbasę parz w wodzie około 80–85 °C. Orientacyjnie 20–30 minut, zależnie od grubości. W środku minimum 70 °C przez 2 minuty.', '[{"text":"Do tego przepisu wybierz surową, niewędzoną białą kiełbasę przeznaczoną do parzenia. Sprawdź termin przydatności, opakowanie i chłodzenie. Do czasu przygotowania trzymaj kiełbasę w lodówce. Sam kolor nie potwierdza świeżości.","tip":"Zakupy w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Czym jasna kiełbasa różni się od wędzonej, opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy)."},{"text":"Do dużego garnka wlej 1,5 litra wody lub lekkiego wywaru. Dodaj 1 liść laurowy, 6 ziaren czarnego pieprzu i opcjonalnie 2 ziarna ziela angielskiego. Podgrzej płyn do około 80–85 °C. Woda ma być gorąca, ale nie może gwałtownie wrzeć."},{"text":"Ostrożnie włóż surową kiełbasę do garnka. Wszystkie pętka mają być całkowicie zanurzone. Utrzymuj około 80–85 °C, regulując moc palnika. Orientacyjnie parz 20–30 minut. Czas zależy od grubości i temperatury początkowej. Nie nakłuwaj osłonek bez wyraźnej potrzeby."},{"text":"Termometrem kuchennym zmierz temperaturę w najgrubszej części. Surowa kiełbasa ma w środku osiągnąć minimum 70 °C przez 2 minuty, we wszystkich miejscach. Jeśli tak nie jest, parz dalej i zmierz ponownie. Nie oceniaj gotowości wyłącznie po kolorze albo po czasie."},{"text":"Gotową kiełbasę wyjmij ostrożnie i odsącz. Podczas wyjmowania nie przekłuwaj osłonki."},{"text":"Podawaj białą kiełbasę na gorąco z chrzanem lub musztardą i chlebem żytnim albo wiejskim. Pasuje też do jajek na twardo i tradycyjnych potraw wielkanocnych.","tip":"Ramy stołu opisuje [menu wielkanocne](/pl/blog/menu-wielkanocne). Do [żurku](/pl/rezepte/zurek) surowa kiełbasa musi być całkowicie ugotowana, osobno albo w zupie."}]'::jsonb, '## Biała kiełbasa, tradycyjny polski przysmak
+
+Biała kiełbasa to jedna z najbardziej charakterystycznych potraw polskiej kuchni wielkanocnej. Przygotowuje się ją najczęściej z mięsa wieprzowego, czosnku, majeranku, soli i pieprzu. W odróżnieniu od kiełbas wędzonych ma jasny kolor i delikatniejszy, wyrazisty smak z czosnkiem i majerankiem.
+
+Najczęściej podaje się ją z chrzanem, musztardą i pieczywem. Jest też popularnym dodatkiem do [żurku](/pl/rezepte/zurek). Ramy świątecznego stołu opisuje [menu wielkanocne](/pl/blog/menu-wielkanocne).
+
+W sklepach jest biała kiełbasa surowa i parzona. Ten przepis dotyczy wersji surowej, która wymaga pełnej obróbki cieplnej. Słowo parzenie oznacza tu łagodne trzymanie kiełbasy w gorącej wodzie, a nie mocne gotowanie.
+
+## Składniki
+
+Na 4 porcje: 800 g surowej białej kiełbasy, około 4–6 pętek, 1,5 litra wody lub lekkiego wywaru, 1 liść laurowy, 6 ziaren czarnego pieprzu i opcjonalnie 2 ziarna ziela angielskiego. Do podania 4 łyżki chrzanu lub musztardy oraz 4 kromki chleba żytniego albo wiejskiego.
+
+Kiełbasę kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Sprawdź termin przydatności, opakowanie i chłodzenie. Sam kolor nie potwierdza świeżości. Do czasu przygotowania trzymaj kiełbasę w lodówce. Czym jasna kiełbasa różni się od wędzonej, opisuje [leksykon rodzajów kiełbasy](/pl/blog/rodzaje-kielbasy).
+
+## Czas i temperatura
+
+Przygotowanie zajmuje około 10 minut. Wodę podgrzej do około 80–85 °C. Nie może gwałtownie wrzeć. Orientacyjny czas parzenia to około 20–30 minut. Zależy od grubości kiełbasy i od tego, jak zimna była na początku.
+
+Surowa kiełbasa ma w środku osiągnąć minimum 70 °C i utrzymać tę temperaturę przez 2 minuty we wszystkich miejscach. Tę wartość przyjmujemy za kryterium pełnego ugotowania. Sam czas albo kolor tego nie zastępuje.
+
+## Jak parzyć białą kiełbasę
+
+Do przepisu wybierz surową, niewędzoną białą kiełbasę przeznaczoną do parzenia.
+
+Do dużego garnka wlej wodę lub lekki wywar. Dodaj liść laurowy, pieprz i opcjonalnie ziele angielskie. Podgrzej płyn do około 80–85 °C.
+
+Ostrożnie włóż kiełbasę. Wszystkie pętka mają być całkowicie zanurzone. Utrzymuj temperaturę, regulując moc palnika. Nie nakłuwaj osłonek bez wyraźnej potrzeby.
+
+Termometrem kuchennym zmierz temperaturę w najgrubszej części. Jeśli jest niższa niż 70 °C albo nie utrzymuje się przez dwie minuty, parz dalej i zmierz ponownie.
+
+Gotową kiełbasę wyjmij ostrożnie i odsącz. Podawaj na gorąco z chrzanem, musztardą i pieczywem. Pasuje też do jajek na twardo.
+
+## Surowa a parzona
+
+Biała kiełbasa surowa nie przeszła pełnej obróbki cieplnej. Przed jedzeniem trzeba ją ugotować albo upiec tak, aby środek był wystarczająco gorący.
+
+Biała kiełbasa parzona została podgrzana już przy produkcji. Dalsze przygotowanie zależy od opakowania i zaleceń producenta. Sposobu dla kiełbasy surowej nie przenoś bez sprawdzenia na każdy produkt parzony.
+
+## Dlaczego nie gotować we wrzątku?
+
+Gwałtowne gotowanie może pękać osłonki i wypuszczać soki. Parzenie w kontrolowanej temperaturze ogrzewa mięso delikatniej. Nie zwalnia to ze sprawdzenia, czy surowa kiełbasa jest w środku ugotowana.
+
+## Z czym podawać?
+
+Chrzan tarty, musztarda, chleb żytni, jajka na twardo i [ćwikła](/pl/rezepte/cwikla). Do żurku na zakwasie biała kiełbasa pasuje, jeśli surowa sztuka zostanie w zupie całkowicie ugotowana albo wcześniej osobno doparzona i pokrojona.
+
+## Czy można upiec?
+
+Biała kiełbasa pieczona z cebulą, majerankiem i musztardą to osobne danie. Potrzebuje własnych proporcji i własnego opisu pieczenia. Ta strona go nie podaje. Również w piekarniku surowa kiełbasa musi osiągnąć bezpieczną temperaturę w środku. Krótki czas bez termometru nie jest znakiem, że jest gotowa.
+
+## Przechowywanie
+
+Surową kiełbasę trzymaj według terminu i zaleceń na opakowaniu. Po ugotowaniu szybko schłodź resztki, przykryj i włóż do lodówki. Najlepiej zużyj je w ciągu dwóch do trzech dni. Przed ponownym podaniem dokładnie podgrzej.
+
+Mrożenie jest możliwe, jeśli producent nie podaje innego zalecenia. Rozmrażaj w lodówce, a przed podaniem ugotuj.
+
+## Najczęstsze pytania
+
+### Ile czasu parzyć surową białą kiełbasę?
+
+Orientacyjnie około 20–30 minut. Liczy się temperatura w środku, bo czas zależy od grubości.
+
+### W jakiej temperaturze parzyć?
+
+Do łagodnego parzenia użyj wody około 80–85 °C. W środku surowej kiełbasy ma być minimum 70 °C przez 2 minuty.
+
+### Czy surową białą kiełbasę można dać od razu do żurku?
+
+Tak, jeśli w zupie zostanie całkowicie ugotowana. Możesz też ugotować ją osobno, pokroić i dodać do gotowej zupy.
+
+### Czy biała kiełbasa i niemiecka Weißwurst to to samo?
+
+Nie. Obie są jasne, ale różnią się tradycją, mięsem i przyprawami. Polska biała kiełbasa często ma wyraźny majeranek i czosnek. Nie twierdzimy tu, że jedna wywodzi się wprost z drugiej.
+
+### Czy można zamrozić surową białą kiełbasę?
+
+Tak, jeśli producent nie pisze inaczej. Rozmrażaj w lodówce i przed podaniem dokładnie ugotuj.
+', 'Biała kiełbasa – jak prawidłowo ją parzyć?', 'Biała kiełbasa parzona krok po kroku. Sprawdź temperaturę wody, czas parzenia surowej kiełbasy i sposoby podawania z chrzanem oraz musztardą.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-biala-kielbasa';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 0, 800, 'g', 'g', 'Biała kiełbasa (frische Weißwurst, ungeräuchert)', 'Biała kiełbasa (świeża, niewędzona)', 'polish', 'Im Polenladen auf blasse Farbe, Frische und Kühlkette achten, keine dunkle Grill- oder Rauchwurst', 'Eine gute frische, helle deutsche Bratwurst funktioniert auch, dann aber ehrlich als solche benennen, der Charakter kann milder sein', 'Dobra świeża jasna kiełbasa niemiecka też się nada, ale trzeba to uczciwie nazwać, smak może być łagodniejszy');
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 1, 1.5, 'l', 'l', 'Wasser oder leichte Brühe zum Garziehen', 'Woda lub lekki bulion do gotowania', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 2, 1, 'Stück', 'szt.', 'Lorbeerblatt (optional)', 'Liść laurowy (opcjonalnie)', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 3, 6, 'Körner', 'ziaren', 'Pfeffer ganz (optional)', 'Pieprz ziarnisty (opcjonalnie)', 'spices', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 4, 4, 'EL', 'łyżki', 'Meerrettich oder Senf zum Servieren', 'Chrzan lub musztarda do podania', 'pantry', 'Chrzan im Polenladen oder Meerrettich im Supermarkt erhältlich', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 5, 4, 'Scheiben', 'kromki', 'Brot zum Servieren', 'Chleb do podania', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 0, 800, 'g', 'g', 'Rohe polnische Weißwurst (Biała kiełbasa surowa)', 'Surowa biała kiełbasa', 'polish', 'Rohe, ungeräucherte Ware zum Brühen. Verpackung, Datum und Kühlkette prüfen. Farbe allein ist kein Frischenachweis.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 1, 1.5, 'l', 'l', 'Wasser oder leichte, möglichst salzarme Brühe', 'Woda lub lekki wywar', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 2, 1, 'Stück', 'szt.', 'Lorbeerblatt', 'Liść laurowy', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 3, 6, 'Körner', 'ziaren', 'Schwarze Pfefferkörner', 'Ziarna czarnego pieprzu', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 4, 2, 'Körner', 'ziarna', 'Pimentkörner, optional', 'Ziele angielskie, opcjonalnie', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 5, 4, 'EL', 'łyżki', 'Meerrettich oder Senf zum Servieren', 'Chrzan lub musztarda do podania', 'pantry', 'Chrzan im Polenladen oder Meerrettich im Supermarkt erhältlich', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-biala-kielbasa', 6, 4, 'Scheiben', 'kromki', 'Bauernbrot oder Roggenbrot', 'Chleb żytni lub wiejski', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-biala-kielbasa';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-biala-kielbasa', 'occasion-wielkanoc'), ('recipe-biala-kielbasa', 'occasion-niedziela'), ('recipe-biala-kielbasa', 'category-hauptgerichte'), ('recipe-biala-kielbasa', 'category-schnell') on conflict (recipe_id, cluster_id) do nothing;
 

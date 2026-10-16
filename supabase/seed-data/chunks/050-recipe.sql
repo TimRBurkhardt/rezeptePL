@@ -3,51 +3,192 @@
 begin;
 
 -- recipe:recipe-paczki
-insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-paczki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp', 120, 30, 16, null, null, '{}'::jsonb, '', array['post-paczek-technik', 'post-tlusty-czwartek', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'de', 'Pączki', 'paczki', 'Weiche Hefe-Pączki mit Füllung, der süße Klassiker für Tłusty Czwartek, bilingual erklärt für DE-Küchen.', '[{"text":"Hefe in lauwarmer Milch mit etwas Zucker auflösen und 10 Minuten gehen lassen, bis sie schäumt.","tip":"Die Milch sollte nur lauwarm sein, denn zu heiße Milch tötet die Hefe ab. Weitere Handgriffe zeigt die [Pączki-Technik](/de/blog/paczek-technik)."},{"text":"Mit Mehl, restlichem Zucker, Eiern, Butter und einer Prise Salz zu glattem, elastischem Teig kneten. Abgedeckt gehen lassen, bis er sich verdoppelt hat, etwa 60 bis 90 Minuten."},{"text":"Teig portionieren, flach drücken, je einen Teelöffel abgetropfte Füllung aus Rosenmarmelade oder Pflaumenmus einlegen, gut verschließen und zu Kugeln formen. Danach 20 bis 30 Minuten ein zweites Mal gehen lassen.","tip":"Die Füllung sollte nicht wässrig sein, sonst läuft sie beim Frittieren aus. Den Anlass dahinter erklärt der Beitrag zu [Tłusty Czwartek](/de/blog/tlusty-czwartek)."},{"text":"Fett auf 170 bis 180 Grad erhitzen und die Pączki portionsweise goldbraun frittieren, dabei wenden und danach auf Küchenpapier abtropfen lassen.","tip":"Teste zuerst eine kleine Charge, bevor du den ganzen Teig frittierst. Ein verwandtes, knuspriges Gebäck ohne Füllung sind [Faworki](/de/rezepte/faworki)."},{"text":"Noch warm mit Puderzucker bestäuben oder leicht glasieren und zum Kaffee servieren."}]'::jsonb, 'Pączki, weich, gefüllt, puderzuckerweiß am Fettdonnerstag. Pączki sind in Polen seit dem Mittelalter bekannt, ursprünglich aber als herzhafte Variante: frittierter Brotteig mit einem Stück Speck oder Wurst darin, den man Pampuchy oder Kreple nannte, und der umso besser galt, je fetter er war. Der Dichter Mikołaj Rej hielt schon 1567 fest, dass die einfacheren Stände Kreple backten und die reicheren Torten. Der Name Pączek stammt vom altslawischen pąk für Knospe, eine runde, pralle Form, die kurz davor ist aufzuplatzen, genau wie der Teigling in heißem Fett. Süß wurden die Krapfen erst im 16. und 17. Jahrhundert durch orientalische und französische Einflüsse, und unter der Herrschaft von August III. verfeinerten aus Frankreich mitgebrachte Köche den Teig so, dass er leichter, schwammiger und widerstandsfähiger wurde, wie der Chronist Jędrzej Kitowicz notierte. Weil Zucker und tierisches Fett lange teuer waren, galten Pączki über Jahrhunderte als kleiner Luxus, den man sich nur zu besonderen Anlässen leistete, allen voran am Tłusty Czwartek, dem letzten Donnerstag vor der Fastenzeit, an dem Fett, Zucker und Eier vor dem Verzicht aufgebraucht werden sollten. Traditionell werden sie mit Rosenblütenmarmelade oder Pflaumenmus gefüllt, während Berliner-Klischee und Chrust eine eigene Form und Technik behalten. Den Menü-Rahmen dieses Tages setzt [Tłusty Czwartek](/de/blog/tlusty-czwartek), Handgriffe für den Teig stehen im [Pączki-Technik-Guide](/de/blog/paczek-technik), und [Faworki](/de/rezepte/faworki) bleiben das verwandte, aber ungefüllte Fettgebäck desselben Tages.
+insert into public.recipes (id, status, cover_image, prep_minutes, cook_minutes, servings, video_url, family_id, variant_label, variant_image, related_post_ids) values ('recipe-paczki', 'published', 'https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-paczki/be50cfd6-63a9-423d-b088-3dedb5e6e93b.webp', 40, 0, 12, null, null, '{}'::jsonb, '', array['post-paczek-technik', 'post-tlusty-czwartek', 'post-polenladen', 'post-ersatzprodukte-de']::text[]) on conflict (id) do update set status = excluded.status, cover_image = excluded.cover_image, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, servings = excluded.servings, video_url = excluded.video_url, family_id = excluded.family_id, variant_label = excluded.variant_label, variant_image = excluded.variant_image, related_post_ids = excluded.related_post_ids, updated_at = now();
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'de', 'Pączki Rezept – Polnische Krapfen mit Marmeladenfüllung', 'paczki', 'Hefekrapfen für etwa 12–14 Stück. Zweimal gehen lassen, bei etwa 175 °C frittieren und erst danach füllen.', '[{"text":"25 g frische Hefe in 200 ml lauwarme Milch bröckeln. 1 TL vom abgewogenen Zucker und etwa 1 EL vom abgewogenen Mehl unterrühren. Etwa 10 Minuten stehen lassen, bis sich Bläschen bilden. Die Milch darf nicht heiß sein.","tip":"Mehr zu Teig und Fehlern steht in der [Pączki-Technik](/de/blog/paczek-technik)."},{"text":"Das übrige Mehl, den restlichen Zucker, 2 Eier, 1/2 TL Salz und die Hefemischung verkneten. 60 g weiche Butter portionsweise einarbeiten, bis der Teig glatt, elastisch und noch leicht weich ist. Nicht vorschnell viel Mehl zugeben."},{"text":"Den Teig zur Kugel formen, in eine leicht gefettete Schüssel legen, abdecken und etwa 60–90 Minuten gehen lassen, bis er ungefähr doppelt so groß ist."},{"text":"In etwa 12–14 gleich große Kugeln teilen, mit Abstand ablegen, abdecken und weitere 20–30 Minuten gehen lassen.","tip":"Zum Anlass mehr im Beitrag [Tłusty Czwartek](/de/blog/tlusty-czwartek)."},{"text":"Etwa 1 Liter Öl in einem stabilen Topf auf etwa 175 °C erhitzen. Der Topf darf nicht voll sein, über dem Fett muss Platz bleiben. Kein Wasser ins heiße Fett geben. Kinder und Tiere fernhalten. Bei einem Brand die Hitze ausschalten und, wenn das gefahrlos geht, abdecken. Nicht mit Wasser löschen."},{"text":"Wenige Kugeln frei schwimmend frittieren, als Start etwa 2–3 Minuten je Seite, goldbraun und nicht dunkel. Den ersten aufschneiden: Die Mitte muss durchgebacken sein. Wird die Außenseite zu schnell dunkel, die Temperatur senken."},{"text":"Herausnehmen, abtropfen lassen und vor dem Füllen abkühlen lassen."},{"text":"200 g dicke Rosenkonfitüre oder Pflaumenmus glatt rühren und seitlich in die abgekühlten Pączki spritzen. Die Menge gleichmäßig verteilen.","tip":"Die Füllung findest du oft im [Polenladen](/de/blog/polenladen-einkaufen)."},{"text":"Mit 50 g Puderzucker bestäuben. Am besten am selben Tag essen.","tip":"Ohne diese Füllung, aber am selben Tag, gibt es [Faworki](/de/rezepte/faworki)."}]'::jsonb, '## Was sind Pączki?
 
-## Einkaufen und kochen
+Pączki sind traditionelle polnische Krapfen aus weichem Hefeteig. Sie werden in heißem Fett goldbraun ausgebacken und danach gefüllt. Besonders verbreitet sind sie am Tłusty Czwartek, dem polnischen Fettdonnerstag. Den Rahmen dieses Tages beschreibt [Tłusty Czwartek](/de/blog/tlusty-czwartek).
 
-Für Teig und Füllung brauchst du Mehl vom Typ 405 oder 550, Hefe, Milch, Butter, Eier und Zucker sowie Rosenmarmelade oder Pflaumenmus, Frittierfett und Puderzucker. Charaktervolle Füllung findest du oft im [Polenladen](/de/blog/polenladen-einkaufen), und wenn etwas fehlt, hilft der Beitrag zu [Ersatzprodukten](/de/blog/ersatzprodukte-de) weiter. Die Handgriffe solltest du dir am besten schon vor dem Einkauf im Guide zur [Pączki-Technik](/de/blog/paczek-technik) ansehen.
+Typisch sind eine lockere Krume, eine goldene Oberfläche und eine süße Füllung. Je nach Familienrezept kommt Puderzucker oder ein Zuckerguss darüber.
 
-Die Hefe lauwarm aktivieren, den Teig elastisch kneten und gehen lassen, dann die abgetropfte Füllung einlegen und die Ränder fest verschließen, damit beim Frittieren nichts ausläuft. Nach dem zweiten Gehen bei 170 bis 180 Grad schwimmend frittieren und noch warm zuckern. Details und typische Fehler erklärt die [Pączki-Technik](/de/blog/paczek-technik), eine knusprige Alternative für denselben Tag liefert die [Faworki-Technik](/de/blog/faworki-technik).
+Dieses Rezept nutzt einen einfachen Hefeteig mit Milch, Eiern und Butter. Die Füllung kommt erst nach dem Frittieren hinein. So kann keine Marmelade ins heiße Fett austreten. Ausführlicher zu Teig und Fehlern ist die [Pączki-Technik](/de/blog/paczek-technik).
 
-In Deutschland rettet ein früher Teigstart oft den ganzen Donnerstagmorgen, denn der Teig braucht Zeit zum Gehen. Gute Pączki aus der Bäckerei sind dabei kein Scheitern, Selbermachen bleibt einfach ein eigenes Lernprojekt für alle, die Lust darauf haben. Typische Füllungen findest du im [Polenladen](/de/blog/polenladen-einkaufen), den kulturellen Rahmen ohne den Zwang, jedes Jahr selbst zu backen, liefert der Beitrag zu [Tłusty Czwartek](/de/blog/tlusty-czwartek).
+## Zutaten und Zeiten
 
-## Am Tisch
+Für etwa 12–14 Stück aus diesem Teig:
 
-Am besten noch warm mit Puderzucker oder einer leichten Glasur, dazu Kaffee oder Tee. Am [Tłusty Czwartek](/de/blog/tlusty-czwartek) stehen sie oft neben [Faworki](/de/rezepte/faworki) auf dem Tisch, wobei eine Charge selbst gemacht und eine gekauft völlig legitim ist. Wer Hefeteig lieber in der Pfanne statt im Fettbad mag, findet das bei [Racuchy](/de/rezepte/racuchy-jablka).
+- 500 g Weizenmehl, Type 550 oder 405
+- 200 ml lauwarme Milch
+- 25 g frische Hefe
+- 60 g Zucker
+- 2 Eier, Größe M
+- 60 g weiche Butter
+- 1/2 TL Salz
+- etwa 1 Liter raffiniertes Rapsöl oder geeignetes Frittierfett, abhängig von Topf und Füllhöhe
+- 200 g dicke Rosenkonfitüre oder Pflaumenmus
+- 50 g Puderzucker
 
-Zu kaltes Fett, eine zu nasse Füllung, zu viel Mehl, abgetötete Hefe und zu kurzes Gehen machen Pączki schwer oder rissig. Zu große Stücke braten außerdem ungleichmäßig, deshalb lohnt es sich, sie eher kleiner zu formen und die Öltemperatur konstant zu halten. Die Technik nicht mit der von [Faworki](/de/rezepte/faworki) zu verwechseln, hilft ebenfalls, denn beide Gebäcke verlangen ein unterschiedliches Vorgehen.
+Aktive Arbeit etwa 35–45 Minuten. Erstes Gehen ungefähr 60–90 Minuten, zweites Gehen ungefähr 20–30 Minuten. Frittieren etwa 2–3 Minuten je Seite, also grob 4–6 Minuten pro Charge, plus Zeit für weitere Chargen. Zieltemperatur etwa 175 °C. Die Stückzahl hängt von der Größe ab und ist erst nach einem Probelauf sicher.
 
-Rose, Pflaume oder Vanillepudding sind gängige Füllungen nach Hausbrauch, eine Ofenvariante ist möglich, ergibt aber eine andere Textur als frittiert. Knusprig und ganz ohne Füllung bleiben [Faworki](/de/rezepte/faworki), Hefeteig aus der Pfanne liefern [Racuchy](/de/rezepte/racuchy-jablka), und ein geflochtener Hefezopf ohne Frittieren ist die [Chałka](/de/rezepte/chalka). In Schlesien heißen sie Kreple, in Deutschland würde man am ehesten Pfannkuchen oder Berliner dazu sagen, auch wenn die Technik jeweils leicht abweicht. Der Technik-Guide bleibt in jedem Fall die [Pączki-Technik](/de/blog/paczek-technik).', 'Pączki Rezept | Polnische Hefe-Krapfen | Alemniam', 'Pączki selbst machen: Hefeteig, Füllung, Frittieren, bilingual mit DE-Einkauf und Tłusty-Czwartek-Kontext.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
-insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'pl', 'Pączki', 'paczki', 'Miękkie pączki drożdżowe z nadzieniem, słodki klasyk na Tłusty Czwartek, opisany dwujęzycznie dla kuchni w DE.', '[{"text":"Rozpuść drożdże w letnim mleku z odrobiną cukru i odstaw na 10 minut, aż zaczną się pienić.","tip":"Mleko powinno być tylko letnie, bo za gorące zabija drożdże. Kolejne kroki pokazuje [technika pączków](/pl/blog/paczki-technika)."},{"text":"Zagnieć z mąką, resztą cukru, jajkami, masłem i szczyptą soli na gładkie, elastyczne ciasto. Przykryte odstaw, aż podwoi objętość, to zajmuje zwykle 60 do 90 minut."},{"text":"Podziel ciasto, spłaszcz je, włóż po łyżeczce odsączonego nadzienia z róży lub powideł, szczelnie sklej i uformuj kulki. Odstaw na 20 do 30 minut na drugie wyrastanie.","tip":"Nadzienie nie może być wodniste, bo inaczej wypłynie podczas smażenia. Kontekst tego dnia opisuje wpis o [Tłustym Czwartku](/pl/blog/tlusty-czwartek-przepisy)."},{"text":"Rozgrzej tłuszcz do 170 do 180 stopni i smaż pączki partiami na złoty kolor, odwracając je, a potem odsącz na papierze.","tip":"Najpierw usmaż małą partię testową, zanim zajmiesz się resztą ciasta. Pokrewnym chrupiącym ciastem bez nadzienia są [faworki](/pl/rezepte/faworki)."},{"text":"Jeszcze ciepłe posyp cukrem pudrem albo lekko polukruj i podawaj do kawy."}]'::jsonb, 'Pączki, miękkie, nadziewane, w cukrze pudrze na Tłusty Czwartek. Pączki są znane w Polsce od średniowiecza, ale pierwotnie w wersji wytrawnej: smażone ciasto chlebowe z kawałkiem słoniny lub kiełbasy w środku, nazywane pampuchami albo kreplami, tym lepszymi, im były tłustsze. Już w 1567 roku Mikołaj Rej pisał, że mniejsi stanowie pieką kreple, więtsi torty. Nazwa pączek pochodzi od prasłowiańskiego pąk, oznaczającego pąk kwiatowy, czyli okrągłą, nabrzmiałą formę, która za chwilę ma pęknąć, podobnie jak kęs ciasta w gorącym tłuszczu. Słodkie stały się dopiero w XVI i XVII wieku pod wpływem kuchni orientalnej i francuskiej, a za panowania Augusta III sprowadzeni z Francji kucharze udoskonalili ciasto tak, że zrobiło się lżejsze, bardziej puszyste i sprężyste, jak odnotował kronikarz Jędrzej Kitowicz. Ponieważ cukier i tłuszcz zwierzęcy długo były drogie, pączki przez wieki uchodziły za mały luksus zarezerwowany na wyjątkowe okazje, przede wszystkim na Tłusty Czwartek, ostatni czwartek przed Wielkim Postem, gdy należało zużyć tłuszcz, cukier i jajka przed nadchodzącym wyrzeczeniem. Tradycyjnie nadziewa się je konfiturą z płatków róży albo powidłami, podczas gdy klisza Berlinera i chrust mają zupełnie inną formę i technikę. Rama tego dnia to [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy), gesty przy cieście opisuje [przewodnik techniki pączków](/pl/blog/paczki-technika), a [faworki](/pl/rezepte/faworki) zostają pokrewnym, ale bez nadzienia ciastem tego samego dnia.
+Der Portionsrechner rechnet mit 12 Stück als Planungszahl. Öl skaliert dabei mit. Die Füllhöhe im Topf entscheidet trotzdem: Die Teiglinge müssen schwimmen, und über dem Fett muss Platz bleiben.
 
-## Zakupy i gotowanie
+## Pączki selber machen
 
-Na ciasto i nadzienie potrzebujesz mąki typu 405 lub 550, drożdży, mleka, masła, jajek i cukru oraz konfitury różanej lub powideł, tłuszczu do smażenia i cukru pudru. Nadzienie z charakterem często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a gdy czegoś brakuje, pomogą [zamienniki składników](/pl/blog/zamienniki-skladnikow). Chwyty warto obejrzeć jeszcze przed zakupami w [technice pączków](/pl/blog/technika-paczkow).
+Die frische Hefe in die lauwarme Milch bröckeln. Einen Teelöffel vom abgewogenen Zucker und etwa einen Esslöffel vom abgewogenen Mehl unterrühren. Etwa 10 Minuten stehen lassen, bis sich Bläschen bilden. Die Milch soll lauwarm sein, nicht heiß.
 
-Drożdże aktywować na letnio, ciasto elastycznie wyrobić i wyrastać, potem włożyć odsączone nadzienie i mocno skleić brzegi, żeby nic nie wypłynęło podczas smażenia. Po drugim wyrastaniu smażyć na pływająco w 170 do 180 stopniach i posypać cukrem jeszcze na ciepło. Szczegóły i typowe błędy opisuje [technika pączków](/pl/blog/paczki-technika), a chrupiącą alternatywę na ten sam dzień daje [technika faworków](/pl/blog/faworki-technika).
+Das übrige Mehl, den restlichen Zucker, die Eier, das Salz und die Hefemischung zu einem Teig verkneten. Die weiche Butter portionsweise einarbeiten, bis der Teig glatt, elastisch und noch leicht weich ist. Nicht vorschnell viel Mehl zugeben. Ein etwas weicher Teig wird häufiger locker.
 
-W Niemczech wcześniejszy start ciasta ratuje cały czwartkowy poranek, bo ciasto potrzebuje czasu na wyrośnięcie. Dobre pączki z cukierni wcale nie są porażką, samodzielne pieczenie zostaje po prostu osobnym projektem dla tych, którzy mają na to ochotę. Typowe nadzienia kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy), a ramy kulturowe bez presji corocznego pieczenia daje wpis o [Tłustym Czwartku](/pl/blog/tlusty-czwartek-przepisy).
+Den Teig zu einer Kugel formen, in eine leicht gefettete Schüssel legen und abdecken. An einem warmen, zugfreien Ort etwa 60–90 Minuten gehen lassen, bis sich das Volumen ungefähr verdoppelt hat.
 
-## Przy stole
+Auf einer leicht bemehlten Fläche in etwa 12–14 möglichst gleich große Portionen teilen. Jede Portion zu einer glatten Kugel formen, mit Abstand ablegen, abdecken und weitere 20–30 Minuten gehen lassen, bis die Kugeln sichtbar luftiger sind.
 
-Najlepiej jeszcze ciepłe z cukrem pudrem lub lekkim lukrem, do kawy albo herbaty. Na [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy) często stoją obok [faworków](/pl/rezepte/faworki), a jedna partia domowa i jedna kupiona to całkiem uczciwe rozwiązanie. Kto woli ciasto drożdżowe na patelni zamiast w kąpieli tłuszczu, znajdzie to w [racuchach](/pl/rezepte/racuchy-jablka).
+Das Öl in einem stabilen Topf mit schwerem Boden auf etwa 175 °C erhitzen. Der Topf darf nicht zu voll sein. Über dem Öl muss Platz bleiben, weil es beim Einlegen aufschäumen kann. Ein Thermometer ist die zuverlässigste Kontrolle. Niemals Wasser in heißes Fett geben. Kinder und Haustiere vom Herd fernhalten. Wenn sich Öl entzündet, die Hitze ausschalten und den Topf, wenn das gefahrlos möglich ist, mit einem passenden Deckel abdecken. Nicht mit Wasser löschen.
 
-Za chłodny tłuszcz, za mokre nadzienie, za dużo mąki, zabite drożdże i za krótkie wyrastanie robią pączki ciężkie albo spękane. Za duże sztuki smażą się poza tym nierówno, dlatego lepiej formować je mniejsze i trzymać stałą temperaturę oleju. Warto też nie mylić tej techniki z techniką [faworków](/pl/rezepte/faworki), bo oba wypieki wymagają innego podejścia.
+Nur wenige Teigkugeln gleichzeitig einlegen. Sie sollen frei schwimmen. Als Start etwa 2–3 Minuten je Seite goldbraun frittieren, nicht dunkel oder verkohlt. Einen Krapfen aus der ersten Charge aufschneiden. Die Mitte muss durchgebacken sein. Wird die Außenseite zu schnell dunkel und bleibt das Innere teigig, die Temperatur senken und kleinere Teiglinge nehmen.
 
-Róża, powidła albo budyń to popularne nadzienia według zwyczaju domu, wariant pieczony w piekarniku jest możliwy, ale daje inną teksturę niż smażony. Chrupiące i całkiem bez nadzienia zostają [faworki](/pl/rezepte/faworki), drożdżowe ciasto z patelni dają [racuchy](/pl/rezepte/racuchy-jablka), a pleciony chleb drożdżowy bez smażenia to [chałka](/pl/rezepte/chalka). Na Śląsku nazywa się je kreple, a w Niemczech najbliżej byłoby do Pfannkuchen albo Berlinera, choć technika w każdym przypadku nieco się różni. Filarem techniki zostaje [technika pączków](/pl/blog/paczki-technika).', 'Pączki przepis | Drożdżowe z nadzieniem | Alemniam', 'Pączki w domu: ciasto drożdżowe, nadzienie, smażenie, dwujęzycznie z zakupami w DE i kontekstem Tłustego Czwartku.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+Mit einer Schaumkelle herausnehmen, abtropfen lassen und vor dem Füllen so weit abkühlen, dass sie sich sicher anfassen lassen und die Füllung nicht übermäßig heiß wird.
+
+Die Konfitüre oder das Pflaumenmus glatt rühren. Sie soll dick und spritzfähig sein. Seitlich eine Öffnung stechen und füllen. Die 200 g gleichmäßig verteilen. Rosenkonfitüre und Pflaumenmus findest du oft im [Polenladen](/de/blog/polenladen-einkaufen).
+
+Nach Wunsch mit Puderzucker bestäuben. Am besten am Tag der Zubereitung essen. Ein anderes Fettgebäck desselben Tages, ohne diese Füllung, sind [Faworki](/de/rezepte/faworki).
+
+## Füllung, Ring und Berliner
+
+Rosenkonfitüre hat ein blumiges Aroma. Pflaumenmus ist dick und etwas säuerlich. Vanillecreme oder andere Fruchtfüllungen sind möglich, wenn Konsistenz und Aufbewahrung zum Produkt passen. Eine Ofenvariante ist ein anderes Gebäck und hat hier keine eigene Seite.
+
+Etwa 175 °C sind der Ausgang. Zu heißes Fett bräunt außen zu schnell. Zu kühles Fett verlängert die Zeit, und die Teiglinge können mehr Fett aufnehmen. Zwei Gehphasen helfen der lockeren Struktur. Die Kugeln sollen vor dem Frittieren sichtbar aufgegangen sein, nicht zusammengefallen.
+
+Bei gut aufgegangenen Pączki kann ein heller Streifen um die Mitte entstehen, weil ein Teil über dem Fett schwimmt. Das ist kein Beweis, dass die Mitte durch ist.
+
+Pączki und Berliner sind verwandte Hefekrapfen. Unterschiede liegen oft in regionalen Rezepten, Füllungen und Dekoration, nicht in zwei unvereinbaren Teigarten.
+
+## Aufbewahren
+
+Frisch schmecken sie am besten. Mit haltbarer Fruchtkonfitüre lassen sie sich abgedeckt kurz aufbewahren. Sahne oder Pudding brauchen Kühlung. Zum Einfrieren eignen sich ungefüllte oder mit geeigneter Fruchtfüllung gemachte Stücke. Nach dem Auftauen sind sie oft weniger frisch.
+
+## Häufige Fragen
+
+### Welches Mehl eignet sich?
+
+Type 550 ist ein guter Ausgang für Hefeteig. Type 405 funktioniert in vielen Rezepten ebenfalls. Die Typenzahl allein entscheidet nicht über den Teig.
+
+### Muss man vor dem Frittieren füllen?
+
+Nein. Vorher und nachher sind beide möglich. Diese Fassung füllt nach dem Ausbacken, damit die Füllung nicht ins Fett läuft.
+
+### Bei welcher Temperatur?
+
+Etwa 175 °C. Die Temperatur nach dem Einlegen der Teiglinge erneut prüfen.
+
+### Warum bleibt die Mitte roh?
+
+Mögliche Gründe sind zu große Teiglinge, zu heißes Fett oder zu kurze Zeit. Die erste Charge aufschneiden.
+
+### Braucht der Teig Alkohol?
+
+Nein. Manche Rezepte nutzen eine kleine Menge. Dieses Rezept nicht.
+
+### Kann man sie am Vortag machen?
+
+Ja. Frisch schmecken sie besser. Den Teig kannst du so planen, dass das Frittieren am Serviertag stattfindet.
+', 'Pączki Rezept – Polnische Krapfen selber machen', 'Pączki Rezept: Luftige polnische Krapfen mit Rosenkonfitüre oder Pflaumenmus. Mit Hefeteig, Gehzeiten, 175 °C Frittiertemperatur und Tipps.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
+insert into public.recipe_translations (recipe_id, locale, title, slug, excerpt, steps, article, seo_title, seo_description) values ('recipe-paczki', 'pl', 'Pączki domowe – puszyste pączki z konfiturą', 'paczki', 'Pączki drożdżowe na około 12–14 sztuk. Dwa wyrastania, smażenie około 175 °C i nadzienie dopiero po smażeniu.', '[{"text":"25 g świeżych drożdży pokrusz do 200 ml letniego mleka. Dodaj 1 łyżeczkę odważonego cukru i około 1 łyżkę odważonej mąki. Odstaw na około 10 minut, aż pojawią się bąbelki. Mleko nie może być gorące.","tip":"Więcej o cieście jest w [technice pączków](/pl/blog/paczki-technika)."},{"text":"Pozostałą mąkę i cukier zagnieć z 2 jajkami, 1/2 łyżeczki soli i rozczynem. 60 g miękkiego masła dodawaj stopniowo, aż ciasto będzie gładkie, elastyczne i nadal miękkie. Nie dosypuj dużo mąki."},{"text":"Uformuj kulę, przełóż do lekko natłuszczonej miski, przykryj i odstaw na około 60–90 minut, aż objętość mniej więcej się podwoi."},{"text":"Podziel na około 12–14 równych kulek, ułóż je w odstępach, przykryj i odstaw na 20–30 minut.","tip":"O tym dniu więcej we wpisie [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy)."},{"text":"Około 1 litr oleju podgrzej w stabilnym garnku do około 175 °C. Nie napełniaj garnka wysoko. Nie dolewaj wody do gorącego tłuszczu. Dzieci i zwierzęta trzymaj z dala. Przy zapaleniu wyłącz ogień i, gdy to bezpieczne, przykryj garnek. Nie gaś wodą."},{"text":"Smaż po kilka kulek, swobodnie pływających, orientacyjnie 2–3 minuty z każdej strony na złoty kolor, nie na ciemny. Pierwszego przekrój: środek ma być upieczony. Gdy skórka ciemnieje za szybko, zmniejsz temperaturę."},{"text":"Wyjmuj, odsącz i przestudź przed nadziewaniem."},{"text":"200 g gęstej konfitury różanej albo powideł wymieszaj i nadziewaj pączki z boku. Ilość rozdziel równo.","tip":"Nadzienie często kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy)."},{"text":"Oprósz 50 g cukru pudru. Najlepiej zjedz je tego samego dnia.","tip":"Bez tego nadzienia, ale tego samego dnia, są [faworki](/pl/rezepte/faworki)."}]'::jsonb, '## Pączki na Tłusty Czwartek
+
+Domowe pączki to słodkie ciasto drożdżowe smażone w głębokim tłuszczu. Mają mieć miękki środek, złocistą skórkę i porcję nadzienia. Dzień, w którym je się je szczególnie często, opisuje [Tłusty Czwartek](/pl/blog/tlusty-czwartek-przepisy).
+
+Tradycyjnie w środku jest konfitura różana albo powidła śliwkowe, a na wierzchu lukier albo cukier puder.
+
+W tej wersji nadziewamy pączki po usmażeniu. Konfitura nie wypływa wtedy do gorącego tłuszczu. Szerzej o cieście pisze [technika pączków](/pl/blog/paczki-technika).
+
+## Składniki i czas
+
+Na około 12–14 sztuk z tego ciasta:
+
+- 500 g mąki pszennej, na przykład typ 550 albo 405
+- 200 ml letniego mleka
+- 25 g świeżych drożdży
+- 60 g cukru
+- 2 jajka, rozmiar M
+- 60 g miękkiego masła
+- 1/2 łyżeczki soli
+- około 1 litr rafinowanego oleju rzepakowego albo tłuszczu do głębokiego smażenia, zależnie od garnka
+- 200 g gęstej konfitury różanej albo powideł śliwkowych
+- 50 g cukru pudru
+
+Aktywna praca około 35–45 minut. Pierwsze wyrastanie około 60–90 minut, drugie około 20–30 minut. Smażenie około 2–3 minut z każdej strony. Temperatura tłuszczu około 175 °C. Liczba sztuk zależy od wielkości i wymaga próby.
+
+Kalkulator porcji liczy 12 sztuk jako liczbę planistyczną. Olej skaluje się razem z nią. O wysokości tłuszczu i tak decyduje garnek: pączki mają pływać, a nad olejem musi zostać miejsce.
+
+## Jak zrobić pączki?
+
+Drożdże pokrusz do letniego mleka. Dodaj łyżeczkę odważonego cukru i łyżkę odważonej mąki. Odstaw na około 10 minut, aż pojawią się bąbelki. Mleko nie może być gorące.
+
+Pozostałą mąkę i cukier wymieszaj z jajkami, solą i rozczynem. Miękkie masło dodawaj stopniowo. Ciasto ma być gładkie, elastyczne i nadal miękkie. Nie dosypuj dużo mąki.
+
+Uformuj kulę, przełóż do lekko natłuszczonej miski i przykryj. Odstaw w ciepłe miejsce na około 60–90 minut, aż objętość mniej więcej się podwoi.
+
+Podziel ciasto na około 12–14 równych porcji. Uformuj gładkie kulki, ułóż je w odstępach, przykryj i odstaw na 20–30 minut.
+
+Olej wlej do stabilnego garnka z grubym dnem i podgrzej do około 175 °C. Nie napełniaj garnka wysoko. Nad tłuszczem zostaw dużo miejsca, bo olej się pieni. Najpewniej sprawdzisz temperaturę termometrem. Nie dolewaj wody do gorącego tłuszczu. Dzieci i zwierzęta trzymaj z dala. Jeśli tłuszcz się zapali, wyłącz ogień i, gdy da się to zrobić bezpiecznie, przykryj garnek pokrywką. Nie gaś wodą.
+
+Wkładaj po kilka kulek. Mają swobodnie pływać. Smaż orientacyjnie 2–3 minuty z każdej strony na złoty kolor, nie na ciemny. Pierwszego pączka przekrój. Środek ma być upieczony. Gdy skórka ciemnieje za szybko, zmniejsz temperaturę i rób mniejsze kulki.
+
+Wyjmuj łyżką cedzakową, odsącz i przestudź przed nadziewaniem.
+
+Gęstą konfiturę albo powidła przełóż do rękawa i nadziewaj z boku. Rozdziel około 200 g. Nadzienie kupisz często w [sklepie polskim](/pl/blog/sklep-polski-zakupy).
+
+Oprósz cukrem pudrem. Najlepiej zjedz je tego samego dnia. Innym tłustym ciastem tego dnia, bez tego nadzienia, są [faworki](/pl/rezepte/faworki).
+
+## Nadzienie, obrączka i Berliner
+
+Konfitura różana ma kwiatowy aromat. Powidła są gęste i lekko kwaskowe. Krem budyniowy jest możliwy, ale wymaga osobnego przygotowania i chłodzenia. Wersja z piekarnika to inne ciasto i nie ma tu własnej strony.
+
+Około 175 °C to punkt wyjścia. Za gorący tłuszcz rumieni skórkę za szybko. Za chłodny wydłuża smażenie, a ciasto może wchłonąć więcej tłuszczu. Dwa wyrastania pomagają strukturze. Kulki mają być wyrośnięte, nie opadnięte.
+
+Jasny pasek wokół środka powstaje często wtedy, gdy pączek unosi się na tłuszczu. Nie zastępuje sprawdzenia środka.
+
+Pączki i Berliner to spokrewnione ciasto drożdżowe. Różnią je regionalne przepisy, nadzienia i wykończenie.
+
+## Przechowywanie
+
+Najlepsze są w dniu smażenia. Z trwałą konfiturą owocową można je krótko trzymać pod przykryciem. Krem na mleku albo śmietanie wymaga lodówki. Do mrożenia lepiej nadają się sztuki bez nadzienia albo z odpowiednią konfiturą. Po rozmrożeniu bywają mniej świeże.
+
+## Najczęstsze pytania
+
+### W jakiej temperaturze smażyć pączki?
+
+Dobry punkt wyjścia to około 175 °C. Temperaturę sprawdzaj też między partiami.
+
+### Dlaczego środek jest surowy?
+
+Powodem może być za gorący tłuszcz, za duże kulki albo za krótki czas.
+
+### Czy nadziewać przed smażeniem?
+
+Nie musisz. Ta wersja nadziewa po usmażeniu.
+
+### Czy potrzebny jest spirytus?
+
+Nie. Ten przepis obywa się bez alkoholu.
+
+### Jakiej mąki użyć w Niemczech?
+
+Typ 550 jest dobrym wyborem. Typ 405 też może się sprawdzić.
+
+### Kiedy jest Tłusty Czwartek?
+
+To ostatni czwartek przed Środą Popielcową. Je się wtedy między innymi pączki i faworki.
+', 'Pączki – przepis na puszyste pączki domowe', 'Pączki domowe z konfiturą różaną lub powidłami. Sprawdź proporcje ciasta drożdżowego, wyrastanie, temperaturę smażenia 175°C i nadziewanie.') on conflict (recipe_id, locale) do update set title = excluded.title, slug = excluded.slug, excerpt = excluded.excerpt, steps = excluded.steps, article = excluded.article, seo_title = excluded.seo_title, seo_description = excluded.seo_description;
 delete from public.recipe_ingredients where recipe_id = 'recipe-paczki';
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 0, 500, 'g', 'g', 'Mehl', 'Mąka', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 1, 200, 'ml', 'ml', 'Milch', 'Mleko', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 2, 25, 'g', 'g', 'Frischhefe', 'Drożdże świeże', 'pantry', 'Oder Trockenhefe nach Packungsangabe', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 0, 500, 'g', 'g', 'Weizenmehl, Type 550 oder 405', 'Mąka pszenna, typ 550 lub 405', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 1, 200, 'ml', 'ml', 'Lauwarme Milch', 'Letnie mleko', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 2, 25, 'g', 'g', 'Frische Hefe', 'Świeże drożdże', 'pantry', 'Trockenhefe nur nach der Packung, nicht 1:1 zu 25 g.', null, null);
 insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 3, 60, 'g', 'g', 'Zucker', 'Cukier', 'pantry', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 4, 2, 'Stück', 'szt.', 'Eier', 'Jajka', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 5, 60, 'g', 'g', 'Butter', 'Masło', 'dairy', null, null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 6, 200, 'g', 'g', 'Rosenmarmelade oder Pflaumenmus', 'Konfitura różana lub powidła', 'polish', 'Aus dem Polenladen, vorher gut abtropfen lassen', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 7, 1, 'l', 'l', 'Frittieröl oder Schmalz', 'Olej do smażenia lub smalec', 'pantry', 'So viel, dass die Pączki darin schwimmen können', null, null);
-insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 8, 50, 'g', 'g', 'Puderzucker', 'Cukier puder', 'pantry', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 4, 2, 'Stück', 'szt.', 'Eier, Größe M', 'Jajka, rozmiar M', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 5, 60, 'g', 'g', 'Weiche Butter', 'Miękkie masło', 'dairy', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 6, 0.5, 'TL', 'łyżeczki', 'Salz', 'Sól', 'spices', null, null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 7, 1, 'l', 'l', 'Raffiniertes Rapsöl oder Frittierfett', 'Rafinowany olej rzepakowy lub tłuszcz do smażenia', 'pantry', 'Richtwert. Der Topf entscheidet. Die Krapfen müssen schwimmen, über dem Fett bleibt Platz. Nicht mit Wasser löschen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 8, 200, 'g', 'g', 'Dicke Rosenkonfitüre oder Pflaumenmus', 'Gęsta konfitura różana lub powidła', 'polish', 'Dick und spritzfähig, nicht wässrig. Erst nach dem Frittieren füllen.', null, null);
+insert into public.recipe_ingredients (recipe_id, sort_order, amount, unit_de, unit_pl, name_de, name_pl, group_name, store_hint_de, substitute_de, substitute_pl) values ('recipe-paczki', 9, 50, 'g', 'g', 'Puderzucker', 'Cukier puder', 'pantry', null, null, null);
 delete from public.recipe_clusters where recipe_id = 'recipe-paczki';
 insert into public.recipe_clusters (recipe_id, cluster_id) values ('recipe-paczki', 'occasion-tlusty-czwartek'), ('recipe-paczki', 'technique-teig'), ('recipe-paczki', 'category-suess'), ('recipe-paczki', 'category-vegetarisch') on conflict (recipe_id, cluster_id) do nothing;
 

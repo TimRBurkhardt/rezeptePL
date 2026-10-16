@@ -159,8 +159,8 @@ export const seedRecipesWave8B: Recipe[] = [
     status: "published",
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-kapusniak/d602b625-35e3-4b65-88c1-1202fd7d9507.webp",
-    prepMinutes: 25,
-    cookMinutes: 60,
+    prepMinutes: 15,
+    cookMinutes: 0,
     servings: 4,
     regionIds: [],
     occasionIds: [],
@@ -175,58 +175,76 @@ export const seedRecipesWave8B: Recipe[] = [
     ],
     translations: {
       de: {
-        title: "Kapuśniak",
+        title: "Kapuśniak Rezept – Polnische Sauerkrautsuppe mit Wurst",
         slug: "kapusniak",
         excerpt:
-          "Sauerkrautsuppe mit Kartoffeln und geräucherter Wurst, ein löffelbarer Suppenklassiker und klar kein Bigos.",
+          "Sauerkrautsuppe mit 500 g Kraut, 250 g geräucherter Kiełbasa und Kartoffeln. Die Kartoffeln werden vor dem Kraut fast weich.",
         steps: [
           {
-            text: "Rauchfleisch oder Kiełbasa anbraten, Zwiebel glasig anschwitzen und mit Brühe aufgießen.",
-            tip: "Bei der Wurstwahl hilft [Kiełbasa-Arten](/de/blog/kielbasa-arten), denn geräucherte Wurst trägt die Suppe besser als milde biała kiełbasa.",
+            text: "400 g Kartoffeln in Würfel von etwa 1,5 cm schneiden, 100 g Karotte klein schneiden, 1 Zwiebel hacken und 250 g verzehrfertige geräucherte Kiełbasa in Scheiben schneiden. Das Sauerkraut probieren. Nur sehr salziges oder sehr saures Kraut kurz abspülen.",
+            tip: "Zum Kraut mehr im [Kiszenie-Guide](/de/blog/kiszenie-guide).",
           },
           {
-            text: "Kartoffeln und Karotte zugeben, Sauerkraut ausdrücken, grob schneiden und ebenfalls in den Topf geben.",
-            tip: "Die Qualität der Kapusta entscheidet über den Geschmack der ganzen Suppe, mehr dazu im [Kiszenie-Guide](/de/blog/kiszenie-guide).",
+            text: "Die Wurst bei mittlerer Hitze anbraten, bis sie Farbe und etwas Fett gibt. Bei magerer Wurst 1 EL Rapsöl zugeben. Die Zwiebel etwa 3 Minuten glasig dünsten.",
+            tip: "Welche geräucherte Wurst passt, steht bei [Kiełbasa-Arten](/de/blog/kielbasa-arten).",
           },
           {
-            text: "Mit Lorbeer, Piment und Majoran 40 bis 50 Minuten sanft köcheln lassen und dann abschmecken.",
-            tip: "Majoran sparsam und möglichst frisch dosieren, mehr Hintergrund liefert das Lexikon zu [Majeranek](/de/blog/majeranek).",
+            text: "1,5 l Brühe, die Karotte, 2 Lorbeerblätter und 4 Pimentkörner angießen. Aufkochen und etwa 5 Minuten sanft köcheln.",
           },
           {
-            text: "Heiß mit Brot servieren, optional mit einem Klecks Schmand.",
-            tip: "Das hier ist eine Suppe zum Löffeln, kein Schmorgericht wie [Bigos](/de/rezepte/bigos). Eine verwandte Schwester-Suppe ist [Ogórkowa](/de/rezepte/ogorkowa).",
+            text: "Die Kartoffeln dazugeben und etwa 10–15 Minuten kochen, bis sie beinahe weich sind.",
+          },
+          {
+            text: "500 g Sauerkraut unterrühren und weitere 15–25 Minuten köcheln, bis es die gewünschte Weichheit hat. Bei Bedarf heiße Brühe nachgießen.",
+          },
+          {
+            text: "1 TL Majoran jetzt zerreiben, 1/4 TL Pfeffer zugeben und etwa 5 Minuten ziehen lassen. Erst dann probieren und nur bei Bedarf salzen.",
+            tip: "Zur Menge mehr bei [Majoran](/de/blog/majeranek).",
+          },
+          {
+            text: "Lorbeer und Piment möglichst entfernen und die Suppe heiß servieren. Reste abkühlen, kalt stellen und innerhalb von zwei bis drei Tagen gründlich erhitzen.",
+            tip: "Eine Suppe, kein Schmorgericht: [Bigos](/de/rezepte/bigos).",
           },
         ],
-        seoTitle: "Kapuśniak Rezept | Sauerkrautsuppe | Alemniam",
+        seoTitle: "Kapuśniak Rezept – Polnische Sauerkrautsuppe",
         seoDescription:
-          "Kapuśniak kochen, polnische Sauerkrautsuppe mit Wurst und Kartoffeln. Bilingual, klar getrennt von Bigos.",
+          "Kapuśniak Rezept: Polnische Sauerkrautsuppe mit Kartoffeln, geräucherter Wurst und Majoran. Einfach erklärt mit Garzeiten und Tipps zur Säure.",
       },
       pl: {
-        title: "Kapuśniak",
+        title: "Kapuśniak z kiszonej kapusty – tradycyjny przepis z kiełbasą",
         slug: "kapusniak",
         excerpt:
-          "Zupa z kapusty kiszonej z ziemniakami i wędzoną kiełbasą, klasyczna zupa na łyżkę, zdecydowanie nie bigos.",
+          "Zupa z 500 g kapusty kiszonej, 250 g wędzonej kiełbasy i ziemniaków. Ziemniaki podgotuj, zanim dodasz kapustę.",
         steps: [
           {
-            text: "Podsmaż wędzonkę lub kiełbasę, zeszklij cebulę i zalej wywarem.",
-            tip: "Przy wyborze kiełbasy pomogą [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy), bo wędzona niesie smak zupy lepiej niż łagodna biała kiełbasa.",
+            text: "400 g ziemniaków pokrój w kostkę około 1,5 cm, 100 g marchewki drobno, 1 cebulę posiekaj, a 250 g wędzonej kiełbasy gotowej do spożycia pokrój w plasterki. Kapustę spróbuj. Płucz tylko bardzo słoną albo bardzo kwaśną.",
+            tip: "O kiszeniu więcej we wpisie [kiszenie w domu](/pl/blog/kiszenie-w-domu).",
           },
           {
-            text: "Dodaj ziemniaki i marchew, kapustę odciśnij, pokrój i również wrzuć do garnka.",
-            tip: "Jakość kapusty decyduje o smaku całej zupy, więcej w [kiszeniu w domu](/pl/blog/kiszenie-w-domu).",
+            text: "Kiełbasę podsmaż na średnim ogniu, aż puści trochę tłuszczu. Przy chudej kiełbasie dodaj 1 łyżkę oleju. Cebulę duś około 3 minut.",
+            tip: "Wybór kiełbasy opisują [rodzaje kiełbasy](/pl/blog/rodzaje-kielbasy).",
           },
           {
-            text: "Gotuj łagodnie 40 do 50 minut z liściem laurowym, zielem angielskim i majerankiem, a potem dopraw.",
-            tip: "Majeranek dodawaj oszczędnie i możliwie świeży, więcej opisuje leksykon [majeranku](/pl/blog/majeranek-leksykon).",
+            text: "Wlej 1,5 l bulionu, dodaj marchewkę, 2 liście laurowe i 4 ziarna ziela angielskiego. Zagotuj i gotuj łagodnie około 5 minut.",
           },
           {
-            text: "Podawaj gorący z chlebem, opcjonalnie z łyżką śmietany.",
-            tip: "To zupa na łyżkę, nie danie duszone jak [bigos](/pl/rezepte/bigos). Siostrzana zupa to [ogórkowa](/pl/rezepte/ogorkowa).",
+            text: "Dodaj ziemniaki i gotuj około 10–15 minut, aż będą prawie miękkie.",
+          },
+          {
+            text: "Dodaj 500 g kapusty kiszonej i gotuj kolejne 15–25 minut, aż zmięknie. W razie potrzeby dolej gorącego bulionu.",
+          },
+          {
+            text: "1 łyżeczkę majeranku rozetrzyj dopiero teraz, dodaj 1/4 łyżeczki pieprzu i pogotuj około 5 minut. Sól dołóż tylko po spróbowaniu.",
+            tip: "O ilości więcej w [leksykonie majeranku](/pl/blog/majeranek-leksykon).",
+          },
+          {
+            text: "Liście i ziarna wyjmij i podawaj na gorąco. Resztę ostudź, trzymaj w lodówce i zjedz w ciągu dwóch do trzech dni po dokładnym podgrzaniu.",
+            tip: "To zupa, nie danie duszone: [bigos](/pl/rezepte/bigos).",
           },
         ],
-        seoTitle: "Kapuśniak przepis | Zupa z kapusty | Alemniam",
+        seoTitle: "Kapuśniak – przepis z kiszonej kapusty",
         seoDescription:
-          "Kapuśniak, zupa z kapusty kiszonej z kiełbasą i ziemniakami. Dwujęzycznie, jasno odróżniony od bigosu.",
+          "Kapuśniak z kiszonej kapusty, ziemniaków i wędzonej kiełbasy. Sprawdź proporcje, kolejność gotowania i porady, jak doprawić zupę.",
       },
     },
     ingredients: [
@@ -239,19 +257,22 @@ export const seedRecipesWave8B: Recipe[] = [
       },
       {
         id: "ka-2",
-        name: { de: "Sauerkraut (Kapusta kiszona)", pl: "Kapusta kiszona" },
+        name: { de: "Sauerkraut, milchsauer vergorener Weißkohl", pl: "Kapusta kiszona" },
         amount: 500,
         unit: { de: "g", pl: "g" },
         group: "polish",
-        storeHintDe: "Aus dem Polenladen, nicht zu süß-industriell",
+        storeHintDe: "Probieren. Nur abspülen, wenn es sehr salzig oder sehr sauer ist.",
       },
       {
         id: "ka-3",
-        name: { de: "Geräucherte Kiełbasa oder Räucherspeck", pl: "Kiełbasa wędzona lub wędzonka" },
+        name: {
+          de: "Geräucherte Kiełbasa, verzehrfertig",
+          pl: "Wędzona kiełbasa, gotowa do spożycia",
+        },
         amount: 250,
         unit: { de: "g", pl: "g" },
         group: "polish",
-        storeHintDe: "Aus dem Polenladen, siehe auch Kiełbasa-Arten",
+        storeHintDe: "Nach Herstellerangabe verzehrfertig. Rohe Wurst braucht eine eigene Garung.",
       },
       {
         id: "ka-4",
@@ -263,24 +284,24 @@ export const seedRecipesWave8B: Recipe[] = [
       {
         id: "ka-5",
         name: { de: "Karotte", pl: "Marchew" },
-        amount: 1,
-        unit: { de: "Stück", pl: "szt." },
+        amount: 100,
+        unit: { de: "g", pl: "g" },
         group: "produce",
+        storeHintDe: "Etwa eine mittelgroße Karotte.",
       },
       {
         id: "ka-6",
-        name: { de: "Zwiebel", pl: "Cebula" },
+        name: { de: "Mittelgroße Zwiebel", pl: "Średnia cebula" },
         amount: 1,
         unit: { de: "Stück", pl: "szt." },
         group: "produce",
       },
       {
         id: "ka-7",
-        name: { de: "Majoran", pl: "Majeranek" },
+        name: { de: "Rapsöl, falls nötig", pl: "Olej rzepakowy, w razie potrzeby" },
         amount: 1,
-        unit: { de: "TL", pl: "łyżeczka" },
-        group: "spices",
-        storeHintDe: "Aus dem Polenladen, getrocknet und aromatisch",
+        unit: { de: "EL", pl: "łyżka" },
+        group: "pantry",
       },
       {
         id: "ka-8",
@@ -298,13 +319,29 @@ export const seedRecipesWave8B: Recipe[] = [
       },
       {
         id: "ka-10",
-        name: { de: "Pfeffer, Salz", pl: "Pieprz, sól" },
+        name: { de: "Getrockneter Majoran", pl: "Suszony majeranek" },
         amount: 1,
-        unit: { de: "Prise", pl: "szczypta" },
+        unit: { de: "TL", pl: "łyżeczka" },
         group: "spices",
+        storeHintDe: "Erst am Ende zerreiben.",
+      },
+      {
+        id: "ka-11",
+        name: { de: "Gemahlener schwarzer Pfeffer", pl: "Mielony czarny pieprz" },
+        amount: 0.25,
+        unit: { de: "TL", pl: "łyżeczki" },
+        group: "spices",
+      },
+      {
+        id: "ka-12",
+        name: { de: "Salz", pl: "Sól" },
+        amount: 1,
+        unit: { de: "nach Geschmack", pl: "do smaku" },
+        group: "spices",
+        storeHintDe: "Erst am Ende. Kraut, Wurst und Brühe sind oft schon salzig.",
       },
     ],
     createdAt: "2026-07-20T21:10:00.000Z",
-    updatedAt: "2026-07-20T21:10:00.000Z",
+    updatedAt: "2026-10-16T15:00:00.000Z",
   },
 ];
