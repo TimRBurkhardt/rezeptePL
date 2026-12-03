@@ -24,7 +24,7 @@ Der vollständige polnische Live-Artikel war extern nicht geladen. Der Satzabgle
 
 ## Mengen
 
-Bei 2 Portionen: 0,8 l Brühe (0,75 wird auf 0,8 gerundet), 0,1 TL Pfeffer (0,125 wird auf 0,1 gerundet), Salz „0,5 nach Geschmack“. Bei 8 Portionen: 3 l Brühe und 0,5 TL Pfeffer.
+Bei 2 Portionen: 0,8 l Brühe (0,75 wird auf 0,8 gerundet), 0,1 TL Pfeffer (0,125 wird auf 0,1 gerundet), Salz „0,5 nach Geschmack“. Bei 4 Portionen zeigt der Rechner 0,3 TL Pfeffer, weil 0,25 auf eine Nachkommastelle gerundet wird. Bei 8 Portionen: 3 l Brühe und 0,5 TL Pfeffer.
 
 ## SQL
 

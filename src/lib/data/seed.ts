@@ -47,15 +47,15 @@ const baseRecipes: Recipe[] = [
     status: "published",
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-pierogi/ffa4f850-6746-4b55-8710-b19e03abf532.webp",
-    prepMinutes: 45,
-    cookMinutes: 20,
+    prepMinutes: 70,
+    cookMinutes: 15,
     servings: 4,
     familyId: "family-pierogi",
     variantLabel: { de: "Ruskie", pl: "ruskie" },
     variantImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-pierogi/ffa4f850-6746-4b55-8710-b19e03abf532.webp",
     regionIds: [],
-    occasionIds: ["occasion-wigilia", "occasion-niedziela"],
+    occasionIds: ["occasion-niedziela"],
     techniqueIds: ["technique-teig", "technique-freezer"],
     categoryIds: ["category-hauptgerichte", "category-vegetarisch"],
     relatedPostIds: [
@@ -77,8 +77,8 @@ const baseRecipes: Recipe[] = [
         steps: [
           pierogiDoughStepDe,
           {
-            text: "Während der Teig ruht, Kartoffeln schälen, weich kochen, noch heiß stampfen und offen ausdampfen lassen. Eine Zwiebel in Butter goldbraun braten, Twaróg zerdrücken und alles mit Salz und Pfeffer zu einer festen, nicht nassen Füllung mischen.",
-            tip: "Der Quark muss gut abtropfen, sonst weicht die Füllung den Teig von innen auf. Mehlig kochende Kartoffeln binden besser als festkochende.",
+            text: "Während der Teig ruht, Kartoffeln schälen, weich kochen, stampfen und offen ausdampfen lassen, bis sie lauwarm sind. Erst dann die goldbraun gebratene Zwiebel und den abgetropften Twaróg mit Salz und Pfeffer zu einer festen, nicht nassen Füllung mischen.",
+            tip: "Heißer Twaróg macht die Füllung nass. Gut abtropfen lassen, sonst weicht sie den Teig von innen auf. Mehlig kochende Kartoffeln binden besser als festkochende.",
           },
           {
             text: "Teig dünn ausrollen, Kreise ausstechen, jeweils einen Löffel kalter Füllung darauf setzen und die Ränder fest zum Halbmond schließen.",
@@ -116,8 +116,8 @@ Oben wechseln zu Fleisch, Kraut & Pilze oder Heidelbeeren.`,
         steps: [
           pierogiDoughStepPl,
           {
-            text: "Gdy ciasto odpoczywa, obierz ziemniaki, ugotuj je, ugnieć na gorąco i odparuj bez przykrycia. Zeszklij cebulę na maśle, rozgnieć twaróg i wymieszaj wszystko z solą i pieprzem na zbity, nie mokry farsz.",
-            tip: "Twaróg musi być dobrze odsączony, inaczej farsz rozmiękcza ciasto od środka. Ziemniaki mączyste wiążą lepiej niż sałatkowe.",
+            text: "Gdy ciasto odpoczywa, obierz ziemniaki, ugotuj je, ugnieć i odparuj bez przykrycia, aż będą letnie. Dopiero wtedy wymieszaj zeszklooną cebulę i odsączony twaróg z solą i pieprzem na zbity, nie mokry farsz.",
+            tip: "Gorący twaróg robi farsz mokry. Musi być dobrze odsączony, inaczej rozmiękcza ciasto od środka. Ziemniaki mączyste wiążą lepiej niż sałatkowe.",
           },
           {
             text: "Rozwałkuj ciasto cienko, wykrawaj kółka, nakładaj łyżkę zimnego farszu i szczelnie zlepiaj brzegi w półksiężyc.",
@@ -149,7 +149,7 @@ Klasycznie bez jajka: mąka, sól, wrzątek, olej. [Ciasto na pierogi](/pl/blog/
       {
         id: "pi-filling-potato",
         name: { de: "Mehlig kochende Kartoffeln", pl: "Ziemniaki mączyste" },
-        amount: 700,
+        amount: 500,
         unit: { de: "g", pl: "g" },
         group: "produce",
         section: "filling",
@@ -157,7 +157,7 @@ Klasycznie bez jajka: mąka, sól, wrzątek, olej. [Ciasto na pierogi](/pl/blog/
       {
         id: "pi-filling-twarog",
         name: { de: "Twaróg", pl: "Twaróg" },
-        amount: 300,
+        amount: 400,
         unit: { de: "g", pl: "g" },
         group: "polish",
         section: "filling",
@@ -230,7 +230,7 @@ Klasycznie bez jajka: mąka, sól, wrzątek, olej. [Ciasto na pierogi](/pl/blog/
       },
     ],
     createdAt: "2026-01-10T10:00:00.000Z",
-    updatedAt: "2026-08-28T10:00:00.000Z",
+    updatedAt: "2026-09-09T12:00:00.000Z",
   },
   {
     id: "recipe-bigos",
@@ -838,11 +838,11 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-golabki/56ae4f6d-22d3-4bcd-9886-e71c4cba3244.webp",
     prepMinutes: 40,
-    cookMinutes: 60,
+    cookMinutes: 90,
     servings: 4,
     regionIds: [],
-    occasionIds: [],
-    techniqueIds: [],
+    occasionIds: ["occasion-niedziela"],
+    techniqueIds: ["technique-schmoren"],
     categoryIds: ["category-hauptgerichte"],
     videoUrl: null,
     translations: {
@@ -857,12 +857,12 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
             tip: "Schneide dicke Blattrippen vorher flach, sonst reißen die Blätter beim Rollen leicht ein.",
           },
           {
-            text: "Würze die Füllung aus Hackfleisch, Reis und Zwiebel kräftig mit Salz, Pfeffer und etwas Majoran.",
+            text: "Würze die Füllung aus Hackfleisch, Reis und Zwiebel kräftig mit Salz, Pfeffer und Majoran.",
             tip: "Koch den Reis nur al dente vor, er quillt später beim Schmoren noch weiter nach.",
           },
           {
-            text: "Wickle die Füllung fest in die Kohlblätter und schmore die Rollen zugedeckt in Tomatensoße.",
-            tip: "Etwa 50 bis 60 Minuten bei mittlerer Hitze köcheln lassen, die Naht sollte dabei nach unten liegen, damit sie sich nicht öffnet.",
+            text: "Wickle die Füllung fest in die Kohlblätter. Passata mit Tomatenmark, einer Prise Zucker und so viel Wasser oder Brühe aufgießen, dass die Rollen knapp bedeckt sind, und zugedeckt sanft schmoren.",
+            tip: "80 bis 90 Minuten bei niedriger Hitze, die Naht nach unten. Nach 50 Minuten ist der Kohl oft noch fest.",
           },
           {
             text: "Serviere die Gołąbki heiß mit Dill und einer Scheibe Brot.",
@@ -870,7 +870,7 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
           },
         ],
         seoTitle: "Gołąbki Rezept | Alemniam",
-        seoDescription: "Polnische Kohlrouladen. Kochen und einkaufen.",
+        seoDescription: "Polnische Kohlrouladen mit Reis, Hack und Tomatensoße. Etwa 90 Minuten schmoren, mit Einkaufsliste.",
       },
       pl: {
         title: "Gołąbki",
@@ -883,12 +883,12 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
             tip: "Spłaszcz wcześniej grube żyłki liści, inaczej łatwo się przerywają podczas zwijania.",
           },
           {
-            text: "Przygotuj farsz z mięsa mielonego, ryżu i cebuli i dopraw go solą, pieprzem i odrobiną majeranku.",
+            text: "Przygotuj farsz z mięsa mielonego, ryżu i cebuli i dopraw go solą, pieprzem i majerankiem.",
             tip: "Ugotuj ryż tylko al dente, bo podczas duszenia jeszcze napęcznieje.",
           },
           {
-            text: "Zawiń farsz szczelnie w liście kapusty i duś rolki pod przykryciem w sosie pomidorowym.",
-            tip: "Duś około 50 do 60 minut na średnim ogniu, a szew układaj do dołu, żeby się nie rozwinął.",
+            text: "Zawiń farsz szczelnie w liście kapusty. Passatę wymieszaj z koncentratem, szczyptą cukru i tyle wody lub bulionu, żeby rolki były ledwo przykryte, i duś pod przykryciem na małym ogniu.",
+            tip: "80 do 90 minut, szew do dołu. Po 50 minutach kapusta często jest jeszcze twarda.",
           },
           {
             text: "Podawaj gołąbki gorące z koperkiem i chlebem.",
@@ -896,7 +896,7 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
           },
         ],
         seoTitle: "Gołąbki przepis | Alemniam",
-        seoDescription: "Gołąbki. Przepis i lista zakupów.",
+        seoDescription: "Gołąbki z ryżem, mięsem i sosem pomidorowym. Około 90 minut duszenia, z listą zakupów.",
       },
     },
     ingredients: [
@@ -917,7 +917,7 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
       {
         id: "go-3",
         name: { de: "Reis", pl: "Ryż" },
-        amount: 120,
+        amount: 180,
         unit: { de: "g", pl: "g" },
         group: "pantry",
       },
@@ -935,9 +935,59 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
         unit: { de: "Stück", pl: "szt." },
         group: "produce",
       },
+      {
+        id: "go-6",
+        name: { de: "Salz", pl: "Sól" },
+        amount: 1.5,
+        unit: { de: "TL", pl: "łyżeczki" },
+        group: "spices",
+      },
+      {
+        id: "go-7",
+        name: { de: "Schwarzer Pfeffer", pl: "Pieprz czarny" },
+        amount: 0.5,
+        unit: { de: "TL", pl: "łyżeczka" },
+        group: "spices",
+      },
+      {
+        id: "go-8",
+        name: { de: "Majoran", pl: "Majeranek" },
+        amount: 1,
+        unit: { de: "TL", pl: "łyżeczka" },
+        group: "spices",
+      },
+      {
+        id: "go-9",
+        name: { de: "Tomatenmark", pl: "Koncentrat pomidorowy" },
+        amount: 1,
+        unit: { de: "EL", pl: "łyżka" },
+        group: "pantry",
+      },
+      {
+        id: "go-10",
+        name: { de: "Wasser oder Brühe", pl: "Woda lub bulion" },
+        amount: 300,
+        unit: { de: "ml", pl: "ml" },
+        group: "pantry",
+      },
+      {
+        id: "go-11",
+        name: { de: "Prise Zucker", pl: "Szczypta cukru" },
+        amount: 1,
+        unit: { de: "Prise", pl: "szczypta" },
+        group: "pantry",
+      },
+      {
+        id: "go-12",
+        name: { de: "Dill zum Servieren", pl: "Koperek do podania" },
+        amount: 0.5,
+        unit: { de: "Bund", pl: "pęczka" },
+        group: "produce",
+        section: "finish",
+      },
     ],
     createdAt: "2026-02-03T10:00:00.000Z",
-    updatedAt: "2026-02-03T10:00:00.000Z",
+    updatedAt: "2026-09-09T12:00:00.000Z",
   },
   {
     id: "recipe-barszcz",
@@ -945,11 +995,11 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
     coverImage:
       "https://kdrbtwwhmzszzukcffsu.supabase.co/storage/v1/object/public/recipe-media/recipes/recipe-barszcz/efe9222b-f6b5-42df-a683-71394e5dbd21.webp",
     prepMinutes: 25,
-    cookMinutes: 45,
+    cookMinutes: 50,
     servings: 4,
     regionIds: [],
     occasionIds: ["occasion-wigilia"],
-    techniqueIds: [],
+    techniqueIds: ["technique-bulion"],
     categoryIds: ["category-suppen", "category-vegetarisch"],
     videoUrl: null,
     translations: {
@@ -960,25 +1010,25 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
           "Klarer, rubinroter Rote-Bete-Sud zur Wigilia, streng vegetarisch und durchsichtig serviert, ganz anders als der dickere, fleischreiche Barszcz ukraiński und als die säuerliche Sauerteigsuppe Żurek.",
         steps: [
           {
-            text: "Schäle die Rote Bete, schneide sie in Würfel und koche sie zusammen mit Piment und Lorbeer in der Gemüsebrühe, bis sie weich ist.",
-            tip: "Reibe dir die Hände vor dem Schälen mit etwas Öl ein, dann verfärben sich Finger und Schneidebrett weniger stark von der Rote Bete.",
+            text: "Rote Bete schälen und in große Stücke schneiden, nicht würfeln und nicht pürieren. Mit Zwiebel, Karotte, eingeweichten getrockneten Pilzen, Lorbeer und Piment in der Gemüsebrühe weich kochen.",
+            tip: "Große Stücke halten die Brühe klarer. Klares Einweichwasser der Pilze mitverwenden, trübes wegschütten.",
           },
           {
-            text: "Schmecke den Sud mit Knoblauch, Essig und einer Prise Zucker ab, bis er angenehm säuerlich-süß schmeckt und nicht fade wirkt.",
-            tip: "Die Säure entscheidet über den ganzen Geschmack, probiere lieber zweimal ab, denn ein zu milder Barszcz wirkt schnell langweilig.",
+            text: "Alles abseihen. Mit zerdrücktem Knoblauch, Essig, einer Prise Zucker und Salz abschmecken und nur noch kurz erwärmen.",
+            tip: "Die Säure kommt am Ende. Sprudelndes Kochen danach macht die Farbe matt. Zakwas buraczany kann einen Teil des Essigs ersetzen, das ist die fermentierte Linie.",
           },
           {
-            text: "Siebe den Sud für eine klare Festtagsbrühe ab oder lass ihn für den Alltag stückig, ganz nach Anlass.",
-            tip: "Zur Wigilia gehört traditionell die klare Variante auf den Tisch, an gewöhnlichen Tagen darfst du die Rote-Bete-Stücke ruhig drinlassen.",
+            text: "Zur Wigilia bleibt der Sud klar. Stücke in der Schale sind die Alltagsvariante, nicht diese Festtagsbrühe.",
+            tip: "Uszka gehören nicht in den kochenden Topf, sonst wird die Brühe trüb und stärkehaltig.",
           },
           {
-            text: "Serviere den Barszcz heiß, zur Wigilia klassisch mit Uszka in der Schale oder im Alltag mit gekochten Kartoffeln.",
-            tip: "Koche die Uszka separat, Mengen und Falttechnik stehen im eigenen Rezept zu [Uszka](/de/rezepte/uszka), die Teigtaschen kommen erst am Tisch in die Suppe.",
+            text: "Heiß servieren. Uszka separat in Salzwasser kochen und erst in der Schale dazugeben.",
+            tip: "Mengen und Falttechnik stehen im Rezept zu [Uszka](/de/rezepte/uszka).",
           },
         ],
         seoTitle: "Barszcz czerwony Rezept | Alemniam",
         seoDescription:
-          "Polnischer Barszcz czerwony: klarer Rote-Bete-Eintopf zur Wigilia, bilingual mit DE-Einkaufstipps.",
+          "Klarer Barszcz czerwony zur Wigilia: Rote-Bete-Brühe mit Pilzen, am Ende gesäuert, Uszka separat. Mit Einkaufshilfe für Deutschland.",
       },
       pl: {
         title: "Barszcz czerwony",
@@ -987,25 +1037,25 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
           "Klarowny, rubinowoczerwony wywar z buraków na Wigilię, ściśle wegetariański i przejrzysty, zupełnie inny niż gęsty, mięsny barszcz ukraiński i inny niż kwaśny żurek na zakwasie.",
         steps: [
           {
-            text: "Obierz buraki, pokrój je w kostkę i gotuj razem z zielem angielskim i liściem laurowym w bulionie warzywnym, aż będą miękkie.",
-            tip: "Przed obieraniem natrzyj ręce odrobiną oleju, wtedy palce i deska mniej się barwią od buraka.",
+            text: "Buraki obierz i pokrój w duże kawałki, nie w kostkę i nie miksuj. Ugotuj je z cebulą, marchewką, namoczonymi suszonymi grzybami, liściem laurowym i zielem angielskim w bulionie warzywnym do miękkości.",
+            tip: "Duże kawałki trzymają wywar klarowny. Klarowną wodę z namaczania grzybów dodaj, mętną wylej.",
           },
           {
-            text: "Dopraw wywar czosnkiem, octem i szczyptą cukru, aż będzie przyjemnie kwaśno-słodki, a nie mdły.",
-            tip: "Kwasowość decyduje o całym smaku, spróbuj dwa razy, bo zbyt łagodny barszcz szybko robi się nudny.",
+            text: "Wszystko przecedź. Dopraw startym czosnkiem, octem, szczyptą cukru i solą i tylko krótko podgrzej.",
+            tip: "Kwas dodajesz na końcu. Mocne gotowanie potem matowi kolor. Zakwas buraczany może zastąpić część octu, to linia fermentowana.",
           },
           {
-            text: "Przecedź wywar dla klarownego barszczu świątecznego albo zostaw go z warzywami na co dzień, zależnie od okazji.",
-            tip: "Na Wigilię tradycyjnie podaje się wersję klarowną, w zwykłe dni możesz spokojnie zostawić kawałki buraka.",
+            text: "Na Wigilię wywar zostaje klarowny. Kawałki w misce to wersja codzienna, nie ta świąteczna.",
+            tip: "Uszka nie należą do wrzącego garnka, bo zupa robi się mętna i skrobiowa.",
           },
           {
-            text: "Podawaj barszcz gorący, na Wigilię klasycznie z uszkami w misce albo na co dzień z ugotowanymi ziemniakami.",
-            tip: "Uszka gotuj osobno, ilości i sposób lepienia znajdziesz w osobnym przepisie na [uszka](/pl/rezepte/uszka), pierożki trafiają do zupy dopiero przy stole.",
+            text: "Podawaj gorący. Uszka ugotuj osobno w osolonej wodzie i dodaj dopiero w misce.",
+            tip: "Ilości i lepienie znajdziesz w przepisie na [uszka](/pl/rezepte/uszka).",
           },
         ],
         seoTitle: "Barszcz czerwony przepis | Alemniam",
         seoDescription:
-          "Barszcz czerwony: klarowny wywar z buraków na Wigilię, przepis dwujęzyczny z listą zakupów.",
+          "Klarowny barszcz czerwony na Wigilię: wywar z buraków i grzybów, kwas na końcu, uszka osobno. Z listą zakupów w Niemczech.",
       },
     },
     ingredients: [
@@ -1019,9 +1069,31 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
       {
         id: "ba-2",
         name: { de: "Gemüsebrühe", pl: "Bulion warzywny" },
-        amount: 1.2,
+        amount: 1.5,
         unit: { de: "l", pl: "l" },
         group: "pantry",
+      },
+      {
+        id: "ba-6",
+        name: { de: "Zwiebel", pl: "Cebula" },
+        amount: 1,
+        unit: { de: "Stück", pl: "szt." },
+        group: "produce",
+      },
+      {
+        id: "ba-7",
+        name: { de: "Karotte", pl: "Marchew" },
+        amount: 1,
+        unit: { de: "Stück", pl: "szt." },
+        group: "produce",
+      },
+      {
+        id: "ba-8",
+        name: { de: "Getrocknete Steinpilze", pl: "Suszone borowiki" },
+        amount: 15,
+        unit: { de: "g", pl: "g" },
+        group: "polish",
+        storeHintDe: "Polenladen, einweichen und nur klares Wasser mitverwenden",
       },
       {
         id: "ba-3",
@@ -1031,24 +1103,48 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
         group: "produce",
       },
       {
+        id: "ba-9",
+        name: { de: "Lorbeerblatt", pl: "Liść laurowy" },
+        amount: 2,
+        unit: { de: "Stück", pl: "szt." },
+        group: "spices",
+      },
+      {
+        id: "ba-5",
+        name: { de: "Piment", pl: "Ziele angielskie" },
+        amount: 4,
+        unit: { de: "Körner", pl: "ziarna" },
+        group: "spices",
+      },
+      {
         id: "ba-4",
         name: { de: "Essig", pl: "Ocet" },
         amount: 2,
         unit: { de: "EL", pl: "łyżki" },
         group: "pantry",
-        storeHintDe: "Weinessig / Apfelessig",
+        storeHintDe: "Weinessig oder Apfelessig, erst am Ende",
+        substitute: {
+          de: "Zakwas buraczany aus dem Polenladen, dann weniger Essig",
+          pl: "Zakwas buraczany, wtedy mniej octu",
+        },
       },
       {
-        id: "ba-5",
-        name: { de: "Allspice", pl: "Ziele angielskie" },
-        amount: 4,
-        unit: { de: "Körner", pl: "szt." },
+        id: "ba-10",
+        name: { de: "Prise Zucker", pl: "Szczypta cukru" },
+        amount: 1,
+        unit: { de: "Prise", pl: "szczypta" },
+        group: "pantry",
+      },
+      {
+        id: "ba-11",
+        name: { de: "Salz", pl: "Sól" },
+        amount: 1,
+        unit: { de: "TL", pl: "łyżeczka" },
         group: "spices",
-        storeHintDe: "Piment ganz",
       },
     ],
     createdAt: "2026-02-05T10:00:00.000Z",
-    updatedAt: "2026-02-05T10:00:00.000Z",
+    updatedAt: "2026-09-09T12:00:00.000Z",
   },
   {
     id: "recipe-schabowy",
@@ -1059,8 +1155,8 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
     cookMinutes: 20,
     servings: 4,
     regionIds: [],
-    occasionIds: [],
-    techniqueIds: [],
+    occasionIds: ["occasion-niedziela"],
+    techniqueIds: ["technique-panieren"],
     categoryIds: ["category-schnell", "category-hauptgerichte"],
     videoUrl: null,
     translations: {
@@ -1079,7 +1175,7 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
             tip: "Drücke die Brösel am Ende leicht an, so schließt die Panade lückenlos und öffnet sich beim Braten nicht.",
           },
           {
-            text: "Brate die Schnitzel in reichlich heißem Butterschmalz von beiden Seiten goldbraun, bis die Panade knusprig ist.",
+            text: "Brate die Schnitzel in reichlich heißem Smalec oder Butterschmalz von beiden Seiten goldbraun, bis die Panade knusprig ist.",
             tip: "Ist das Fett noch zu kalt, saugt sich die Panade voll und wird ölig, warte deshalb, bis es beim Testbrösel deutlich brutzelt.",
           },
           {
@@ -1122,10 +1218,11 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
     ingredients: [
       {
         id: "sc-1",
-        name: { de: "Schweineschnitzel", pl: "Kotlety wieprzowe" },
-        amount: 4,
-        unit: { de: "Stück", pl: "szt." },
+        name: { de: "Schweinekotelett ohne Knochen (Schab)", pl: "Schab wieprzowy bez kości" },
+        amount: 600,
+        unit: { de: "g", pl: "g" },
         group: "other",
+        storeHintDe: "Vier Scheiben, je etwa 150 g, nicht zu dünn",
       },
       {
         id: "sc-2",
@@ -1150,14 +1247,37 @@ Przełącz u góry: [cukinia](/pl/rezepte/placki/cukinia), [ser](/pl/rezepte/pla
       },
       {
         id: "sc-5",
-        name: { de: "Butterschmalz", pl: "Smalec / masło klarowane" },
+        name: { de: "Smalec oder Butterschmalz", pl: "Smalec lub masło klarowane" },
         amount: 80,
         unit: { de: "g", pl: "g" },
         group: "pantry",
+        storeHintDe: "Smalec im Polenladen, Butterschmalz im Supermarkt",
+      },
+      {
+        id: "sc-6",
+        name: { de: "Salz", pl: "Sól" },
+        amount: 1,
+        unit: { de: "TL", pl: "łyżeczka" },
+        group: "spices",
+      },
+      {
+        id: "sc-7",
+        name: { de: "Schwarzer Pfeffer", pl: "Pieprz czarny" },
+        amount: 0.5,
+        unit: { de: "TL", pl: "łyżeczka" },
+        group: "spices",
+      },
+      {
+        id: "sc-8",
+        name: { de: "Zitrone zum Servieren", pl: "Cytryna do podania" },
+        amount: 1,
+        unit: { de: "Stück", pl: "szt." },
+        group: "produce",
+        section: "finish",
       },
     ],
     createdAt: "2026-02-07T10:00:00.000Z",
-    updatedAt: "2026-02-07T10:00:00.000Z",
+    updatedAt: "2026-09-09T12:00:00.000Z",
   },
   {
     id: "recipe-nalesniki",

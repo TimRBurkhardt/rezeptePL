@@ -33,13 +33,13 @@ export const seedRecipesWave8A: Recipe[] = [
         steps: [
           {
             text: "Gurken waschen, in sehr dünne Scheiben hobeln oder schneiden, leicht salzen und 10 bis 15 Minuten Saft ziehen lassen.",
-            tip: "Salz entzieht der Gurke Wasser, sonst verdünnt der austretende Saft später die Śmietana. Wie sich das mit dem fertigen Teller verbindet, zeigt der [Panieren-Guide](/de/blog/panieren-schabowy) für Schabowy.",
+            tip: "Salz entzieht der Gurke Wasser, sonst verdünnt der austretende Saft später die Śmietana.",
           },
           {
             text: "Gurken leicht ausdrücken oder abgießen. Mit [Śmietana oder Schmand](/de/blog/smietana-schmand), gehacktem Dill, einer Prise Zucker und Pfeffer vermengen.",
           },
           {
-            text: "Zum Schluss abschmecken, denn Säure und Salz kommen erst jetzt dazu. Wer mag, reibt noch etwas Zwiebel sehr fein hinein.",
+            text: "Zum Schluss mit Essig oder Zitronensaft abschmecken, und bei Bedarf noch Salz. Wer mag, reibt noch etwas Zwiebel sehr fein hinein.",
             tip: "Mische den Salat nicht zu früh an, wenn Gäste erst später kommen, sonst wird er wässrig und verliert seinen Biss.",
           },
           {
@@ -59,13 +59,13 @@ export const seedRecipesWave8A: Recipe[] = [
         steps: [
           {
             text: "Ogórki umyj, pokrój lub zetrzyj w bardzo cienkie plasterki, lekko posól i odstaw na 10 do 15 minut, żeby puściły sok.",
-            tip: "Sól odciąga z ogórka wodę, inaczej sok później rozrzedzi śmietanę. Jak to się łączy z gotowym talerzem, pokazuje [przewodnik panierowania](/pl/blog/panierowanie-kotlet) schabowego.",
+            tip: "Sól odciąga z ogórka wodę, inaczej sok później rozrzedzi śmietanę.",
           },
           {
             text: "Lekko odciśnij lub odlej sok. Wymieszaj z [śmietaną lub Schmandem](/pl/blog/smietana-czy-schmand), siekanym koperkiem, szczyptą cukru i pieprzem.",
           },
           {
-            text: "Dopraw na końcu, bo kwas i sól dodajesz dopiero teraz. Kto lubi, wciera jeszcze bardzo drobno startą cebulę.",
+            text: "Dopraw na końcu octem lub cytryną i w razie potrzeby jeszcze solą. Kto lubi, wciera jeszcze bardzo drobno startą cebulę.",
             tip: "Nie mieszaj sałatki za wcześnie, jeśli goście przyjdą później, bo zrobi się wodnista i straci chrupkość.",
           },
           {
@@ -130,6 +130,14 @@ export const seedRecipesWave8A: Recipe[] = [
         group: "spices",
       },
       {
+        id: "mz-8",
+        name: { de: "Essig oder Zitronensaft", pl: "Ocet lub sok z cytryny" },
+        amount: 1,
+        unit: { de: "EL", pl: "łyżka" },
+        group: "pantry",
+        storeHintDe: "Erst zum Schluss, die Śmietana trägt die Säure nicht allein",
+      },
+      {
         id: "mz-7",
         name: { de: "Zwiebel (optional)", pl: "Cebula (opcjonalnie)" },
         amount: 0.5,
@@ -138,7 +146,7 @@ export const seedRecipesWave8A: Recipe[] = [
       },
     ],
     createdAt: "2026-07-20T21:00:00.000Z",
-    updatedAt: "2026-07-20T21:00:00.000Z",
+    updatedAt: "2026-09-09T12:00:00.000Z",
   },
   {
     id: "recipe-kapusta-zasmażana",

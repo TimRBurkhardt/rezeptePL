@@ -77,9 +77,9 @@ const FACTS: Record<string, ArticleFacts> = {
  shopPl:
  "W Niemczech twaróg kupisz w polskim sklepie, zamiennikiem może być dobrze odsączony Quark. Do ciasta wystarczy mąka typ 550, wrzątek, sól i olej, bez jajka. Technikę i lepienie opisują Pierogi-Guide i przewodnik po cieście, tutaj zostaje sam farsz ruskie.",
  techniqueDe:
- "Der klassische Teig braucht kochendes Wasser und Ruhe, kein Ei. Die Ränder müssen fest verschlossen sein, und das Salzwasser darf nur leicht köcheln. Wenn Pierogi aufsteigen, sind sie meist gar. Butter und goldene Zwiebel sind kein Extra, sondern Teil des Gerichts.",
+ "Der klassische Teig braucht kochendes Wasser und Ruhe, kein Ei. Die Ruskie-Füllung mischst du erst, wenn die Kartoffeln ausgedampft und lauwarm sind: heißer Twaróg macht die Masse nass. Ein Verhältnis nahe 1:1 trägt besser als ein fast reiner Kartoffelbrei. Die Ränder müssen fest verschlossen sein, und das Salzwasser darf nur leicht köcheln. Zur Wigilia gehören eher [Uszka](/de/rezepte/uszka) und [Kraut & Pilze](/de/rezepte/pierogi/kraut-pilze), Ruskie ist der Sonntagsteller.",
  techniquePl:
- "Klasyczne ciasto potrzebuje wrzątku i odpoczynku, nie jajka. Brzegi muszą być szczelnie zlepione, a woda tylko lekko wrzeć. Gdy pierogi wypłyną, zwykle są gotowe. Masło i złota cebula to nie dodatek, tylko część dania, bo bez nich farsz smakuje płasko, nawet jeśli sam jest dobrze doprawiony.",
+ "Klasyczne ciasto potrzebuje wrzątku i odpoczynku, nie jajka. Farsz ruskie mieszasz dopiero, gdy ziemniaki odparują i będą letnie: gorący twaróg robi masę mokrą. Proporcja bliska 1:1 niesie lepiej niż prawie samo puree. Brzegi muszą być szczelnie zlepione, a woda tylko lekko wrzeć. Na Wigilię bliższe są [uszka](/pl/rezepte/uszka) i [kapusta z grzybami](/pl/rezepte/pierogi/kapusta-grzyby), ruskie to talerz niedzielny.",
  serveDe:
  "Serviere die Pierogi heiß, mit Sauerrahm oder ohne. Reste brät man am nächsten Tag in der Pfanne, viele finden sie dann sogar noch besser, weil die Naht beim Anbraten schön knusprig wird.",
  servePl:
@@ -247,9 +247,9 @@ const FACTS: Record<string, ArticleFacts> = {
  shopPl:
  "Potrzebujesz dużej kapusty, mielonego mieszanego, ryżu i passaty oraz kopru do podania. W [sklepie polskim](/pl/blog/sklep-polski-zakupy) bywają gotowe liście. Sos i planowanie partii pogłębia [przewodnik gołąbków](/pl/blog/golabki-przewodnik). Wybierz raczej zwartą i niezbyt małą główkę kapusty, bo duże, zewnętrzne liście łatwiej się nadziewa i zwija niż małe, kruche listki ze środka.",
  techniqueDe:
- "Blanchiere die Blätter, bis sie biegsam sind, schneide dicke Rippen flach und rolle fest, aber mit etwas Spielraum, weil der Reis noch quillt. Koche den Reis nur al dente vor und mische die Füllung kalt. Die Naht kommt nach unten, die Flüssigkeit soll die Rollen bedecken, und alles köchelt nur sanft, ohne zu sprudeln. Mehr zur Blanchier- und Rolltechnik erklärt der [Gołąbki-Guide](/de/blog/golabki-guide).",
+ "Blanchiere die Blätter, bis sie biegsam sind, schneide dicke Rippen flach und rolle fest, aber mit etwas Spielraum, weil der Reis noch quillt. Die Füllung aus Hack, vorgekochtem Reis und Zwiebel braucht Salz, Pfeffer und Majoran. Passata, ein Löffel Tomatenmark und so viel Flüssigkeit, dass die Rollen knapp bedeckt sind, dann 80 bis 90 Minuten nur sanft schmoren, Naht nach unten. Mehr zur Blanchier- und Rolltechnik erklärt der [Gołąbki-Guide](/de/blog/golabki-guide).",
  techniquePl:
- "Blanszuj liście, aż będą giętkie, spłaszcz grube żyłki i zwijaj mocno, ale z lekkim luzem, bo ryż jeszcze napęcznieje. Ryż ugotuj tylko al dente, a farsz mieszaj na zimno. Szew układaj do dołu, płyn powinien zakrywać rolki, a całość dusi się tylko łagodnie, bez burzenia. Więcej o blanszowaniu i zwijaniu wyjaśnia [przewodnik gołąbków](/pl/blog/golabki-przewodnik).",
+ "Blanszuj liście, aż będą giętkie, spłaszcz grube żyłki i zwijaj mocno, ale z lekkim luzem, bo ryż jeszcze napęcznieje. Farsz z mięsa, podgotowanego ryżu i cebuli potrzebuje soli, pieprzu i majeranku. Passata, łyżka koncentratu i tyle płynu, żeby rolki były ledwo przykryte, potem 80 do 90 minut tylko łagodnego duszenia, szew do dołu. Więcej o blanszowaniu i zwijaniu wyjaśnia [przewodnik gołąbków](/pl/blog/golabki-przewodnik).",
  serveDe:
  "Serviere die Rouladen heiß mit Tomatensoße, Dill und Brot. Am nächsten Tag schmecken sie oft noch runder, weil sich Kohl und Soße über Nacht verbunden haben. Ein Löffel saure Sahne obendrauf mildert die Säure der Tomate und macht die Soße cremiger, ganz nach Familientradition.",
  servePl:
@@ -281,9 +281,9 @@ const FACTS: Record<string, ArticleFacts> = {
  shopPl:
  "Świeże buraki, dobry bulion warzywny, całe ziele angielskie oraz ocet lub odrobina kwasku cytrynowego do doprawienia wystarczą na bazę. Uszka gotujesz osobno według własnego przepisu na [uszka](/pl/rezepte/uszka), a gotowe pierożki na wypadek braku czasu przed Wigilią kupisz w [sklepie polskim](/pl/blog/sklep-polski-zakupy). Suszone borowiki na pełny, bezmięsny smak znajdziesz w tym samym sklepie, zwykle znacznie taniej niż w niemieckim delikatesowym regale.",
  techniqueDe:
- "Für eine klare Festtagsbrühe siebst du den Sud ab, im Alltag darfst du ihn stückig lassen, das ist reine Geschmacksfrage. Justiere die Säure erst am Ende, denn zu langes Kochen macht den Geschmack flach und trübt die Farbe. Uszka kochst du nie in der Suppe selbst mit, sondern immer separat in Salzwasser, erst in der Schale kommen beide zusammen, sonst verlieren die Teigtaschen ihre Form und die Suppe wird stärkehaltig-trüb.",
+ "Für die klare Wigilia-Brühe kochst du die Bete in großen Stücken mit Zwiebel, Karotte, getrockneten Pilzen, Lorbeer und Piment, dann siebst du ab. Gewürfelte Bete trübt den Sud und macht daraus einen Eintopf, das ist die Alltagsvariante. Essig, Knoblauch, Salz und eine Prise Zucker kommen erst am Ende, ohne noch einmal stark zu kochen. Zakwas buraczany kann einen Teil des Essigs ersetzen. Uszka kochst du nie in der Suppe selbst mit.",
  techniquePl:
- "Dla klarownego barszczu świątecznego przecedź wywar, na co dzień możesz zostawić go z warzywami, to czysta kwestia smaku. Kwasowość ustawiaj na końcu, bo zbyt długie gotowanie spłaszcza smak i mętni kolor. Uszek nigdy nie gotuj w samej zupie, tylko zawsze osobno w osolonej wodzie, łącz je z barszczem dopiero w misce, inaczej pierożki się rozpadają, a zupa robi się mętna od skrobi.",
+ "Na klarowny wywar wigilijny gotujesz buraki w dużych kawałkach z cebulą, marchewką, suszonymi grzybami, liściem laurowym i zielem angielskim, a potem przecedzasz. Kostka mąci barszcz i robi z niego gulasz, to wersja codzienna. Ocet, czosnek, sól i szczypta cukru wchodzą dopiero na końcu, bez ponownego mocnego gotowania. Zakwas buraczany może zastąpić część octu. Uszek nigdy nie gotuj w samej zupie.",
  serveDe:
  "Serviere den Barszcz heiß, zur Wigilia mit Uszka aus dem eigenen Rezept in der Schale, im Alltag mit Kartoffeln oder Kartoffelklößen. Ein Schuss Sauerrahm bleibt an gewöhnlichen Tagen optional, gehört aber nicht in die klare Festtagsversion, denn genau die Klarheit macht diese Wigilia-Suppe aus.",
  servePl:
